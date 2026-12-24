@@ -1,0 +1,79 @@
+{
+ "generated_at": "2026-12-24T12:40:43",
+ "sections": {
+  "korean_manhwa": {
+   "count": 200,
+   "with_rating": 200,
+   "with_cover": 200,
+   "with_description": 200,
+   "with_chapters": 195,
+   "sources": [
+    "AniList"
+   ]
+  },
+  "chinese_manhua": {
+   "count": 200,
+   "with_rating": 200,
+   "with_cover": 200,
+   "with_description": 200,
+   "with_chapters": 177,
+   "sources": [
+    "AniList"
+   ]
+  },
+  "web_novels": {
+   "count": 155,
+   "with_rating": 150,
+   "with_cover": 153,
+   "with_description": 155,
+   "with_chapters": 122,
+   "sources": [
+    "MangaUpdates"
+   ]
+  },
+  "light_novels": {
+   "count": 200,
+   "with_rating": 200,
+   "with_cover": 200,
+   "with_description": 200,
+   "with_chapters": 133,
+   "sources": [
+    "AniList"
+   ]
+  },
+  "novels": {
+   "count": 201,
+   "with_rating": 0,
+   "with_cover": 200,
+   "with_description": 201,
+   "with_chapters": 0,
+   "sources": [
+    "Google Books",
+    "Open Library"
+   ]
+  },
+  "books": {
+   "count": 194,
+   "with_rating": 0,
+   "with_cover": 194,
+   "with_description": 194,
+   "with_chapters": 0,
+   "sources": [
+    "Google Books",
+    "Open Library"
+   ]
+  },
+  "comics": {
+   "count": 190,
+   "with_rating": 0,
+   "with_cover": 190,
+   "with_description": 190,
+   "with_chapters": 0,
+   "sources": [
+    "Google Books",
+    "Open Library"
+   ]
+  }
+ },
+ "total": 1340
+}
