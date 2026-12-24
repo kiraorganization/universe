@@ -120,9 +120,9 @@ async function main() {
     .filter((row) => row.score > 0)
     .sort((a, b) => b.score - a.score)
     .map((row) => row.work);
-  const start = state.cursor % Math.max(all.length, 1);
   const queue = ranked.length ? ranked : all;
-  const batch = queue.slice(0, BATCH);
+  const start = state.cursor % Math.max(queue.length, 1);
+  const batch = queue.slice(start, start + BATCH).concat(queue.slice(0, Math.max(0, start + BATCH - queue.length)));
   const repairs = [];
   const unavailable = [];
   const touched = new Set();
@@ -183,7 +183,7 @@ async function main() {
   // Pages: a work whose chapter could not be read is written down once.
   for (const id of touched) void id;
 
-  state.cursor = (start + batch.length) % Math.max(all.length, 1);
+  state.cursor = (start + batch.length) % Math.max(queue.length, 1);
   state.runs += 1;
   state.checked += batch.length;
   state.repaired += repairs.filter((row) => row.action.includes('اتجاب') || row.action.includes('اتكتب')).length;
@@ -202,8 +202,24 @@ async function main() {
   } catch {
     /* first run */
   }
-  const previous = Array.isArray(status.repairs) ? status.repairs : [];
-  status.repairs = [...repairs, ...previous].slice(0, LOG_LIMIT);
+  // The log survives a fresh status.json: the catalogue audit rewrites that file
+  // every hour, so the history is kept in its own file and merged back in.
+  let history = [];
+  try {
+    const saved = JSON.parse(await readFile(path.join(PUBLIC, 'watchtower-log.json'), 'utf8'));
+    history = Array.isArray(saved.entries) ? saved.entries : [];
+  } catch {
+    history = Array.isArray(status.repairs) ? status.repairs : [];
+  }
+  const seen = new Set();
+  status.repairs = [...repairs, ...history]
+    .filter((row) => {
+      const key = `${row.id}|${row.problem}|${row.action}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .slice(0, LOG_LIMIT);
   status.watchtower = {
     runs: state.runs,
     cursor: state.cursor,
