@@ -37,15 +37,50 @@ const fold = (value) =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();
 
+// A reviewer that hammers a source gets the whole site blocked. One address is
+// fetched once per run, requests to the same host are spaced out, a host has a
+// budget, and a 429 or 403 stops that host for the rest of the run.
+const HOST_GAP = Number(process.env.WATCHTOWER_HOST_GAP_MS || 1200);
+const HOST_BUDGET = Number(process.env.WATCHTOWER_HOST_BUDGET || 30);
+const hostState = new Map();
+const urlCache = new Map();
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const hostOf = (url) => {
+  try {
+    return new URL(url).host;
+  } catch {
+    return '';
+  }
+};
+
 async function get(url, accept = '*/*', timeout = TIMEOUT) {
+  if (urlCache.has(url)) {
+    const cached = urlCache.get(url);
+    return cached ? cached.clone() : null;
+  }
+  const host = hostOf(url);
+  const state = hostState.get(host) ?? { at: 0, count: 0, blocked: false };
+  hostState.set(host, state);
+  if (state.blocked || state.count >= HOST_BUDGET) {
+    urlCache.set(url, null);
+    return null;
+  }
+  const wait = state.at + HOST_GAP - Date.now();
+  if (wait > 0) await sleep(Math.min(wait, 5000));
+  state.count += 1;
+  state.at = Date.now();
   try {
     const res = await fetch(url, {
       headers: { accept, 'user-agent': 'KiraUniverse-Watchtower/1.0' },
       signal: AbortSignal.timeout(timeout),
       redirect: 'follow',
     });
-    return res;
+    if (res.status === 429 || res.status === 403) state.blocked = true;
+    urlCache.set(url, res);
+    return res.clone();
   } catch {
+    urlCache.set(url, null);
     return null;
   }
 }
@@ -188,7 +223,7 @@ async function main() {
       ? ''
       : cover.startsWith('http')
         ? cover
-        : `https://uploads.mangadex.org/covers/${work.id}/${cover}`;
+        : `https://uploads.mangadex.org/covers/${work.id}/${cover.replace(/\.(256|512)\.jpg$/i, '')}.256.jpg`;
     const coverFine = coverUrl ? await imageOk(coverUrl) : false;
     if (!coverFine) {
       const replacement = match?.cover_url ?? '';
@@ -318,6 +353,7 @@ async function main() {
     JSON.stringify(
       {
         batch: batch.length,
+        sources: [...hostState.entries()].map(([host, info]) => ({ host, requests: info.count, blocked: info.blocked })),
         coversChecked,
         coversFixed,
         namesFixed,
