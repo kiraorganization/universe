@@ -9,7 +9,8 @@
    "with_chapters": 195,
    "sources": [
     "AniList"
-   ]
+   ],
+   "with_arabic_title": 184
   },
   "chinese_manhua": {
    "count": 200,
@@ -19,7 +20,8 @@
    "with_chapters": 177,
    "sources": [
     "AniList"
-   ]
+   ],
+   "with_arabic_title": 160
   },
   "web_novels": {
    "count": 155,
@@ -29,7 +31,8 @@
    "with_chapters": 122,
    "sources": [
     "MangaUpdates"
-   ]
+   ],
+   "with_arabic_title": 126
   },
   "light_novels": {
    "count": 200,
@@ -39,7 +42,8 @@
    "with_chapters": 133,
    "sources": [
     "AniList"
-   ]
+   ],
+   "with_arabic_title": 152
   },
   "novels": {
    "count": 201,
@@ -50,7 +54,8 @@
    "sources": [
     "Google Books",
     "Open Library"
-   ]
+   ],
+   "with_arabic_title": 154
   },
   "books": {
    "count": 194,
@@ -61,7 +66,8 @@
    "sources": [
     "Google Books",
     "Open Library"
-   ]
+   ],
+   "with_arabic_title": 139
   },
   "comics": {
    "count": 190,
@@ -72,8 +78,10 @@
    "sources": [
     "Google Books",
     "Open Library"
-   ]
+   ],
+   "with_arabic_title": 126
   }
  },
- "total": 1340
+ "total": 1340,
+ "title_arabic_note": "title_arabic: manual Arabic name for well-known works, machine translation of the English title otherwise, null when neither was trustworthy (site falls back to the English title)."
 }
