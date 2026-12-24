@@ -2,7 +2,7 @@ name: Refresh latest chapters
 
 on:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -23,7 +23,9 @@ jobs:
       - name: Watchtower — review a batch of works and repair what it can
         env:
           WATCHTOWER_DIR: .
-        run: node scripts/watchtower.mjs 100
+          WATCHTOWER_HOST_GAP_MS: '1200'
+          WATCHTOWER_HOST_BUDGET: '30'
+        run: node scripts/watchtower.mjs 20
       - name: Commit only when something changed
         run: |
           git config user.name "kira-bot"
