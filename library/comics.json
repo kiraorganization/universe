@@ -4,7 +4,7 @@
   "section": "comics",
   "title_original": "Hamlet",
   "title_english": "Hamlet",
-  "title_arabic": "هامليت",
+  "title_arabic": "قرية",
   "cover_url": "https://covers.openlibrary.org/b/id/8281954-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف William Shakespeare، صدرت عام 1603. التصنيف: تراجيديا، دراما، خيال.",
   "author": [
@@ -51,7 +51,7 @@
   "section": "comics",
   "title_original": "Robinson Crusoe",
   "title_english": "Robinson Crusoe",
-  "title_arabic": "روبينسون كروسوي",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/368541-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Daniel Defoe، صدرت عام 1686. التصنيف: بقاء، خيال، قصص مصورة.",
   "author": [
@@ -99,7 +99,7 @@
   "section": "comics",
   "title_original": "Treasure Island",
   "title_english": "Treasure Island",
-  "title_arabic": "تريسوري يسلاند",
+  "title_arabic": "جزيرة الكنز",
   "cover_url": "https://covers.openlibrary.org/b/id/13859660-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Robert Louis Stevenson، صدرت عام 1880. التصنيف: خيال، تاريخ، قصص مصورة.",
   "author": [
@@ -147,7 +147,7 @@
   "section": "comics",
   "title_original": "The Time Machine",
   "title_english": "The Time Machine",
-  "title_arabic": "ثي تيمي ماتشيني",
+  "title_arabic": "آلة الزمن",
   "cover_url": "https://covers.openlibrary.org/b/id/9009316-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف H. G. Wells، صدرت عام 1895. التصنيف: خيال، خيال علمي، كوميكس وروايات مصورة.",
   "author": [
@@ -194,7 +194,7 @@
   "section": "comics",
   "title_original": "The Adventures of Tom Sawyer",
   "title_english": "The Adventures of Tom Sawyer",
-  "title_arabic": "ثي ادفينتوريس وف توم ساويير",
+  "title_arabic": "مغامرات توم سوير",
   "cover_url": "https://covers.openlibrary.org/b/id/12043351-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Mark Twain، صدرت عام 1817. التصنيف: تاريخي، خيال، شباب.",
   "author": [
@@ -242,7 +242,7 @@
   "section": "comics",
   "title_original": "The Marvelous Land of Oz",
   "title_english": "The Marvelous Land of Oz",
-  "title_arabic": "ثي مارفيلاوس لاند وف وز",
+  "title_arabic": "أرض أوز الرائعة",
   "cover_url": "https://covers.openlibrary.org/b/id/12648656-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف L. Frank Baum، صدرت عام 1904. التصنيف: فانتازيا، خيال، قصص مصورة.",
   "author": [
@@ -288,7 +288,7 @@
   "section": "comics",
   "title_original": "Macbeth",
   "title_english": "Macbeth",
-  "title_arabic": "ماكبيث",
+  "title_arabic": "ماكبث",
   "cover_url": "https://covers.openlibrary.org/b/id/9146929-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف William Shakespeare، صدرت عام 1687. التصنيف: تاريخ، تراجيديا، قصص مصورة.",
   "author": [
@@ -336,7 +336,7 @@
   "section": "comics",
   "title_original": "The Jungle",
   "title_english": "The Jungle",
-  "title_arabic": "ثي جونغلي",
+  "title_arabic": "الغابة",
   "cover_url": "https://covers.openlibrary.org/b/id/8231790-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Upton Sinclair، صدرت عام 1905. التصنيف: خيال، تاريخ، غير خيالي.",
   "author": [
@@ -430,7 +430,7 @@
   "section": "comics",
   "title_original": "The War of the Worlds",
   "title_english": "The War of the Worlds",
-  "title_arabic": "ثي وار وف ثي وورلدس",
+  "title_arabic": "حرب العوالم",
   "cover_url": "https://covers.openlibrary.org/b/id/36314-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف H. G. Wells. التصنيف: خيال، خيال علمي، قصص مصورة.",
   "author": [
@@ -475,7 +475,7 @@
   "section": "comics",
   "title_original": "The Strange Case of Dr. Jekyll and Mr. Hyde",
   "title_english": "The Strange Case of Dr. Jekyll and Mr. Hyde",
-  "title_arabic": "ثي سترانغي كاسي وف در جيكيلل اند مر هيدي",
+  "title_arabic": "الحالة الغريبة للدكتور جيكل والسيد هايد",
   "cover_url": "http://books.google.com/books/content?id=Q7kmCwAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "يحتوي هذا الكتاب الإلكتروني أيضًا على دليل قيادة نادي الكتب الإضافي وأسئلة للمناقشة. نأمل أن تشارك هذا الكتاب مع أصدقائك وجيرانك وزملائك ولا أستطيع الانتظار لسماع ما ستقوله عنه.",
   "author": [
@@ -518,7 +518,7 @@
   "section": "comics",
   "title_original": "Henry V [adaptation]",
   "title_english": "Henry V [adaptation]",
-  "title_arabic": "هينري ف ادابتاتيون",
+  "title_arabic": "هنري الخامس [تكيف]",
   "cover_url": "https://covers.openlibrary.org/b/id/3049999-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف William Shakespeare، صدرت عام 1805. التصنيف: قصص مصورة، تاريخ، دراما.",
   "author": [
@@ -564,7 +564,7 @@
   "section": "comics",
   "title_original": "The Murder of Roger Ackroyd",
   "title_english": "The Murder of Roger Ackroyd",
-  "title_arabic": "ثي موردير وف روغير اكرويد",
+  "title_arabic": null,
   "cover_url": "http://books.google.com/books/content?id=weDMJGr5G7EC&printsec=frontcover&img=1&zoom=5&source=gbs_gdata",
   "description_arabic": "هذه هي رواية هيركيول بوارو التي أذهلت المعجبين، واستقطبت النقاد، وصدمت نادي الكشف (الذي كانت كريستي عضوًا فيه) وعززت سمعتها كملكة الجريمة.",
   "author": [
@@ -607,7 +607,7 @@
   "section": "comics",
   "title_original": "À la recherche du temps perdu",
   "title_english": "À la recherche du temps perdu",
-  "title_arabic": "لا ريتشيرتشي دو تيمبس بيردو",
+  "title_arabic": "في البحث عن الوقت الضائع",
   "cover_url": "https://covers.openlibrary.org/b/id/12332709-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Marcel Proust وStephane Heuet، صدرت عام 1914. التصنيف: خيال، تاريخ، قصص مصورة.",
   "author": [
@@ -662,7 +662,7 @@
   "section": "comics",
   "title_original": "O Alquimista",
   "title_english": "O Alquimista",
-  "title_arabic": "و الكويميستا",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/7414780-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Paulo Coelho، صدرت عام 1988. التصنيف: خيال، أدبي، قصص مصورة.",
   "author": [
@@ -707,7 +707,7 @@
   "section": "comics",
   "title_original": "Romeo and Juliet (adaptation)",
   "title_english": "Romeo and Juliet (adaptation)",
-  "title_arabic": "روميو اند جوليت ادابتاتيون",
+  "title_arabic": null,
   "cover_url": "http://books.google.com/books/content?id=EbxDuQEACAAJ&printsec=frontcover&img=1&zoom=5&source=gbs_gdata",
   "description_arabic": "قصة مصورة، من تأليف William Shakespeare، صدرت عام 1748. التصنيف: قصص مصورة، خيال.",
   "author": [
@@ -751,7 +751,7 @@
   "section": "comics",
   "title_original": "Romeo and Juliet, 1750",
   "title_english": "Romeo and Juliet, 1750",
-  "title_arabic": "روميو اند جوليت",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/7424042-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف William Shakespeare، صدرت عام 1750. التصنيف: دراما، قصص مصورة، خيال.",
   "author": [
@@ -798,7 +798,7 @@
   "section": "comics",
   "title_original": "Black Beauty",
   "title_english": "Black Beauty",
-  "title_arabic": "بلاك بيوتي",
+  "title_arabic": "الجمال الأسود",
   "cover_url": "http://books.google.com/books/content?id=6t-LCwAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "كان لهذا الكتاب تأثير كبير في تنمية الاهتمام العام بالتأكد من معاملة الخيول دون قسوة.",
   "author": [
@@ -841,7 +841,7 @@
   "section": "comics",
   "title_original": "The Giver",
   "title_english": "The Giver",
-  "title_arabic": "ثي غيفير",
+  "title_arabic": "المعطي",
   "cover_url": "http://books.google.com/books/content?id=oZRlYDfxXpQC&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "المعطي وحده يحمل ذكريات الألم الحقيقي ومتعة الحياة. والآن حان الوقت ليتلقى جوناس الحقيقة. ليس هناك عودة إلى الوراء.",
   "author": [
@@ -884,7 +884,7 @@
   "section": "comics",
   "title_original": "Shui hu zhuan",
   "title_english": "Shui hu zhuan",
-  "title_arabic": "شوي هو جوان",
+  "title_arabic": null,
   "cover_url": "http://books.google.com/books/content?id=E7t8vgAACAAJ&printsec=frontcover&img=1&zoom=5&source=gbs_gdata",
   "description_arabic": "لقد قدم للقراء العديد من الشخصيات الأكثر شهرة في الأدب الصيني، مثل وو سونغ، ولين تشونغ، ولو تشيشين. تم نشر هذا الكتاب بأحرف صينية مبسطة.",
   "author": [
@@ -929,7 +929,7 @@
   "section": "comics",
   "title_original": "The Man with the Golden Gun",
   "title_english": "The Man with the Golden Gun",
-  "title_arabic": "ثي مان ويث ثي غولدين غون",
+  "title_arabic": "الرجل ذو المسدس الذهبي",
   "cover_url": "http://books.google.com/books/content?id=7PfmjDMMXqUC&printsec=frontcover&img=1&zoom=5&source=gbs_gdata",
   "description_arabic": "قصة مصورة، من تأليف Ian Fleming، صدرت عام 1965. التصنيف: قصص مصورة، خيال، كوميكس وروايات مصورة.",
   "author": [
@@ -977,7 +977,7 @@
   "section": "comics",
   "title_original": "Coraline",
   "title_english": "Coraline",
-  "title_arabic": "كوراليني",
+  "title_arabic": "كورالين",
   "cover_url": "https://covers.openlibrary.org/b/id/14171421-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Neil Gaiman، صدرت عام 2001. التصنيف: فانتازيا، خيال، خارق للطبيعة.",
   "author": [
@@ -1024,7 +1024,7 @@
   "section": "comics",
   "title_original": "Artemis Fowl",
   "title_english": "Artemis Fowl",
-  "title_arabic": "ارتيميس فوول",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/10212689-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Eoin Colfer، صدرت عام 1999. التصنيف: خيال، سحر، فانتازيا.",
   "author": [
@@ -1071,7 +1071,7 @@
   "section": "comics",
   "title_original": "New Moon",
   "title_english": "New Moon",
-  "title_arabic": "نيو مون",
+  "title_arabic": "القمر الجديد",
   "cover_url": "https://covers.openlibrary.org/b/id/12643406-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Stephenie Meyer، صدرت عام 2006. التصنيف: خيال، رومانسية، فانتازيا.",
   "author": [
@@ -1118,7 +1118,7 @@
   "section": "comics",
   "title_original": "La tía Julia y el escribidor",
   "title_english": "La tía Julia y el escribidor",
-  "title_arabic": "لا تا جوليا ي يل يسكريبيدور",
+  "title_arabic": "لا تيا جوليا والكاتب",
   "cover_url": "https://covers.openlibrary.org/b/id/1047722-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Mario Vargas Llosa، صدرت عام 1977. التصنيف: خيال.",
   "author": [
@@ -1161,7 +1161,7 @@
   "section": "comics",
   "title_original": "Astérix le Gaulois",
   "title_english": "Astérix le Gaulois",
-  "title_arabic": "استريكس لي غاولويس",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/962725-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف René Goscinny وAlbert Uderzo، صدرت عام 1961. التصنيف: قصص مصورة، خيال.",
   "author": [
@@ -1206,7 +1206,7 @@
   "section": "comics",
   "title_original": "Dracula (Mystery Theatre (Monterey))",
   "title_english": "Dracula (Mystery Theatre (Monterey))",
-  "title_arabic": "دراكولا ميستيري ثيتري مونتيريي",
+  "title_arabic": "دراكولا (المسرح الغامض (مونتيري))",
   "cover_url": "https://covers.openlibrary.org/b/id/2921098-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Bram Stoker وMary Shelley، صدرت عام 1940. التصنيف: قصص مصورة.",
   "author": [
@@ -1264,7 +1264,7 @@
   "section": "comics",
   "title_original": "Maus I",
   "title_english": "Maus I",
-  "title_arabic": "ماوس ي",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/10210168-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Art Spiegelman، صدرت عام 1986. التصنيف: قصص مصورة، سيرة، خيال.",
   "author": [
@@ -1311,7 +1311,7 @@
   "section": "comics",
   "title_original": "Astérix et Cléopâtre",
   "title_english": "Astérix et Cléopâtre",
-  "title_arabic": "استريكس يت كلوبتري",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/499621-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف René Goscinny وAlbert Uderzo، صدرت عام 1965. التصنيف: قصص مصورة، خيال، تاريخ.",
   "author": [
@@ -1357,7 +1357,7 @@
   "section": "comics",
   "title_original": "Les cigares du pharaon",
   "title_english": "Les cigares du pharaon",
-  "title_arabic": "ليس كيغاريس دو فاراون",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/3325898-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Hergé، صدرت عام 1934. التصنيف: خيال، قصص مصورة، كوميكس فرنسي بلجيكي.",
   "author": [
@@ -1403,7 +1403,7 @@
   "section": "comics",
   "title_original": "Astérix aux Jeux Olympiques",
   "title_english": "Astérix aux Jeux Olympiques",
-  "title_arabic": "استريكس اوكس جيوكس وليمبيكويس",
+  "title_arabic": "أستريكس في الألعاب الأولمبية",
   "cover_url": "https://covers.openlibrary.org/b/id/12328914-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف René Goscinny وAlbert Uderzo، صدرت عام 1968. التصنيف: قصص مصورة، خيال، تاريخ.",
   "author": [
@@ -1449,7 +1449,7 @@
   "section": "comics",
   "title_original": "Astérix chez les Bretons",
   "title_english": "Astérix chez les Bretons",
-  "title_arabic": "استريكس تشيز ليس بريتونس",
+  "title_arabic": "أستريكس من بريتونز",
   "cover_url": "https://covers.openlibrary.org/b/id/499633-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف René Goscinny وAlbert Uderzo، صدرت عام 1966. التصنيف: قصص مصورة، تاريخ، كوميكس فرنسي بلجيكي.",
   "author": [
@@ -1496,7 +1496,7 @@
   "section": "comics",
   "title_original": "Le Tour de Gaule d'Astérix",
   "title_english": "Le Tour de Gaule d'Astérix",
-  "title_arabic": "لي تاور دي غاولي داستريكس",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/10545735-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف René Goscinny وAlbert Uderzo، صدرت عام 1965. التصنيف: قصص مصورة، تاريخ، خيال.",
   "author": [
@@ -1543,7 +1543,7 @@
   "section": "comics",
   "title_original": "Maître du monde",
   "title_english": "Maître du monde",
-  "title_arabic": "ماتري دو موندي",
+  "title_arabic": "سيد العالم",
   "cover_url": "https://covers.openlibrary.org/b/id/755999-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Jules Verne، صدرت عام 1902. التصنيف: خيال علمي، خيال، شرطة.",
   "author": [
@@ -1589,7 +1589,7 @@
   "section": "comics",
   "title_original": "Astérix et les Normands",
   "title_english": "Astérix et les Normands",
-  "title_arabic": "استريكس يت ليس نورماندس",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/13125359-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف René Goscinny وAlbert Uderzo، صدرت عام 1966. التصنيف: قصص مصورة، سحر، خيال.",
   "author": [
@@ -1637,7 +1637,7 @@
   "section": "comics",
   "title_original": "Die Bremer Stadtmusikanten",
   "title_english": "Die Bremer Stadtmusikanten",
-  "title_arabic": "دي بريمير ستادتموسيكانتين",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/3179609-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Gebrüder Grimm [Brothers Grimm]، صدرت عام 1922. التصنيف: خيال، فانتازيا، موسيقى.",
   "author": [
@@ -1727,7 +1727,7 @@
   "section": "comics",
   "title_original": "Les 7 boules de cristal",
   "title_english": "Les 7 boules de cristal",
-  "title_arabic": "ليس باوليس دي كريستال",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/8685043-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Hergé، صدرت عام 1961. التصنيف: قصص مصورة، خيال.",
   "author": [
@@ -1771,7 +1771,7 @@
   "section": "comics",
   "title_original": "Tintin en Amérique",
   "title_english": "Tintin en Amérique",
-  "title_arabic": "تينتين ين امريكوي",
+  "title_arabic": "تان تان في أمريكا",
   "cover_url": "https://covers.openlibrary.org/b/id/491640-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Hergé، صدرت عام 1962. التصنيف: قصص مصورة، خيال، قصص بوليسية.",
   "author": [
@@ -1816,7 +1816,7 @@
   "section": "comics",
   "title_original": "Astérix en Corse",
   "title_english": "Astérix en Corse",
-  "title_arabic": "استريكس ين كورسي",
+  "title_arabic": "أستريكس في كورس",
   "cover_url": "https://covers.openlibrary.org/b/id/499658-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف René Goscinny وAlbert Uderzo، صدرت عام 1973. التصنيف: قصص مصورة، خيال، كوميكس فرنسي بلجيكي.",
   "author": [
@@ -1862,7 +1862,7 @@
   "section": "comics",
   "title_original": "Le trésor de Rackham le Rouge",
   "title_english": "Le trésor de Rackham le Rouge",
-  "title_arabic": "لي ترسور دي راكهام لي راوغي",
+  "title_arabic": "خزينة راكهام الحمر",
   "cover_url": "https://covers.openlibrary.org/b/id/8375148-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Hergé، صدرت عام 1945. التصنيف: قصص مصورة، خيال، أدب ناشئة.",
   "author": [
@@ -1907,7 +1907,7 @@
   "section": "comics",
   "title_original": "Les Lauriers de César",
   "title_english": "Les Lauriers de César",
-  "title_arabic": "ليس لاوريرس دي كسار",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/499651-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف René Goscinny وAlbert Uderzo، صدرت عام 1972. التصنيف: قصص مصورة، كوميكس فرنسي بلجيكي، خيال.",
   "author": [
@@ -1953,7 +1953,7 @@
   "section": "comics",
   "title_original": "Tintin au pays de l'or noir",
   "title_english": "Tintin au pays de l'or noir",
-  "title_arabic": "تينتين او بيس دي لور نوير",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/8728166-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Hergé، صدرت عام 1961. التصنيف: قصص مصورة، خيال، كوميكس فرنسي بلجيكي.",
   "author": [
@@ -1998,7 +1998,7 @@
   "section": "comics",
   "title_original": "Watchmen",
   "title_english": "Watchmen",
-  "title_arabic": "واتشمين",
+  "title_arabic": "الحراس",
   "cover_url": "https://covers.openlibrary.org/b/id/7774899-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Alan Moore وDave Gibbons، صدرت عام 1986. التصنيف: قصص مصورة، أبطال خارقون، خيال.",
   "author": [
@@ -2049,7 +2049,7 @@
   "section": "comics",
   "title_original": "Astérix et le Chaudron",
   "title_english": "Astérix et le Chaudron",
-  "title_arabic": "استريكس يت لي تشاودرون",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/499643-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف René Goscinny وAlbert Uderzo، صدرت عام 1969. التصنيف: قصص مصورة، تاريخ، خيال.",
   "author": [
@@ -2096,7 +2096,7 @@
   "section": "comics",
   "title_original": "La Grande Traversée",
   "title_english": "La Grande Traversée",
-  "title_arabic": "لا غراندي ترافيرسي",
+  "title_arabic": "لا غراند ترافيرسي",
   "cover_url": "https://covers.openlibrary.org/b/id/15287420-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف René Goscinny وAlbert Uderzo، صدرت عام 1975. التصنيف: قصص مصورة، تاريخ، كوميكس فرنسي بلجيكي.",
   "author": [
@@ -2143,7 +2143,7 @@
   "section": "comics",
   "title_original": "L'île noire",
   "title_english": "L'île noire",
-  "title_arabic": "للي نويري",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/188983-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Hergé، صدرت عام 1947. التصنيف: خيال، قصص مصورة.",
   "author": [
@@ -2187,7 +2187,7 @@
   "section": "comics",
   "title_original": "Captain Underpants and the Preposterous Plight of the Purple Potty People",
   "title_english": "Captain Underpants and the Preposterous Plight of the Purple Potty People",
-  "title_arabic": "كابتاين ونديربانتس اند ثي بريبوستيراوس بليغت وف ثي بوربلي بوتتي بيوبلي",
+  "title_arabic": "كابتن أندربانتس والمحنة المنافية للعقل للشعب الأرجواني",
   "cover_url": "https://covers.openlibrary.org/b/id/15161566-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Dav Pilkey، صدرت عام 2006. التصنيف: خيال، خيال علمي.",
   "author": [
@@ -2231,7 +2231,7 @@
   "section": "comics",
   "title_original": "L'Odyssée d'Astérix",
   "title_english": "L'Odyssée d'Astérix",
-  "title_arabic": "لوديسسي داستريكس",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/15287400-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Albert Uderzo وRené Goscinny، صدرت عام 1979. التصنيف: قصص مصورة.",
   "author": [
@@ -2275,7 +2275,7 @@
   "section": "comics",
   "title_original": "The Graveyard Book",
   "title_english": "The Graveyard Book",
-  "title_arabic": "ثي غرافييارد بوك",
+  "title_arabic": "كتاب المقبرة",
   "cover_url": "https://covers.openlibrary.org/b/id/7099583-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Neil Gaiman، صدرت عام 2008. التصنيف: خيال، خارق للطبيعة، رعب.",
   "author": [
@@ -2323,7 +2323,7 @@
   "section": "comics",
   "title_original": "Marvel Masterworks",
   "title_english": "Marvel Masterworks",
-  "title_arabic": "مارفيل ماستيرووركس",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/535502-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Stan Lee، صدرت عام 1990. التصنيف: قصص مصورة.",
   "author": [
@@ -2366,7 +2366,7 @@
   "section": "comics",
   "title_original": "Mystery Ranch",
   "title_english": "Mystery Ranch",
-  "title_arabic": "ميستيري رانتش",
+  "title_arabic": "المزرعة الغامضة",
   "cover_url": "https://covers.openlibrary.org/b/id/10540498-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Gertrude Chandler Warner، صدرت عام 1958. التصنيف: خيال، قصص بوليسية، غموض.",
   "author": [
@@ -2411,7 +2411,7 @@
   "section": "comics",
   "title_original": "Les aventures de Tintin reporter du \"petit vingtième\" au pays des Soviets",
   "title_english": "Les aventures de Tintin reporter du \"petit vingtième\" au pays des Soviets",
-  "title_arabic": "ليس افينتوريس دي تينتين ريبورتير دو بيتيت فينغتيمي او بيس ديس سوفيتس",
+  "title_arabic": "تحكي مغامرات تان تان عن \"القصة الصغيرة\" في بلاد السوفييت",
   "cover_url": "https://covers.openlibrary.org/b/id/972952-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Hergé، صدرت عام 1929. التصنيف: قصص مصورة، كوميكس فرنسي بلجيكي.",
   "author": [
@@ -2455,7 +2455,7 @@
   "section": "comics",
   "title_original": "Astérix chez les Helvètes",
   "title_english": "Astérix chez les Helvètes",
-  "title_arabic": "استريكس تشيز ليس هيلفتيس",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/499649-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف René Goscinny وAlbert Uderzo، صدرت عام 1970. التصنيف: أدب ناشئة، قصص مصورة، خيال.",
   "author": [
@@ -2501,7 +2501,7 @@
   "section": "comics",
   "title_original": "Le Domaine des Dieux",
   "title_english": "Le Domaine des Dieux",
-  "title_arabic": "لي دومايني ديس ديوكس",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/15287391-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف René Goscinny وAlbert Uderzo، صدرت عام 1971. التصنيف: قصص مصورة، تاريخ، كوميكس فرنسي بلجيكي.",
   "author": [
@@ -2547,7 +2547,7 @@
   "section": "comics",
   "title_original": "Le Devin",
   "title_english": "Le Devin",
-  "title_arabic": "لي ديفين",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/1025064-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف René Goscinny وAlbert Uderzo، صدرت عام 1972. التصنيف: قصص مصورة، خيال، تاريخ.",
   "author": [
@@ -2594,7 +2594,7 @@
   "section": "comics",
   "title_original": "Objectif Lune",
   "title_english": "Objectif Lune",
-  "title_arabic": "وبجيكتيف لوني",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/8728178-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Hergé، صدرت عام 1953. التصنيف: كوميكس فرنسي بلجيكي، خيال، قصص مصورة.",
   "author": [
@@ -2639,7 +2639,7 @@
   "section": "comics",
   "title_original": "Le Crabe aux pinces d'or",
   "title_english": "Le Crabe aux pinces d'or",
-  "title_arabic": "لي كرابي اوكس بينكيس دور",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/188980-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Hergé، صدرت عام 1958. التصنيف: قصص مصورة، خيال.",
   "author": [
@@ -2683,7 +2683,7 @@
   "section": "comics",
   "title_original": "Comics",
   "title_english": "Comics",
-  "title_arabic": "كوميكس",
+  "title_arabic": "كاريكاتير",
   "cover_url": "https://covers.openlibrary.org/b/id/12681456-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Zhiqing Li، صدرت عام 1998. التصنيف: قصص مصورة.",
   "author": [
@@ -2726,7 +2726,7 @@
   "section": "comics",
   "title_original": "Le Bouclier Arverne",
   "title_english": "Le Bouclier Arverne",
-  "title_arabic": "لي باوكلير ارفيرني",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/12300988-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف René Goscinny وAlbert Uderzo، صدرت عام 1968. التصنيف: خيال، قصص مصورة، كوميكس فرنسي بلجيكي.",
   "author": [
@@ -2773,7 +2773,7 @@
   "section": "comics",
   "title_original": "Astérix chez Rahãzade",
   "title_english": "Astérix chez Rahãzade",
-  "title_arabic": "استريكس تشيز راهزادي",
+  "title_arabic": "أستريكس في راهزاد",
   "cover_url": "https://covers.openlibrary.org/b/id/2394748-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Albert Uderzo، صدرت عام 1984. التصنيف: قصص مصورة، سحر، تاريخ.",
   "author": [
@@ -2818,7 +2818,7 @@
   "section": "comics",
   "title_original": "V for Vendetta",
   "title_english": "V for Vendetta",
-  "title_arabic": "ف فور فينديتتا",
+  "title_arabic": "V للثأر",
   "cover_url": "https://covers.openlibrary.org/b/id/12293384-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Alan Moore وDavid Lloyd، صدرت عام 1988. التصنيف: خيال، قصص مصورة.",
   "author": [
@@ -2863,7 +2863,7 @@
   "section": "comics",
   "title_original": "Les Bijoux de la Castafiore",
   "title_english": "Les Bijoux de la Castafiore",
-  "title_arabic": "ليس بيجاوكس دي لا كاستافيوري",
+  "title_arabic": "مجوهرات لا كاستافيوري",
   "cover_url": "https://covers.openlibrary.org/b/id/755221-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Hergé، صدرت عام 1963. التصنيف: قصص مصورة، خيال.",
   "author": [
@@ -2907,7 +2907,7 @@
   "section": "comics",
   "title_original": "Obélix et Compagnie",
   "title_english": "Obélix et Compagnie",
-  "title_arabic": "وبليكس يت كومباغني",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/499667-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف René Goscinny وAlbert Uderzo، صدرت عام 1976. التصنيف: قصص مصورة، كوميكس فرنسي بلجيكي، خيال.",
   "author": [
@@ -2953,7 +2953,7 @@
   "section": "comics",
   "title_original": "Soldados de Salamina",
   "title_english": "Soldados de Salamina",
-  "title_arabic": "سولدادوس دي سالامينا",
+  "title_arabic": "جنود سالامينا",
   "cover_url": "https://covers.openlibrary.org/b/id/12856695-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Javier Cercas وElisabeth Beyer، صدرت عام 2001. التصنيف: تاريخ، خيال، قصص مصورة.",
   "author": [
@@ -3001,7 +3001,7 @@
   "section": "comics",
   "title_original": "Kristy's Great Idea",
   "title_english": "Kristy's Great Idea",
-  "title_arabic": "كريستيس غريت يدي",
+  "title_arabic": "فكرة كريستي العظيمة",
   "cover_url": "https://covers.openlibrary.org/b/id/6696793-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Ann M. Martin، صدرت عام 1986. التصنيف: خيال، قصص مصورة، كوميكس وروايات مصورة.",
   "author": [
@@ -3046,7 +3046,7 @@
   "section": "comics",
   "title_original": "L'étoile mystérieuse",
   "title_english": "L'étoile mystérieuse",
-  "title_arabic": "لتويلي ميستريوسي",
+  "title_arabic": "النجم الغامض",
   "cover_url": "https://covers.openlibrary.org/b/id/491676-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Hergé، صدرت عام 1960. التصنيف: قصص مصورة، خيال، كوميكس فرنسي بلجيكي.",
   "author": [
@@ -3092,7 +3092,7 @@
   "section": "comics",
   "title_original": "Le temple du soleil",
   "title_english": "Le temple du soleil",
-  "title_arabic": "لي تيمبلي دو سوليل",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/188989-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Hergé (Cartoonist)، صدرت عام 1961. التصنيف: قصص مصورة، خيال.",
   "author": [
@@ -3136,7 +3136,7 @@
   "section": "comics",
   "title_original": "La Misteriosa fiamma della Regina Loana",
   "title_english": "La Misteriosa fiamma della Regina Loana",
-  "title_arabic": "لا ميستيريوسا فيامما ديللا ريغينا لونا",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/275326-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Umberto Eco، صدرت عام 2004. التصنيف: خيال، قصص مصورة، أدبي.",
   "author": [
@@ -3181,7 +3181,7 @@
   "section": "comics",
   "title_original": "Uglies",
   "title_english": "Uglies",
-  "title_arabic": "وغليس",
+  "title_arabic": "القبيح",
   "cover_url": "https://covers.openlibrary.org/b/id/438244-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Scott Westerfeld، صدرت عام 2005. التصنيف: خيال، خيال علمي، قصص مصورة.",
   "author": [
@@ -3226,7 +3226,7 @@
   "section": "comics",
   "title_original": "The Yellow House Mystery",
   "title_english": "The Yellow House Mystery",
-  "title_arabic": "ثي ييللوو هاوسي ميستيري",
+  "title_arabic": "لغز البيت الأصفر",
   "cover_url": "http://books.google.com/books/content?id=GsR6AgAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "يعثر الأطفال على رسالة وأدلة أخرى يمكن أن تقودهم إلى أثر الرجل الذي اختفى من المنزل. انضم إلى The Boxcar Children في مغامرتهم الروائية المصورة لحل لغز البيت الأصفر!",
   "author": [
@@ -3269,7 +3269,7 @@
   "section": "comics",
   "title_original": "Rekka no Honoo",
   "title_english": "Rekka no Honoo",
-  "title_arabic": "ريككا نو هونو",
+  "title_arabic": "ريكا لا هونو",
   "cover_url": "https://covers.openlibrary.org/b/id/8234911-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Nobuyuki Anzai، صدرت عام 1997. التصنيف: قصص مصورة، خيال.",
   "author": [
@@ -3313,7 +3313,7 @@
   "section": "comics",
   "title_original": "Vol 714 pour Sydney",
   "title_english": "Vol 714 pour Sydney",
-  "title_arabic": "فول باور سيدنيي",
+  "title_arabic": "المجلد 714 لسيدني",
   "cover_url": "https://covers.openlibrary.org/b/id/188985-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Hergé، صدرت عام 1968. التصنيف: قصص مصورة، أدب ناشئة، خيال.",
   "author": [
@@ -3359,7 +3359,7 @@
   "section": "comics",
   "title_original": "The Amulet of Samarkand",
   "title_english": "The Amulet of Samarkand",
-  "title_arabic": "ثي اموليت وف ساماركاند",
+  "title_arabic": null,
   "cover_url": "http://books.google.com/books/content?id=T4bM47p5aEUC&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "تدور أحداث هذا الفيلم الاستثنائي والمضحك والأكثر مبيعًا في نيويورك تايمز في لندن المعاصرة المليئة بالسحرة والفوضى، وسوف يبهر عشاق ثلاثية His Dark Materials وهو على المسار السريع ليصبح كلاسيكيًا. *\" لا بد...",
   "author": [
@@ -3402,7 +3402,7 @@
   "section": "comics",
   "title_original": "Powers",
   "title_english": "Powers",
-  "title_arabic": "بوويرس",
+  "title_arabic": "القوى",
   "cover_url": "http://books.google.com/books/content?id=MhZuEAAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "يجمع المجلد الثاني من Powers القوى رقم 12-#24، والقوى السنوية رقم 1، وهو كنز دفين من مواد ما وراء الكواليس من صناعة هذا البطل الخارق الأسود الكلاسيكي وقصة قصيرة من Jinx: اعترافات الجريمة الحقيقية - أول تعاون على الإطلاق...",
   "author": [
@@ -3445,7 +3445,7 @@
   "section": "comics",
   "title_original": "Transformers",
   "title_english": "Transformers",
-  "title_arabic": "ترانسفورميرس",
+  "title_arabic": "محولات",
   "cover_url": "http://books.google.com/books/content?id=1kZ_3ugejJ4C&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "قبل المعركة التي أدت إلى تدمير Allspark، يجب على Autobots مواجهة Wreckage، وهو ديسيبتيكون تم إحياؤه وقد أصيب بالجنون من خلال التجارب التي أجريت عليه من قبل الوكالة الحكومية Sector Seven.",
   "author": [
@@ -3488,7 +3488,7 @@
   "section": "comics",
   "title_original": "Spawn",
   "title_english": "Spawn",
-  "title_arabic": "سباون",
+  "title_arabic": "تفرخ",
   "cover_url": "http://books.google.com/books/content?id=5Dp3BgAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "في أعماق الجحيم، يشرح Malebolgia بسعادة كيف يتم إعداد آل لقيادة جيوش الجحيم.",
   "author": [
@@ -3532,7 +3532,7 @@
   "section": "comics",
   "title_original": "Out From Boneville",
   "title_english": "Out From Boneville",
-  "title_arabic": "اوت فروم بونيفيللي",
+  "title_arabic": "الخروج من بونفيل",
   "cover_url": "http://books.google.com/books/content?id=2dOACAh-SWUC&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "تحكي مغامرات BONE قصة فتى عظمي صغير، Fone Bone، واثنين من أبناء عمومته، Phoney Bone وSmiley Bone، الذين تم منعهم من دخول وطنهم Boneville.",
   "author": [
@@ -3576,7 +3576,7 @@
   "section": "comics",
   "title_original": "Modesty Blaise",
   "title_english": "Modesty Blaise",
-  "title_arabic": "موديستي بلايسي",
+  "title_arabic": "التواضع بليز",
   "cover_url": "http://books.google.com/books/content?id=GPtOEAAAQBAJ&printsec=frontcover&img=1&zoom=5&source=gbs_gdata",
   "description_arabic": "تم جمع أبطالنا أيضًا في هذا الإصدار، وهم يحققون مع المتاجرين بالبشر في The Vanishing Dollybirds، ويستهدفون مهربي المخدرات الأشرار في The Junk Men!",
   "author": [
@@ -3619,7 +3619,7 @@
   "section": "comics",
   "title_original": "Astro boy",
   "title_english": "Astro boy",
-  "title_arabic": "استرو بوي",
+  "title_arabic": "استرو الصبي",
   "cover_url": "https://covers.openlibrary.org/b/id/6793490-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Osamu Tezuka، صدرت عام 2002. التصنيف: قصص مصورة، خيال، خيال علمي.",
   "author": [
@@ -3664,7 +3664,7 @@
   "section": "comics",
   "title_original": "ElfQuest",
   "title_english": "ElfQuest",
-  "title_arabic": "يلفكويست",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/6868123-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Wendy Pini، صدرت عام 1981. التصنيف: خيال، قصص مصورة، فانتازيا.",
   "author": [
@@ -3709,7 +3709,7 @@
   "section": "comics",
   "title_original": "Fright Night",
   "title_english": "Fright Night",
-  "title_arabic": "فريغت نيغت",
+  "title_arabic": "ليلة الرعب",
   "cover_url": "https://covers.openlibrary.org/b/id/7998647-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف NOW Comics، صدرت عام 1988. التصنيف: رعب.",
   "author": [
@@ -3752,7 +3752,7 @@
   "section": "comics",
   "title_original": "The adventures of Super Diaper Baby",
   "title_english": "The adventures of Super Diaper Baby",
-  "title_arabic": "ثي ادفينتوريس وف سوبير ديابير بابي",
+  "title_arabic": "مغامرات سوبر ديابيبر بيبي",
   "cover_url": "https://covers.openlibrary.org/b/id/277462-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Dav Pilkey، صدرت عام 2002. التصنيف: خيال، قصص مصورة، أبطال خارقون.",
   "author": [
@@ -3798,7 +3798,7 @@
   "section": "comics",
   "title_original": "From hell",
   "title_english": "From hell",
-  "title_arabic": "فروم هيلل",
+  "title_arabic": "من الجحيم",
   "cover_url": "https://covers.openlibrary.org/b/id/652474-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Alan Moore وEddie Campbell، صدرت عام 1991. التصنيف: قصص مصورة، تاريخ، خيال.",
   "author": [
@@ -3844,7 +3844,7 @@
   "section": "comics",
   "title_original": "Dawn and the Impossible Three",
   "title_english": "Dawn and the Impossible Three",
-  "title_arabic": "داون اند ثي يمبوسسيبلي ثري",
+  "title_arabic": "الفجر والثلاثة المستحيلة",
   "cover_url": "https://covers.openlibrary.org/b/id/8790095-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Ann M. Martin، صدرت عام 1987. التصنيف: خيال، قصص مصورة.",
   "author": [
@@ -3888,7 +3888,7 @@
   "section": "comics",
   "title_original": "The Great Cow Race",
   "title_english": "The Great Cow Race",
-  "title_arabic": "ثي غريت كوو راكي",
+  "title_arabic": "سباق البقرة الكبرى",
   "cover_url": "https://covers.openlibrary.org/b/id/12648854-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Jeff Smith وJ. Smith، صدرت عام 1920. التصنيف: قصص مصورة، خيال.",
   "author": [
@@ -3934,7 +3934,7 @@
   "section": "comics",
   "title_original": "Parable of the Sower",
   "title_english": "Parable of the Sower",
-  "title_arabic": "بارابلي وف ثي سووير",
+  "title_arabic": "مثل الزارع",
   "cover_url": "https://covers.openlibrary.org/b/id/10466266-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Octavia E. Butler، صدرت عام 1993. التصنيف: خيال، خيال علمي، أدبي.",
   "author": [
@@ -3981,7 +3981,7 @@
   "section": "comics",
   "title_original": "World of Food Chains with Max Axiom, Super Scientist",
   "title_english": "World of Food Chains with Max Axiom, Super Scientist",
-  "title_arabic": "وورلد وف فود تشاينس ويث ماكس اكسيوم سوبير سكينتيست",
+  "title_arabic": "عالم السلاسل الغذائية مع ماكس اكسيوم، عالم خارق",
   "cover_url": "https://covers.openlibrary.org/b/id/12062890-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Liam O'Donnell وCynthia Martin، صدرت عام 2007. التصنيف: قصص مصورة.",
   "author": [
@@ -4028,7 +4028,7 @@
   "section": "comics",
   "title_original": "X-Men",
   "title_english": "X-Men",
-  "title_arabic": "كسمين",
+  "title_arabic": "العاشر من الرجال",
   "cover_url": "https://covers.openlibrary.org/b/id/535987-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Warren Ellis وTom DeFalco، صدرت عام 2005. التصنيف: خيال، قصص مصورة، كوميكس وروايات مصورة.",
   "author": [
@@ -4094,7 +4094,7 @@
   "section": "comics",
   "title_original": "Sin City",
   "title_english": "Sin City",
-  "title_arabic": "سين كيتي",
+  "title_arabic": "مدينة الخطيئة",
   "cover_url": "https://covers.openlibrary.org/b/id/814816-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Frank Miller، صدرت عام 1993. التصنيف: قصص مصورة.",
   "author": [
@@ -4137,7 +4137,7 @@
   "section": "comics",
   "title_original": "Robin Hood",
   "title_english": "Robin Hood",
-  "title_arabic": "روبين هود",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/6430652-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Aaron Shepard وAnne Watson، صدرت عام 2006. التصنيف: خيال، أدب ناشئة، قصص مصورة.",
   "author": [
@@ -4186,7 +4186,7 @@
   "section": "comics",
   "title_original": "Krazy Kat",
   "title_english": "Krazy Kat",
-  "title_arabic": "كرازي كات",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/6243650-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف George Herriman وChris Ware، صدرت عام 1946. التصنيف: خيال، قصص مصورة، كوميكس وروايات مصورة.",
   "author": [
@@ -4234,7 +4234,7 @@
   "section": "comics",
   "title_original": "Arkham Asylum",
   "title_english": "Arkham Asylum",
-  "title_arabic": "ارخام اسيلوم",
+  "title_arabic": "أركام اللجوء",
   "cover_url": "https://covers.openlibrary.org/b/id/8135459-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Grant Morrison وDave McKean، صدرت عام 1920. التصنيف: قصص مصورة، خيال، خيال علمي.",
   "author": [
@@ -4281,7 +4281,7 @@
   "section": "comics",
   "title_original": "Persepolis 1-4",
   "title_english": "Persepolis 1-4",
-  "title_arabic": "بيرسيبوليس",
+  "title_arabic": "برسبوليس 1-4",
   "cover_url": "https://covers.openlibrary.org/b/id/12648921-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Marjane Satrapi، صدرت عام 2000. التصنيف: تاريخ، سيرة، قصص مصورة.",
   "author": [
@@ -4420,7 +4420,7 @@
   "section": "comics",
   "title_original": "Dog Man",
   "title_english": "Dog Man",
-  "title_arabic": "دوغ مان",
+  "title_arabic": "رجل الكلب",
   "cover_url": "https://covers.openlibrary.org/b/id/14415649-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Dav Pilkey، صدرت عام 1999. التصنيف: شرطة، قصص مصورة، خيال.",
   "author": [
@@ -4465,7 +4465,7 @@
   "section": "comics",
   "title_original": "Wonder Woman--Warbringer",
   "title_english": "Wonder Woman--Warbringer",
-  "title_arabic": "ووندير وومانواربرينغير",
+  "title_arabic": "المرأة المعجزة - واربنجر",
   "cover_url": "https://covers.openlibrary.org/b/id/12667422-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Leigh Bardugo، صدرت عام 2014. التصنيف: فانتازيا، خيال، أبطال خارقون.",
   "author": [
@@ -4512,7 +4512,7 @@
   "section": "comics",
   "title_original": "The Stonekeeper",
   "title_english": "The Stonekeeper",
-  "title_arabic": "ثي ستونيكيبير",
+  "title_arabic": "حارس الحجر",
   "cover_url": "https://covers.openlibrary.org/b/id/2420582-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Kazu Kibuishi، صدرت عام 2008. التصنيف: خارق للطبيعة، مغامرة، غموض.",
   "author": [
@@ -4560,7 +4560,7 @@
   "section": "comics",
   "title_original": "Fun Home",
   "title_english": "Fun Home",
-  "title_arabic": "فون هومي",
+  "title_arabic": "منزل المرح",
   "cover_url": "https://covers.openlibrary.org/b/id/12366765-L.jpg",
   "description_arabic": "تتنقل الروائية المصورة أليسون بين الماضي والحاضر، حيث تسترجع طفولتها الفريدة وهي تلعب في دار جنازات العائلة Bechdel، وفهمها المتزايد لحياتها الجنسية، والأسئلة التي تلوح في الأفق والتي لا يمكن الإجابة عليها حول عائلة والدها.",
   "author": [
@@ -4606,7 +4606,7 @@
   "section": "comics",
   "title_original": "Roller Girl",
   "title_english": "Roller Girl",
-  "title_arabic": "روللير غيرل",
+  "title_arabic": "فتاة الرول",
   "cover_url": "https://covers.openlibrary.org/b/id/11327078-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Victoria Jamieson، صدرت عام 2014. التصنيف: خيال، قصص مصورة، رياضة.",
   "author": [
@@ -4652,7 +4652,7 @@
   "section": "comics",
   "title_original": "Howl",
   "title_english": "Howl",
-  "title_arabic": "هوول",
+  "title_arabic": "عواء",
   "cover_url": "https://covers.openlibrary.org/b/id/5412831-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Allen Ginsberg، صدرت عام 1959. التصنيف: شعر، قصص مصورة، تاريخ.",
   "author": [
@@ -4697,7 +4697,7 @@
   "section": "comics",
   "title_original": "Strangers in paradise",
   "title_english": "Strangers in paradise",
-  "title_arabic": "سترانغيرس ين باراديسي",
+  "title_arabic": "الغرباء في الجنة",
   "cover_url": "https://covers.openlibrary.org/b/id/9258173-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Terry Moore، صدرت عام 1996. التصنيف: خيال، قصص مصورة.",
   "author": [
@@ -4741,7 +4741,7 @@
   "section": "comics",
   "title_original": "Bordados / Embroideries",
   "title_english": "Bordados / Embroideries",
-  "title_arabic": "بوردادوس يمبرويديريس",
+  "title_arabic": "بوردادوس / المطرزات",
   "cover_url": "https://covers.openlibrary.org/b/id/1992636-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Marjane Satrapi وDan Franklin، صدرت عام 2004. التصنيف: سيرة، قصص مصورة، سلوك الحياة.",
   "author": [
@@ -4788,7 +4788,7 @@
   "section": "comics",
   "title_original": "Eyes of the Storm",
   "title_english": "Eyes of the Storm",
-  "title_arabic": "يييس وف ثي ستورم",
+  "title_arabic": "عيون العاصفة",
   "cover_url": "https://covers.openlibrary.org/b/id/12648877-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Jeff Smith وJeff Smith، صدرت عام 1996. التصنيف: قصص مصورة، خيال، فانتازيا.",
   "author": [
@@ -4834,7 +4834,7 @@
   "section": "comics",
   "title_original": "The Crossover",
   "title_english": "The Crossover",
-  "title_arabic": "ثي كروسسوفير",
+  "title_arabic": "كروس",
   "cover_url": "https://covers.openlibrary.org/b/id/7336870-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Kwame Alexander، صدرت عام 2014. التصنيف: خيال، قصص مصورة.",
   "author": [
@@ -4878,7 +4878,7 @@
   "section": "comics",
   "title_original": "Babymouse",
   "title_english": "Babymouse",
-  "title_arabic": "بابيماوسي",
+  "title_arabic": "بيبيماوس",
   "cover_url": "https://covers.openlibrary.org/b/id/4263052-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Jennifer L. Holm وJennifer Holm، صدرت عام 2005. التصنيف: خيال، رياضيات، قصص مصورة.",
   "author": [
@@ -4925,7 +4925,7 @@
   "section": "comics",
   "title_original": "Grendel",
   "title_english": "Grendel",
-  "title_arabic": "غرينديل",
+  "title_arabic": "جريندل",
   "cover_url": "https://covers.openlibrary.org/b/id/815085-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Matt Wagner وPat McEown، صدرت عام 1986. التصنيف: قصص مصورة، رعب، كوميكس وروايات مصورة.",
   "author": [
@@ -4972,7 +4972,7 @@
   "section": "comics",
   "title_original": "The Adventures of Ook and Gluk, Kung Fu Cavemen from the Future",
   "title_english": "The Adventures of Ook and Gluk, Kung Fu Cavemen from the Future",
-  "title_arabic": "ثي ادفينتوريس وف وك اند غلوك كونغ فو كافيمين فروم ثي فوتوري",
+  "title_arabic": "مغامرات أوك وجلوك، رجال الكهوف الكونغ فو من المستقبل",
   "cover_url": "https://covers.openlibrary.org/b/id/6458473-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Dav Pilkey، صدرت عام 2010. التصنيف: قصص مصورة، خيال علمي، خيال.",
   "author": [
@@ -5017,7 +5017,7 @@
   "section": "comics",
   "title_original": "Savage Dragon",
   "title_english": "Savage Dragon",
-  "title_arabic": "سافاغي دراغون",
+  "title_arabic": "التنين المتوحش",
   "cover_url": "https://covers.openlibrary.org/b/id/5385172-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Erik Larsen، صدرت عام 1993. التصنيف: قصص مصورة، كوميكس وروايات مصورة، خيال.",
   "author": [
@@ -5065,7 +5065,7 @@
   "section": "comics",
   "title_original": "The Stonekeeper's Curse",
   "title_english": "The Stonekeeper's Curse",
-  "title_arabic": "ثي ستونيكيبيرس كورسي",
+  "title_arabic": "لعنة حارس الحجر",
   "cover_url": "https://covers.openlibrary.org/b/id/11514575-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Kazu Kibuishi، صدرت عام 2009. التصنيف: فانتازيا، خارق للطبيعة، قصص مصورة.",
   "author": [
@@ -5113,7 +5113,7 @@
   "section": "comics",
   "title_original": "George Washington",
   "title_english": "George Washington",
-  "title_arabic": "غيورغي واشينغتون",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/2561150-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Matt Doeden وCynthia Martin، صدرت عام 2000. التصنيف: سيرة، تاريخ.",
   "author": [
@@ -5158,7 +5158,7 @@
   "section": "comics",
   "title_original": "A Contract With God",
   "title_english": "A Contract With God",
-  "title_arabic": "ا كونتراكت ويث غود",
+  "title_arabic": "عقد مع الله",
   "cover_url": "https://covers.openlibrary.org/b/id/798500-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Will Eisner، صدرت عام 1978. التصنيف: قصص مصورة، خيال.",
   "author": [
@@ -5202,7 +5202,7 @@
   "section": "comics",
   "title_original": "Scott Pilgrim's Precious Little Life",
   "title_english": "Scott Pilgrim's Precious Little Life",
-  "title_arabic": "سكوتت بيلغريمس بريكياوس ليتتلي ليفي",
+  "title_arabic": "حياة سكوت بيلجريم الصغيرة الثمينة",
   "cover_url": "https://covers.openlibrary.org/b/id/960258-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Bryan Lee O'Malley، صدرت عام 2004. التصنيف: قصص مصورة.",
   "author": [
@@ -5245,7 +5245,7 @@
   "section": "comics",
   "title_original": "Dream Country",
   "title_english": "Dream Country",
-  "title_arabic": "دريم كاونتري",
+  "title_arabic": "بلد الاحلام",
   "cover_url": "https://covers.openlibrary.org/b/id/797919-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Neil Gaiman وJill Thompson، صدرت عام 1991. التصنيف: قصص مصورة، خيال، خيال علمي.",
   "author": [
@@ -5292,7 +5292,7 @@
   "section": "comics",
   "title_original": "Transmetropolitan",
   "title_english": "Transmetropolitan",
-  "title_arabic": "ترانسميتروبوليتان",
+  "title_arabic": "ترانسمتروبوليتان",
   "cover_url": "https://covers.openlibrary.org/b/id/883146-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Warren Ellis، صدرت عام 1998. التصنيف: خيال، قصص مصورة.",
   "author": [
@@ -5336,7 +5336,7 @@
   "section": "comics",
   "title_original": "The Books of Magic",
   "title_english": "The Books of Magic",
-  "title_arabic": "ثي بوكس وف ماغيك",
+  "title_arabic": "كتب السحر",
   "cover_url": "https://covers.openlibrary.org/b/id/797955-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Neil Gaiman وJohn Bolton، صدرت عام 1993. التصنيف: قصص مصورة، سحر، خيال.",
   "author": [
@@ -5387,7 +5387,7 @@
   "section": "comics",
   "title_original": "The Dragonslayer",
   "title_english": "The Dragonslayer",
-  "title_arabic": "ثي دراغونسليير",
+  "title_arabic": "قاتل التنين",
   "cover_url": "https://covers.openlibrary.org/b/id/12907478-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Jeff Smith وJeff Smith، صدرت عام 1995. التصنيف: قصص مصورة، خيال، فانتازيا.",
   "author": [
@@ -5434,7 +5434,7 @@
   "section": "comics",
   "title_original": "The Transformers",
   "title_english": "The Transformers",
-  "title_arabic": "ثي ترانسفورميرس",
+  "title_arabic": "المحولات",
   "cover_url": "https://covers.openlibrary.org/b/id/7512796-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف James Roberts، صدرت عام 2011. التصنيف: قصص مصورة، خيال، أبطال خارقون.",
   "author": [
@@ -5523,7 +5523,7 @@
   "section": "comics",
   "title_original": "The Dark Knight returns",
   "title_english": "The Dark Knight returns",
-  "title_arabic": "ثي دارك كنيغت ريتورنس",
+  "title_arabic": "يعود فارس الظلام",
   "cover_url": "https://covers.openlibrary.org/b/id/798170-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Frank Miller وDavid Mazzucchelli، صدرت عام 1986. التصنيف: خيال، قصص مصورة، أدب ناشئة.",
   "author": [
@@ -5573,7 +5573,7 @@
   "section": "comics",
   "title_original": "Superman",
   "title_english": "Superman",
-  "title_arabic": "سوبيرمان",
+  "title_arabic": "سوبرمان",
   "cover_url": "https://covers.openlibrary.org/b/id/798447-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Jerry Siegel وDon Cameron، صدرت عام 1997. التصنيف: قصص مصورة، كوميكس وروايات مصورة، فانتازيا.",
   "author": [
@@ -5622,7 +5622,7 @@
   "section": "comics",
   "title_original": "The lightning thief",
   "title_english": "The lightning thief",
-  "title_arabic": "ثي ليغتنينغ ثيف",
+  "title_arabic": "سارق البرق",
   "cover_url": "http://books.google.com/books/content?id=9DU2AAAACAAJ&printsec=frontcover&img=1&zoom=5&source=gbs_gdata",
   "description_arabic": "بعد أن علم أنه ابن امرأة بشرية وبوسيدون، إله البحر، تم إرسال بيرسي البالغ من العمر اثني عشر عامًا إلى معسكر صيفي لأنصاف الآلهة مثله، وينضم إلى أصدقائه الجدد في مسعى لمنع نشوب حرب بين الآلهة.",
   "author": [
@@ -5668,7 +5668,7 @@
   "section": "comics",
   "title_original": "The Gospel according to Peanuts",
   "title_english": "The Gospel according to Peanuts",
-  "title_arabic": "ثي غوسبيل اككوردينغ تو بينوتس",
+  "title_arabic": "الإنجيل بحسب الفول السوداني",
   "cover_url": "http://books.google.com/books/content?id=4E2lRue5TDEC&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "تتميز طبعة الذكرى السنوية هذه بغلاف جديد وتصميم داخلي جديد ومقدمة جديدة بقلم مارتن إي مارتي.",
   "author": [
@@ -5712,7 +5712,7 @@
   "section": "comics",
   "title_original": "Zhi wu da zhan jiang shi",
   "title_english": "Zhi wu da zhan jiang shi",
-  "title_arabic": "جي وو دا جان جيانغ شي",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/10139878-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Jiangnan Xiao، صدرت عام 2013. التصنيف: قصص مصورة.",
   "author": [
@@ -5755,7 +5755,7 @@
   "section": "comics",
   "title_original": "Treasure hunters",
   "title_english": "Treasure hunters",
-  "title_arabic": "تريسوري هونتيرس",
+  "title_arabic": "صائدي الكنوز",
   "cover_url": "http://books.google.com/books/content?id=Aw4BZh-JN-sC&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "انضم إلى الأطفال المشهورين الباحثين عن الكنوز في مغامرتهم الأولى على الإطلاق! السلسلة الأكثر مبيعًا في نيويورك تايمز من تأليف جيمس باترسون مليئة بالحركة والفكاهة والقلب!",
   "author": [
@@ -5799,7 +5799,7 @@
   "section": "comics",
   "title_original": "Legend of Sleepy Hollow",
   "title_english": "Legend of Sleepy Hollow",
-  "title_arabic": "ليغيند وف سليبي هوللوو",
+  "title_arabic": "أسطورة سليبي هولو",
   "cover_url": "https://covers.openlibrary.org/b/id/10420202-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Washington Irving وTod G. Smith، صدرت عام 2012. التصنيف: قصص مصورة، خيال، تاريخ.",
   "author": [
@@ -5847,7 +5847,7 @@
   "section": "comics",
   "title_original": "Jedi Academy",
   "title_english": "Jedi Academy",
-  "title_arabic": "جيدي اكاديمي",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/12722598-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Jeffrey Brown، صدرت عام 2013. التصنيف: قصص مصورة، خيال، كوميكس وروايات مصورة.",
   "author": [
@@ -5893,7 +5893,7 @@
   "section": "comics",
   "title_original": "Hunchback of Notre-Dame",
   "title_english": "Hunchback of Notre-Dame",
-  "title_arabic": "هونتشباك وف نوتريدامي",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/11649466-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Victor Hugo وGrant, John، صدرت عام 1995. التصنيف: قصص مصورة، تاريخ، خيال.",
   "author": [
@@ -5939,7 +5939,7 @@
   "section": "comics",
   "title_original": "Contemporary Literary Criticism",
   "title_english": "Contemporary Literary Criticism",
-  "title_arabic": "كونتيمبوراري ليتيراري كريتيكيسم",
+  "title_arabic": "النقد الأدبي المعاصر",
   "cover_url": "http://books.google.com/books/content?id=rv46cgAACAAJ&printsec=frontcover&img=1&zoom=5&source=gbs_gdata",
   "description_arabic": "شرح كل مجلد مطبوع في هذه السلسلة الطويلة الأمد يعرض ما يقرب من 6-8 روائيين وشعراء وكتاب مسرحيين وغيرهم من الكتاب المبدعين والواقعيين من خلال تقديم النص الكامل أو النقد المقتطف المأخوذ من الكتب والمجلات والكتب الأدبية ...",
   "author": [
@@ -5984,7 +5984,7 @@
   "section": "comics",
   "title_original": "Cyrano de Bergerac",
   "title_english": "Cyrano de Bergerac",
-  "title_arabic": "كيرانو دي بيرغيراك",
+  "title_arabic": null,
   "cover_url": "http://books.google.com/books/content?id=Y1QqaCGstfsC&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "تدور أحداث مسرحية سيرانو دي بيرجيراك (1897) لروستاند في عهد لويس الثالث عشر، وكانت واحدة من أعظم النجاحات المسرحية في عصرها ولا تزال تحظى بشعبية كبيرة حتى اليوم بسبب قوتها الدرامية، وقبل كل شيء، بسبب طابعها الطيب والعاطفي والمرح.",
   "author": [
@@ -6027,7 +6027,7 @@
   "section": "comics",
   "title_original": "Peanuts Treasury",
   "title_english": "Peanuts Treasury",
-  "title_arabic": "بينوتس تريسوري",
+  "title_arabic": "خزانة الفول السوداني",
   "cover_url": "https://covers.openlibrary.org/b/id/12522885-L.jpg",
   "description_arabic": "تعتبر خزانة الفول السوداني شهادة مناسبة على تراث تشارلز شولتز الدائم وستظل لسنوات قادمة بمثابة تحية محبة لأحد رسامي الكاريكاتير الأكثر تأثيرًا في كل العصور.",
   "author": [
@@ -6070,7 +6070,7 @@
   "section": "comics",
   "title_original": "Perseus and Medusa",
   "title_english": "Perseus and Medusa",
-  "title_arabic": "بيرسيوس اند ميدوسا",
+  "title_arabic": null,
   "cover_url": "http://books.google.com/books/content?id=CaznAgAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "عندما أخبر أوراكل أكريسيوس، ملك أرغوس، أن حفيده بيرسيوس سيقتله ذات يوم، أجبر أكريسيوس ابنته داناي وطفلها بيرسيوس على الخروج من مملكته.",
   "author": [
@@ -6114,7 +6114,7 @@
   "section": "comics",
   "title_original": "March Grand Prix",
   "title_english": "March Grand Prix",
-  "title_arabic": "مارتش غراند بريكس",
+  "title_arabic": "الجائزة الكبرى لشهر مارس",
   "cover_url": "https://covers.openlibrary.org/b/id/11676595-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Kean Soo، صدرت عام 2015. التصنيف: خيال، قصص مصورة.",
   "author": [
@@ -6158,7 +6158,7 @@
   "section": "comics",
   "title_original": "Preludes & Nocturnes",
   "title_english": "Preludes & Nocturnes",
-  "title_arabic": "بريلوديس نوكتورنيس",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/7508162-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Neil Gaiman وSam Kieth، صدرت عام 1991. التصنيف: قصص مصورة.",
   "author": [
@@ -6202,7 +6202,7 @@
   "section": "comics",
   "title_original": "Runaways",
   "title_english": "Runaways",
-  "title_arabic": "روناويس",
+  "title_arabic": "الهاربين",
   "cover_url": "https://covers.openlibrary.org/b/id/5392592-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Brian K. Vaughan وAdrian Alphona، صدرت عام 2004. التصنيف: خيال علمي، خيال، قصص مصورة.",
   "author": [
@@ -6248,7 +6248,7 @@
   "section": "comics",
   "title_original": "Jimmy Corrigan",
   "title_english": "Jimmy Corrigan",
-  "title_arabic": "جيممي كورريغان",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/873630-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Chris Ware، صدرت عام 1999. التصنيف: خيال، قصص مصورة.",
   "author": [
@@ -6292,7 +6292,7 @@
   "section": "comics",
   "title_original": "Tiger Moth, Insect Ninja",
   "title_english": "Tiger Moth, Insect Ninja",
-  "title_arabic": "تيغير موث ينسيكت نينجا",
+  "title_arabic": "فراشة النمر، حشرة النينجا",
   "cover_url": "https://covers.openlibrary.org/b/id/2005388-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Aaron Reynolds، صدرت عام 2006. التصنيف: قصص مصورة، خيال، غموض.",
   "author": [
@@ -6338,7 +6338,7 @@
   "section": "comics",
   "title_original": "The Trojan horse",
   "title_english": "The Trojan horse",
-  "title_arabic": "ثي تروجان هورسي",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/1559725-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Ron Fontes وJustine Fontes، صدرت عام 2006. التصنيف: قصص مصورة، خيال، أدب ناشئة.",
   "author": [
@@ -6384,7 +6384,7 @@
   "section": "comics",
   "title_original": "Season of Mists",
   "title_english": "Season of Mists",
-  "title_arabic": "سيسون وف ميستس",
+  "title_arabic": "موسم الضباب",
   "cover_url": "https://covers.openlibrary.org/b/id/797933-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Neil Gaiman وMarc Hempel، صدرت عام 1991. التصنيف: خيال، خارق للطبيعة، قصص مصورة.",
   "author": [
@@ -6431,7 +6431,7 @@
   "section": "comics",
   "title_original": "Artemis Fowl. The Graphic Novel",
   "title_english": "Artemis Fowl. The Graphic Novel",
-  "title_arabic": "ارتيميس فوول ثي غرافيك نوفيل",
+  "title_arabic": "أرتميس فاول. الرواية المصورة",
   "cover_url": "https://covers.openlibrary.org/b/id/12636250-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Eoin Colfer وAndrew Donkin، صدرت عام 2007. التصنيف: قصص مصورة، خيال، سحر.",
   "author": [
@@ -6479,7 +6479,7 @@
   "section": "comics",
   "title_original": "G.I. Joe",
   "title_english": "G.I. Joe",
-  "title_arabic": "غي جوي",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/9025410-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Larry Hama، صدرت عام 2009. التصنيف: قصص مصورة، خيال.",
   "author": [
@@ -6523,7 +6523,7 @@
   "section": "comics",
   "title_original": "Star Wars Legends Epic Collection",
   "title_english": "Star Wars Legends Epic Collection",
-  "title_arabic": "ستار وارس ليغيندس يبيك كولليكتيون",
+  "title_arabic": "مجموعة ملحمة حرب النجوم الأسطورية",
   "cover_url": "https://covers.openlibrary.org/b/id/8813042-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف W. Haden Blackman وTim Truman، صدرت عام 2003. التصنيف: خيال علمي، قصص مصورة.",
   "author": [
@@ -6570,7 +6570,7 @@
   "section": "comics",
   "title_original": "Big Nate in the Zone",
   "title_english": "Big Nate in the Zone",
-  "title_arabic": "بيغ ناتي ين ثي زوني",
+  "title_arabic": "نيت الكبير في المنطقة",
   "cover_url": "https://covers.openlibrary.org/b/id/7769751-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Lincoln Peirce، صدرت عام 2007. التصنيف: سلوك الحياة، قصص مصورة، خيال.",
   "author": [
@@ -6615,7 +6615,7 @@
   "section": "comics",
   "title_original": "Ghost Circles",
   "title_english": "Ghost Circles",
-  "title_arabic": "غوست كيركليس",
+  "title_arabic": "دوائر الأشباح",
   "cover_url": "https://covers.openlibrary.org/b/id/12648379-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Jeff Smith وJeff Smith، صدرت عام 2001. التصنيف: قصص مصورة، خارق للطبيعة، خيال.",
   "author": [
@@ -6663,7 +6663,7 @@
   "section": "comics",
   "title_original": "Mage",
   "title_english": "Mage",
-  "title_arabic": "ماغي",
+  "title_arabic": "بركه",
   "cover_url": "https://covers.openlibrary.org/b/id/844596-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Matt Wagner، صدرت عام 1986. التصنيف: قصص مصورة.",
   "author": [
@@ -6706,7 +6706,7 @@
   "section": "comics",
   "title_original": "1602",
   "title_english": "1602",
-  "title_arabic": "",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/7250987-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Neil Gaiman، صدرت عام 2003. التصنيف: قصص مصورة، تاريخ، أبطال خارقون.",
   "author": [
@@ -6751,7 +6751,7 @@
   "section": "comics",
   "title_original": "Far out fairy tales",
   "title_english": "Far out fairy tales",
-  "title_arabic": "فار اوت فايري تاليس",
+  "title_arabic": "حكايات خرافية بعيدة",
   "cover_url": "https://covers.openlibrary.org/b/id/13866811-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Sean Tulien وOtis Frampton، صدرت عام 2015. التصنيف: قصص مصورة.",
   "author": [
@@ -6801,7 +6801,7 @@
   "section": "comics",
   "title_original": "Terror",
   "title_english": "Terror",
-  "title_arabic": "تيررور",
+  "title_arabic": "إرهاب",
   "cover_url": "https://covers.openlibrary.org/b/id/748732-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Moench, Doug.، صدرت عام 1992. التصنيف: قصص مصورة، خيال.",
   "author": [
@@ -6845,7 +6845,7 @@
   "section": "comics",
   "title_original": "Pyongyang",
   "title_english": "Pyongyang",
-  "title_arabic": "بيونغيانغ",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/6873537-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Guy Delisle، صدرت عام 2003. التصنيف: قصص مصورة، كوميكس فرنسي بلجيكي، خيال.",
   "author": [
@@ -6890,7 +6890,7 @@
   "section": "comics",
   "title_original": "El corazón del Tártaro",
   "title_english": "El corazón del Tártaro",
-  "title_arabic": "يل كورازن ديل ترتارو",
+  "title_arabic": "قلب تارتارو",
   "cover_url": "https://covers.openlibrary.org/b/id/13176389-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Rosa Montero، صدرت عام 2001. التصنيف: خيال.",
   "author": [
@@ -6933,7 +6933,7 @@
   "section": "comics",
   "title_original": "Queer",
   "title_english": "Queer",
-  "title_arabic": "كوير",
+  "title_arabic": "مثلي",
   "cover_url": "https://covers.openlibrary.org/b/id/10459160-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Meg-John Barker وJules Scheele، صدرت عام 2016. التصنيف: غير خيالي، تاريخ، قصص مصورة.",
   "author": [
@@ -6983,7 +6983,7 @@
   "section": "comics",
   "title_original": "Cesar Chavez",
   "title_english": "Cesar Chavez",
-  "title_arabic": "كيسار تشافيز",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/1367074-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Eric Braun وHarry Roland، صدرت عام 2000. التصنيف: سيرة، تاريخ، سيرة ذاتية.",
   "author": [
@@ -7034,7 +7034,7 @@
   "section": "comics",
   "title_original": "Miss Peregrine's Home for Peculiar Children",
   "title_english": "Miss Peregrine's Home for Peculiar Children",
-  "title_arabic": "ميسس بيريغرينيس هومي فور بيكوليار تشيلدرين",
+  "title_arabic": "منزل الآنسة بيريجرين للأطفال المميزين",
   "cover_url": "https://covers.openlibrary.org/b/id/14416577-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Ransom Riggs، صدرت عام 2011. التصنيف: خارق للطبيعة، خيال، قصص بوليسية.",
   "author": [
@@ -7082,7 +7082,7 @@
   "section": "comics",
   "title_original": "The Explosive world of volcanoes with Max Axiom, Super scientist",
   "title_english": "The Explosive world of volcanoes with Max Axiom, Super scientist",
-  "title_arabic": "ثي يكسبلوسيفي وورلد وف فولكانويس ويث ماكس اكسيوم سوبير سكينتيست",
+  "title_arabic": "عالم البراكين المتفجر مع ماكس اكسيوم، العالم الخارق",
   "cover_url": "https://covers.openlibrary.org/b/id/5376774-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Christopher L. Harbo وTod G. Smith، صدرت عام 2007. التصنيف: قصص مصورة.",
   "author": [
@@ -7126,7 +7126,7 @@
   "section": "comics",
   "title_original": "Daredevil, Vol. 1",
   "title_english": "Daredevil, Vol. 1",
-  "title_arabic": "داريديفيل فول",
+  "title_arabic": "متهور، المجلد. 1",
   "cover_url": "https://covers.openlibrary.org/b/id/535513-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Kevin Smith وJimmy Palmiotti، صدرت عام 2000. التصنيف: قصص مصورة.",
   "author": [
@@ -7175,7 +7175,7 @@
   "section": "comics",
   "title_original": "Swamp Thing",
   "title_english": "Swamp Thing",
-  "title_arabic": "سوامب ثينغ",
+  "title_arabic": "شيء المستنقع",
   "cover_url": "https://covers.openlibrary.org/b/id/710358-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Alan Moore وLen Wein، صدرت عام 1987. التصنيف: قصص مصورة.",
   "author": [
@@ -7220,7 +7220,7 @@
   "section": "comics",
   "title_original": "3x3 eyes",
   "title_english": "3x3 eyes",
-  "title_arabic": "كس يييس",
+  "title_arabic": "عيون 3x3",
   "cover_url": "https://covers.openlibrary.org/b/id/14862551-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف 高田 裕三، صدرت عام 1993. التصنيف: قصص مصورة.",
   "author": [
@@ -7263,7 +7263,7 @@
   "section": "comics",
   "title_original": "Little White Duck",
   "title_english": "Little White Duck",
-  "title_arabic": "ليتتلي وهيتي دوك",
+  "title_arabic": "البطة البيضاء الصغيرة",
   "cover_url": "https://covers.openlibrary.org/b/id/11880361-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Andrés Vera Martínez وNa Liu، صدرت عام 2011. التصنيف: تاريخ، قصص مصورة، خيال.",
   "author": [
@@ -7309,7 +7309,7 @@
   "section": "comics",
   "title_original": "You're My Hero Charlie Brown!",
   "title_english": "You're My Hero Charlie Brown!",
-  "title_arabic": "ياوري مي هيرو تشارلي بروون",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/12528795-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Charles M. Schulz، صدرت عام 1961.",
   "author": [
@@ -7350,7 +7350,7 @@
   "section": "comics",
   "title_original": "Charlie Brown and Charles Schulz",
   "title_english": "Charlie Brown and Charles Schulz",
-  "title_arabic": "تشارلي بروون اند تشارليس شولز",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/7884875-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Charles M. Schulz وLee Mendelson، صدرت عام 1970.",
   "author": [
@@ -7392,7 +7392,7 @@
   "section": "comics",
   "title_original": "The Unsinkable Charlie Brown",
   "title_english": "The Unsinkable Charlie Brown",
-  "title_arabic": "ثي ونسينكابلي تشارلي بروون",
+  "title_arabic": "تشارلي براون غير القابل للغرق",
   "cover_url": "https://covers.openlibrary.org/b/id/6572570-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Charles M. Schulz، صدرت عام 1967.",
   "author": [
@@ -7433,7 +7433,7 @@
   "section": "comics",
   "title_original": "Good Grief, Charlie Brown!",
   "title_english": "Good Grief, Charlie Brown!",
-  "title_arabic": "غود غريف تشارلي بروون",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/12541407-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Charles M. Schulz، صدرت عام 1963.",
   "author": [
@@ -7474,7 +7474,7 @@
   "section": "comics",
   "title_original": "You'll Flip, Charlie Brown",
   "title_english": "You'll Flip, Charlie Brown",
-  "title_arabic": "ياولل فليب تشارلي بروون",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/10015992-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Charles M. Schulz، صدرت عام 1967.",
   "author": [
@@ -7515,7 +7515,7 @@
   "section": "comics",
   "title_original": "Skim",
   "title_english": "Skim",
-  "title_arabic": "سكيم",
+  "title_arabic": "المقشود",
   "cover_url": "https://covers.openlibrary.org/b/id/2679158-L.jpg",
   "description_arabic": "أول رواية نولان جديدة منذ 33 عامًا من أحد أساتذة هذا النوع، ماكس آلان كولينز، MWA Grandmaster ومؤلف كتاب Road to Perdition الحائز على جوائز.",
   "author": [
@@ -7558,7 +7558,7 @@
   "section": "comics",
   "title_original": "The assassination of Abraham Lincoln",
   "title_english": "The assassination of Abraham Lincoln",
-  "title_arabic": "ثي اسساسسيناتيون وف ابراهام لينكولن",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/9317285-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Kay Melchisedech Olson وOtha Zackariah Edward Lohse، صدرت عام 2000. التصنيف: قصص مصورة.",
   "author": [
@@ -7602,7 +7602,7 @@
   "section": "comics",
   "title_original": "You're the Greatest Charlie Brown",
   "title_english": "You're the Greatest Charlie Brown",
-  "title_arabic": "ياوري ثي غريتيست تشارلي بروون",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/12561200-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Charles M. Schulz، صدرت عام 1971.",
   "author": [
@@ -7643,7 +7643,7 @@
   "section": "comics",
   "title_original": "Peanuts",
   "title_english": "Peanuts",
-  "title_arabic": "بينوتس",
+  "title_arabic": "الفول السوداني",
   "cover_url": "https://covers.openlibrary.org/b/id/10389205-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Jennifer Fox وCharles M. Schulz، صدرت عام 2011. التصنيف: خيال.",
   "author": [
@@ -7693,7 +7693,7 @@
   "section": "comics",
   "title_original": "Snoopy Stars as Man's Best Friend",
   "title_english": "Snoopy Stars as Man's Best Friend",
-  "title_arabic": "سنوبي ستارس اس مانس بيست فريند",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/12539468-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Charles M. Schulz، صدرت عام 1989.",
   "author": [
@@ -7734,7 +7734,7 @@
   "section": "comics",
   "title_original": "Brazen",
   "title_english": "Brazen",
-  "title_arabic": "برازين",
+  "title_arabic": "وقح",
   "cover_url": "https://covers.openlibrary.org/b/id/14378951-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Pénélope Bagieu، صدرت عام 2018. التصنيف: قصص مصورة، سيرة، شباب.",
   "author": [
@@ -7779,7 +7779,7 @@
   "section": "comics",
   "title_original": "The Comics of Charles Schulz",
   "title_english": "The Comics of Charles Schulz",
-  "title_arabic": "ثي كوميكس وف تشارليس شولز",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/9226979-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Jared Gardner وIan Gordon، صدرت عام 2017. التصنيف: قصص مصورة، كوميكس وروايات مصورة، تاريخ.",
   "author": [
@@ -7825,7 +7825,7 @@
   "section": "comics",
   "title_original": "Mega manga",
   "title_english": "Mega manga",
-  "title_arabic": "ميغا مانغا",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/8140603-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Keith Sparrow، صدرت عام 2007. التصنيف: قصص مصورة.",
   "author": [
@@ -7868,7 +7868,7 @@
   "section": "comics",
   "title_original": "Thoreau at Walden",
   "title_english": "Thoreau at Walden",
-  "title_arabic": "ثوريو ات والدين",
+  "title_arabic": "ثورو في والدن",
   "cover_url": "https://covers.openlibrary.org/b/id/2815291-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف John Porcellino، صدرت عام 2008. التصنيف: فلسفة، قصص مصورة.",
   "author": [
@@ -7912,7 +7912,7 @@
   "section": "comics",
   "title_original": "Ciel",
   "title_english": "Ciel",
-  "title_arabic": "كيل",
+  "title_arabic": "سيل",
   "cover_url": "https://covers.openlibrary.org/b/id/13131573-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Sophie Labelle، صدرت عام 2018.",
   "author": [
@@ -7953,7 +7953,7 @@
   "section": "comics",
   "title_original": "Dans toutes les directions",
   "title_english": "Dans toutes les directions",
-  "title_arabic": "دانس تاوتيس ليس ديريكتيونس",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/12415557-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Sophie Labelle، صدرت عام 2019.",
   "author": [
@@ -7994,7 +7994,7 @@
   "section": "comics",
   "title_original": "Be My Valentine, Charlie Brown",
   "title_english": "Be My Valentine, Charlie Brown",
-  "title_arabic": "بي مي فالينتيني تشارلي بروون",
+  "title_arabic": null,
   "cover_url": "http://books.google.com/books/content?id=MSJxPgAACAAJ&printsec=frontcover&img=1&zoom=5&source=gbs_gdata",
   "description_arabic": "تم إنتاجه في الأصل للبث كبرنامج تلفزيوني خاص في عام 1975. \"15369\"--حاوية.",
   "author": [
@@ -8035,7 +8035,7 @@
   "section": "comics",
   "title_original": "Ultra Klutz",
   "title_english": "Ultra Klutz",
-  "title_arabic": "ولترا كلوتز",
+  "title_arabic": "الترا كلوتز",
   "cover_url": "https://covers.openlibrary.org/b/id/13865518-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Jeff Nicholson، صدرت عام 1996. التصنيف: قصص مصورة.",
   "author": [
@@ -8078,7 +8078,7 @@
   "section": "comics",
   "title_original": "Haunting the Korean diaspora",
   "title_english": "Haunting the Korean diaspora",
-  "title_arabic": "هاونتينغ ثي كورين دياسبورا",
+  "title_arabic": "يطارد الشتات الكوري",
   "cover_url": "http://books.google.com/books/content?id=ZNXCEQAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "تكشف غريس إم تشو كيف تأثر الكوريون في الولايات المتحدة بشدة بالحرب المنسية وتكشف عن الصمت والأسرار التي لا تزال تحيط بها، بحجة أن ذكريات الصدمة قد تم تمريرها دون وعي من خلال ...",
   "author": [
@@ -8124,7 +8124,7 @@
   "section": "comics",
   "title_original": "Elk's Run",
   "title_english": "Elk's Run",
-  "title_arabic": "يلكس رون",
+  "title_arabic": null,
   "cover_url": "http://books.google.com/books/content?id=qw91MLEPNb8C&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "مع مقدمة من تشارلي هيوستن، مؤلف كتاب \"مات بالفعل من طبعة الغلاف الورقي للتجارة\".",
   "author": [
@@ -8167,7 +8167,7 @@
   "section": "comics",
   "title_original": "Love and Kisses, Snoopy",
   "title_english": "Love and Kisses, Snoopy",
-  "title_arabic": "لوفي اند كيسسيس سنوبي",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/12553862-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Charles M. Schulz، صدرت عام 1976.",
   "author": [
@@ -8208,7 +8208,7 @@
   "section": "comics",
   "title_original": "The Snoopy Festival",
   "title_english": "The Snoopy Festival",
-  "title_arabic": "ثي سنوبي فيستيفال",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/12541560-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Charles M. Schulz، صدرت عام 1974. التصنيف: قصص مصورة.",
   "author": [
@@ -8251,7 +8251,7 @@
   "section": "comics",
   "title_original": "Snoopy Stars as The Sportsman",
   "title_english": "Snoopy Stars as The Sportsman",
-  "title_arabic": "سنوبي ستارس اس ثي سبورتسمان",
+  "title_arabic": "سنوبي ستارز في دور الرياضي",
   "cover_url": "https://covers.openlibrary.org/b/id/12554142-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Charles M. Schulz، صدرت عام 1988.",
   "author": [
@@ -8292,7 +8292,7 @@
   "section": "comics",
   "title_original": "Classroom Peanuts",
   "title_english": "Classroom Peanuts",
-  "title_arabic": "كلاسسروم بينوتس",
+  "title_arabic": "الفول السوداني الفصول الدراسية",
   "cover_url": "https://covers.openlibrary.org/b/id/12524421-L.jpg",
   "description_arabic": "مجموعة مختارة مسلية من الرسوم الكاريكاتورية \"Peanuts\" تؤرخ للتجارب التعليمية والمحن التي يواجهها تشارلي براون الفريد وسنوبي وبقية العصابة",
   "author": [
@@ -8335,7 +8335,7 @@
   "section": "comics",
   "title_original": "We Won't be Erased",
   "title_english": "We Won't be Erased",
-  "title_arabic": "وي وونت بي يراسيد",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/14811972-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Sophie Labelle، صدرت عام 2018.",
   "author": [
@@ -8376,7 +8376,7 @@
   "section": "comics",
   "title_original": "The Trans Agenda",
   "title_english": "The Trans Agenda",
-  "title_arabic": "ثي ترانس اغيندا",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/14811757-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Sophie Labelle، صدرت عام 2022.",
   "author": [
@@ -8417,7 +8417,7 @@
   "section": "comics",
   "title_original": "Add your own colors to the Rainbow!",
   "title_english": "Add your own colors to the Rainbow!",
-  "title_arabic": "ادد ياور وون كولورس تو ثي راينبوو",
+  "title_arabic": "أضف ألوانك الخاصة إلى قوس قزح!",
   "cover_url": "https://covers.openlibrary.org/b/id/14812634-L.jpg",
   "description_arabic": "كتاب تلوين عن الجنس والأشخاص المتنوعين جنسيًا مع أوصاف نصية مختصرة مصاحبة لكل رسم توضيحي.",
   "author": [
@@ -8458,7 +8458,7 @@
   "section": "comics",
   "title_original": "Ernie Pike",
   "title_english": "Ernie Pike",
-  "title_arabic": "يرني بيكي",
+  "title_arabic": null,
   "cover_url": "http://books.google.com/books/content?id=63mLAAAACAAJ&printsec=frontcover&img=1&zoom=5&source=gbs_gdata",
   "description_arabic": "قصة مصورة، من تأليف Hèctor G. Oesterheld وHugo Pratt، صدرت عام 2019. التصنيف: كوميكس وروايات مصورة.",
   "author": [
@@ -8502,7 +8502,7 @@
   "section": "comics",
   "title_original": "The Vietnam War",
   "title_english": "The Vietnam War",
-  "title_arabic": "ثي فيتنام وار",
+  "title_arabic": "حرب فيتنام",
   "cover_url": "http://books.google.com/books/content?id=b86OEAAAQBAJ&printsec=frontcover&img=1&zoom=5&source=gbs_gdata",
   "description_arabic": "استكشف قصصهم عن النضال والتضحية والشجاعة من خلال الأحداث المميزة التي حددت هذا الصراع. هذا الدليل المرئي هو القراءة المثالية لأي متحمس للتاريخ العسكري.",
   "author": [
@@ -8545,7 +8545,7 @@
   "section": "comics",
   "title_original": "Charlie Brown's 'Cyclopedia Volume 2",
   "title_english": "Charlie Brown's 'Cyclopedia Volume 2",
-  "title_arabic": "تشارلي بروونس كيكلوبيديا فولومي",
+  "title_arabic": "تشارلي براون 'حجم الموسوعة 2",
   "cover_url": "http://books.google.com/books/content?id=kHefvgEACAAJ&printsec=frontcover&img=1&zoom=5&source=gbs_gdata",
   "description_arabic": "ويتناول كل مجلد موضوعًا مختلفًا، مثل علم الفلك والأعياد والآلات والملابس والنقل وغيرها من المواضيع العلمية. يستخدم صيغة الأسئلة والأجوبة.",
   "author": [
@@ -8586,7 +8586,7 @@
   "section": "comics",
   "title_original": "Peanuts Guide to Life",
   "title_english": "Peanuts Guide to Life",
-  "title_arabic": "بينوتس غويدي تو ليفي",
+  "title_arabic": "دليل الفول السوداني للحياة",
   "cover_url": "https://covers.openlibrary.org/b/id/9502978-L.jpg",
   "description_arabic": "قصة مصورة، من تأليف Charles M. Schulz، صدرت عام 2004. التصنيف: سلوك الحياة.",
   "author": [
