@@ -2,6 +2,7 @@
 // The cache name carries the build number, so a new deploy starts clean and the
 // previous build's cache is deleted on activate instead of lingering forever.
 const CACHE_PREFIX = 'kira-universe';
+const IMAGES = 'kira-universe-images';
 let CACHE = CACHE_PREFIX;
 async function nameCache() {
   try {
@@ -38,6 +39,25 @@ self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
+
+  // Cover and page images come through our own proxy on another origin: they are
+  // the slowest thing on the page, so they are kept and served from here next time.
+  if (request.destination === 'image') {
+    event.respondWith(
+      caches.open(IMAGES).then((cache) =>
+        cache.match(request).then(
+          (hit) =>
+            hit ||
+            fetch(request).then((response) => {
+              if (response.ok) cache.put(request, response.clone());
+              return response;
+            }),
+        ),
+      ),
+    );
+    return;
+  }
+
   if (url.origin !== self.location.origin) return;
 
   // The published build number is always asked for live; a cached answer would
