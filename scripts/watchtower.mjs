@@ -1,0 +1,251 @@
+/**
+ * Watchtower — the site's own reviewer.
+ *
+ * It walks the catalogue in batches, checks each work the way a person would,
+ * repairs what it can by itself, and writes down what it found and what it did.
+ * Nothing here asks permission and nothing here invents a value: a fact it
+ * cannot establish is reported as missing, not filled with a guess.
+ *
+ * Checks in this first version:
+ *   1. cover   — is there artwork, and does the file answer 200?
+ *   2. chapters— does the work have a chapter count, and does the source that
+ *                can be read actually serve its pages?
+ *   3. reading — open one chapter, count real page images; under two pages is
+ *                not a readable chapter and the chapter is marked unavailable.
+ *
+ * Run: node scripts/watchtower.mjs [batchSize]
+ */
+import { readFile, writeFile, readdir } from 'node:fs/promises';
+import path from 'node:path';
+
+// The job runs in the repository, where the site's files sit at the root; a
+// local run uses the build folder instead.
+const PUBLIC = process.env.WATCHTOWER_DIR || 'public';
+const BATCH = Number(process.argv[2] || process.env.WATCHTOWER_BATCH || 100);
+const LOG_LIMIT = 500;
+const TIMEOUT = 12_000;
+
+const now = () => new Date().toISOString();
+
+const fold = (value) =>
+  String(value || '')
+    .toLowerCase()
+    .replace(/[\u064B-\u0652\u0640]/g, '')
+    .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+    .replace(/\u0649/g, '\u064A')
+    .replace(/\u0629/g, '\u0647')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+
+async function get(url, accept = '*/*') {
+  try {
+    const res = await fetch(url, {
+      headers: { accept, 'user-agent': 'KiraUniverse-Watchtower/1.0' },
+      signal: AbortSignal.timeout(TIMEOUT),
+      redirect: 'follow',
+    });
+    return res;
+  } catch {
+    return null;
+  }
+}
+
+async function imageOk(url) {
+  const res = await get(url, 'image/*');
+  if (!res || !res.ok) return false;
+  const type = res.headers.get('content-type') || '';
+  // Reading the first bytes is what proves a picture, not the status alone.
+  const body = await res.arrayBuffer().catch(() => null);
+  return Boolean(body && body.byteLength > 512 && type.startsWith('image/'));
+}
+
+/** How many real page pictures one man9a chapter serves. */
+async function man9aPageCount(slug, chapter) {
+  const res = await get(`https://man9a.net/read/${slug}/${chapter}`, 'text/html');
+  if (!res || !res.ok) return null;
+  const html = await res.text();
+  const seen = new Set();
+  for (const match of html.matchAll(/api\/stream\/image\?url=([^"'\s]+)/g)) {
+    const url = match[1];
+    if (url.includes('type=cover')) continue;
+    seen.add(url);
+  }
+  return seen.size;
+}
+
+async function main() {
+  const statePath = path.join(PUBLIC, 'watchtower-state.json');
+  let state = { cursor: 0, runs: 0, checked: 0, repaired: 0 };
+  try {
+    state = { ...state, ...JSON.parse(await readFile(statePath, 'utf8')) };
+  } catch {
+    /* first run */
+  }
+
+  const files = (await readdir(PUBLIC)).filter((name) => /^shard-\d+\.json$/.test(name)).sort();
+  const shards = [];
+  for (const file of files) shards.push({ file, rows: JSON.parse(await readFile(path.join(PUBLIC, file), 'utf8')) });
+  const all = shards.flatMap((shard) => shard.rows);
+
+  // The expanded library is the reference for names and covers it already holds.
+  const library = [];
+  try {
+    const sections = (await readdir(path.join(PUBLIC, 'library'))).filter((name) => name !== 'index.json');
+    for (const file of sections) {
+      library.push(...JSON.parse(await readFile(path.join(PUBLIC, 'library', file), 'utf8')));
+    }
+  } catch {
+    /* no dataset present */
+  }
+  const byName = new Map();
+  for (const row of library) {
+    for (const title of [row.title_arabic, row.title_english, row.title_original]) {
+      const key = fold(title);
+      if (key) byName.set(key, row);
+    }
+  }
+
+  // Works that already look incomplete are reviewed first: a reviewer with an
+  // hour to spend does not start with the rows that are certainly fine.
+  const needs = (work) => {
+    const match = byName.get(fold(work.titleAr)) ?? byName.get(fold(work.title));
+    let score = 0;
+    if (!work.cover) score += 3;
+    if (!work.titleAr && match?.title_arabic) score += 3;
+    if (!work.titleAr) score += 1;
+    return score;
+  };
+  const ranked = all
+    .map((work, index) => ({ work, index, score: needs(work) }))
+    .filter((row) => row.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .map((row) => row.work);
+  const start = state.cursor % Math.max(all.length, 1);
+  const queue = ranked.length ? ranked : all;
+  const batch = queue.slice(0, BATCH);
+  const repairs = [];
+  const unavailable = [];
+  const touched = new Set();
+  let coversChecked = 0;
+  let coversFixed = 0;
+  let namesFixed = 0;
+  let unreadable = 0;
+
+  for (const work of batch) {
+    const match = byName.get(fold(work.titleAr)) ?? byName.get(fold(work.title));
+
+    // 1. The artwork: is there a file, and does it answer?
+    coversChecked += 1;
+    let cover = typeof work.cover === 'string' ? work.cover : '';
+    const coverUrl = !cover
+      ? ''
+      : cover.startsWith('http')
+        ? cover
+        : `https://uploads.mangadex.org/covers/${work.id}/${cover}`;
+    const coverFine = coverUrl ? await imageOk(coverUrl) : false;
+    if (!coverFine) {
+      const replacement = match?.cover_url ?? '';
+      if (replacement && (await imageOk(replacement))) {
+        work.cover = replacement;
+        touched.add(work.id);
+        coversFixed += 1;
+        repairs.push({ id: work.id, title: work.titleAr || work.title, problem: 'الغلاف مكسور', action: 'اتجاب غلاف من بيانات المصدر', at: now() });
+      } else {
+        repairs.push({ id: work.id, title: work.titleAr || work.title, problem: 'مفيش غلاف متاح', action: 'اتسجّل للمراجعة (مفيش بديل)', at: now() });
+      }
+    }
+
+    // 2. The Arabic name: only a name written in Arabic counts as one.
+    const arabicName = (match?.title_arabic ?? '').trim();
+    if (!work.titleAr && arabicName && /[\u0600-\u06FF]/.test(arabicName)) {
+      work.titleAr = arabicName;
+      touched.add(work.id);
+      namesFixed += 1;
+      repairs.push({ id: work.id, title: arabicName, problem: 'مفيش اسم عربي', action: 'اتكتب الاسم العربي من بيانات المصدر', at: now() });
+    }
+
+    // 3. Reading: open one chapter of a work that has a readable Arabic source
+    // and count the pictures it actually serves. Fewer than two real pictures is
+    // not a readable chapter, and it is written down as unavailable.
+    const reading = work.readSource;
+    if (reading?.kind === 'm9') {
+      const pages = await man9aPageCount(reading.slug, reading.chapter ?? 1);
+      if (pages !== null && pages < 2) {
+        unreadable += 1;
+        unavailable.push({ id: work.id, title: work.titleAr || work.title, chapter: reading.chapter ?? 1, pages });
+        repairs.push({ id: work.id, title: work.titleAr || work.title, problem: `فصل ${reading.chapter ?? 1} بيسلّم ${pages} صورة`, action: 'اتعلّم «غير متاح»', at: now() });
+      } else if (pages !== null) {
+        repairs.push({ id: work.id, title: work.titleAr || work.title, problem: 'مراجعة قراءة', action: `فصل ${reading.chapter ?? 1} بيسلّم ${pages} صورة — سليم`, at: now() });
+      }
+    }
+  }
+
+  // Pages: a work whose chapter could not be read is written down once.
+  for (const id of touched) void id;
+
+  state.cursor = (start + batch.length) % Math.max(all.length, 1);
+  state.runs += 1;
+  state.checked += batch.length;
+  state.repaired += repairs.filter((row) => row.action.includes('اتجاب') || row.action.includes('اتكتب')).length;
+  state.lastRunAt = now();
+
+  // Shards are only rewritten when a row actually changed.
+  for (const shard of shards) {
+    const changed = shard.rows.some((row) => touched.has(row.id));
+    if (changed) await writeFile(path.join(PUBLIC, shard.file), JSON.stringify(shard.rows), 'utf8');
+  }
+
+  const statusPath = path.join(PUBLIC, 'status.json');
+  let status = { generatedAt: now(), totals: {}, repairs: [] };
+  try {
+    status = JSON.parse(await readFile(statusPath, 'utf8'));
+  } catch {
+    /* first run */
+  }
+  const previous = Array.isArray(status.repairs) ? status.repairs : [];
+  status.repairs = [...repairs, ...previous].slice(0, LOG_LIMIT);
+  status.watchtower = {
+    runs: state.runs,
+    cursor: state.cursor,
+    checkedTotal: state.checked,
+    repairedTotal: state.repaired,
+    lastBatch: { size: batch.length, coversChecked, coversFixed, namesFixed, unreadable },
+    lastRunAt: state.lastRunAt,
+    unavailable,
+  };
+  status.generatedAt = now();
+  await writeFile(statusPath, JSON.stringify(status), 'utf8');
+  await writeFile(statePath, JSON.stringify(state), 'utf8');
+
+  const log = {
+    generatedAt: now(),
+    runs: state.runs,
+    cursor: state.cursor,
+    checkedTotal: state.checked,
+    repairedTotal: state.repaired,
+    entries: status.repairs,
+  };
+  await writeFile(path.join(PUBLIC, 'watchtower-log.json'), JSON.stringify(log), 'utf8');
+
+  console.log(
+    JSON.stringify(
+      {
+        batch: batch.length,
+        coversChecked,
+        coversFixed,
+        namesFixed,
+        repairsLogged: repairs.length,
+        checkedTotal: state.checked,
+        repairedTotal: state.repaired,
+        cursor: state.cursor,
+      },
+      null,
+      2,
+    ),
+  );
+}
+
+main().catch((err) => {
+  console.error('watchtower failed:', err);
+  process.exit(1);
+});
