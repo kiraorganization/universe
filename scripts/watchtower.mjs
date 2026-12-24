@@ -37,11 +37,11 @@ const fold = (value) =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();
 
-async function get(url, accept = '*/*') {
+async function get(url, accept = '*/*', timeout = TIMEOUT) {
   try {
     const res = await fetch(url, {
       headers: { accept, 'user-agent': 'KiraUniverse-Watchtower/1.0' },
-      signal: AbortSignal.timeout(TIMEOUT),
+      signal: AbortSignal.timeout(timeout),
       redirect: 'follow',
     });
     return res;
@@ -59,11 +59,57 @@ async function imageOk(url) {
   return Boolean(body && body.byteLength > 512 && type.startsWith('image/'));
 }
 
+/** The slug a source would use for an English title. */
+const slugify = (value) =>
+  String(value || '')
+    .toLowerCase()
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+/**
+ * Find the page a readable Arabic source has for a work. The slug is the English
+ * title, so the two shapes a source uses are tried and the page's own title has
+ * to name the work before the link is accepted.
+ */
+const PROBE_LIMIT = Number(process.env.WATCHTOWER_PROBES || 40);
+let probesUsed = 0;
+
+async function findReadSource(work) {
+  if (probesUsed >= PROBE_LIMIT) return null;
+  probesUsed += 1;
+  const english = work.titleEn || work.title || '';
+  const slug = slugify(english);
+  if (!slug || slug.length < 3) return null;
+  for (const kind of ['manhwa', 'manhua']) {
+    const url = `https://man9a.net/${kind}/${slug}`;
+    const res = await get(url, 'text/html', 6000);
+    if (!res || !res.ok) continue;
+    const html = await res.text();
+    const title = (html.match(/<title>([^<]*)/) ?? [])[1] ?? '';
+    const wanted = english.toLowerCase().replace(/[^a-z0-9]+/g, ' ');
+    const seen = title.toLowerCase().replace(/[^a-z0-9]+/g, ' ');
+    if (wanted && seen.includes(wanted.trim())) return { kind: 'm9', slug, section: kind, url };
+  }
+  return null;
+}
+
 /** How many real page pictures one man9a chapter serves. */
 async function man9aPageCount(slug, chapter) {
   const res = await get(`https://man9a.net/read/${slug}/${chapter}`, 'text/html');
   if (!res || !res.ok) return null;
   const html = await res.text();
+  // The chapter page renders only the first pictures; the source's own answer for
+  // the chapter carries every page, and that is the number that counts.
+  const chapterId = (html.match(/chapterId=([0-9a-f]{16,})/i) ?? [])[1];
+  if (chapterId) {
+    const api = await get(`https://man9a.net/api/chapters/${chapterId}`, 'application/json');
+    if (api && api.ok) {
+      const body = await api.json().catch(() => null);
+      const pages = Array.isArray(body?.chapter?.pages) ? body.chapter.pages.length : 0;
+      if (pages) return pages;
+    }
+  }
   const seen = new Set();
   for (const match of html.matchAll(/api\/stream\/image\?url=([^"'\s]+)/g)) {
     const url = match[1];
@@ -130,6 +176,7 @@ async function main() {
   let coversFixed = 0;
   let namesFixed = 0;
   let unreadable = 0;
+  const mapped = new Map();
 
   for (const work of batch) {
     const match = byName.get(fold(work.titleAr)) ?? byName.get(fold(work.title));
@@ -164,6 +211,18 @@ async function main() {
       repairs.push({ id: work.id, title: arabicName, problem: 'مفيش اسم عربي', action: 'اتكتب الاسم العربي من بيانات المصدر', at: now() });
     }
 
+    // 2b. A work with no reading source gets one looked for, so the reading check
+    // has something real to check on the next pass.
+    if (!work.readSource && !mapped.has(work.id)) {
+      const found = await findReadSource(work);
+      if (found) {
+        work.readSource = { kind: 'm9', slug: found.slug, chapter: 1 };
+        touched.add(work.id);
+        mapped.set(work.id, { ...found, title: work.titleAr || work.title });
+        repairs.push({ id: work.id, title: work.titleAr || work.title, problem: 'مفيش مصدر قراءة مربوط', action: `اتربط بمصدر ${found.section} (${found.slug})`, at: now() });
+      }
+    }
+
     // 3. Reading: open one chapter of a work that has a readable Arabic source
     // and count the pictures it actually serves. Fewer than two real pictures is
     // not a readable chapter, and it is written down as unavailable.
@@ -175,7 +234,19 @@ async function main() {
         unavailable.push({ id: work.id, title: work.titleAr || work.title, chapter: reading.chapter ?? 1, pages });
         repairs.push({ id: work.id, title: work.titleAr || work.title, problem: `فصل ${reading.chapter ?? 1} بيسلّم ${pages} صورة`, action: 'اتعلّم «غير متاح»', at: now() });
       } else if (pages !== null) {
-        repairs.push({ id: work.id, title: work.titleAr || work.title, problem: 'مراجعة قراءة', action: `فصل ${reading.chapter ?? 1} بيسلّم ${pages} صورة — سليم`, at: now() });
+        // The page the source serves in its HTML is not always the whole chapter:
+        // a reader that loads more with its own script leaves the HTML short. A
+        // short count is recorded as unconfirmed, never as healthy.
+        const confirmed = pages > 3;
+        repairs.push({
+          id: work.id,
+          title: work.titleAr || work.title,
+          problem: 'مراجعة قراءة',
+          action: confirmed
+            ? `فصل ${reading.chapter ?? 1} بيسلّم ${pages} صورة — سليم`
+            : `فصل ${reading.chapter ?? 1} بيسلّم ${pages} صور في HTML — العدد الحقيقي غير مؤكد`,
+          at: now(),
+        });
       }
     }
   }
