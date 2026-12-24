@@ -703,7 +703,7 @@
   "status": "completed",
   "chapters": 106,
   "volumes": null,
-  "rating": 7.0,
+  "rating": 7,
   "rating_source": "AniList",
   "rating_count": 15153,
   "language": "zh",
@@ -848,6 +848,10 @@
     "url": "https://anilist.co/manga/101408",
     "provider": "AniList"
    }
+  ],
+  "aliases": [
+   "التمجيد",
+   "Apotheosis"
   ]
  },
  {
@@ -935,7 +939,7 @@
   "status": "ongoing",
   "chapters": null,
   "volumes": null,
-  "rating": 8.0,
+  "rating": 8,
   "rating_source": "AniList",
   "rating_count": 12518,
   "language": "zh",
@@ -1394,7 +1398,7 @@
   "status": "ongoing",
   "chapters": 177,
   "volumes": null,
-  "rating": 8.0,
+  "rating": 8,
   "rating_source": "AniList",
   "rating_count": 10530,
   "language": "zh",
@@ -2059,10 +2063,11 @@
   "title_english": "Lord of the Mysteries",
   "title_arabic": "سيد الأسرار",
   "cover_url": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b125291-5UbQcPd0JwiV.png",
-  "description_arabic": "مع المد المتصاعد للطاقة البخارية والآلات، من يستطيع أن يقترب من أن يصبح متجاوزًا؟ في ظل ضباب التاريخ والظلام، من أو ما هو الشر الكامن الذي يهمس في آذاننا؟",
+  "description_arabic": "امتلك Zhou Mingrui كلاين موريتي وولد من جديد والذي انتحر بسبب القطعة الأثرية المختومة \"ملاحظات عائلة Antigonus\". أقام Zhou Mingrui مرة أخرى \"حفل نقل\" من أجل العودة إلى الأرض، لكنه دخل بطريق الخطأ إلى مساحة ضباب رمادية غامضة. خلال هذه العملية، قام عن غير قصد بسحب وعي أودري هول وألجر ويلسون إلى مساحة الضباب الرمادي.",
   "author": [
    "Ai Qianshui de Wuzei",
-   "V"
+   "V",
+   "Chun Ba"
   ],
   "artist": null,
   "genres": [
@@ -2107,7 +2112,36 @@
     "field": "cover",
     "url": "https://anilist.co/manga/125291",
     "provider": "AniList"
+   },
+   {
+    "field": "titles",
+    "url": "https://anilist.co/manga/188249",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating",
+    "url": "https://anilist.co/manga/188249",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating_count",
+    "url": "https://anilist.co/manga/188249",
+    "provider": "AniList popularity (users with the title on a list)"
+   },
+   {
+    "field": "chapters",
+    "url": "https://anilist.co/manga/188249",
+    "provider": "AniList"
+   },
+   {
+    "field": "cover",
+    "url": "https://anilist.co/manga/188249",
+    "provider": "AniList"
    }
+  ],
+  "aliases": [
+   "سيد الألغاز",
+   "Lord of Mysteries"
   ]
  },
  {
@@ -3314,7 +3348,7 @@
   "status": "ongoing",
   "chapters": null,
   "volumes": null,
-  "rating": 7.0,
+  "rating": 7,
   "rating_source": "AniList",
   "rating_count": 5450,
   "language": "zh",
@@ -3696,7 +3730,7 @@
   "status": "ongoing",
   "chapters": 191,
   "volumes": null,
-  "rating": 7.0,
+  "rating": 7,
   "rating_source": "AniList",
   "rating_count": 5167,
   "language": "zh",
@@ -3813,7 +3847,7 @@
   "status": "completed",
   "chapters": 202,
   "volumes": null,
-  "rating": 7.0,
+  "rating": 7,
   "rating_source": "AniList",
   "rating_count": 5122,
   "language": "zh",
@@ -3898,67 +3932,6 @@
   ]
  },
  {
-  "id": "lord-of-mysteries",
-  "section": "chinese_manhua",
-  "title_original": "诡秘之主",
-  "title_english": "Lord of Mysteries",
-  "title_arabic": "سيد الألغاز",
-  "cover_url": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx188249-Z9pRMdXVc4dh.png",
-  "description_arabic": "امتلك Zhou Mingrui كلاين موريتي وولد من جديد والذي انتحر بسبب القطعة الأثرية المختومة \"ملاحظات عائلة Antigonus\". أقام Zhou Mingrui مرة أخرى \"حفل نقل\" من أجل العودة إلى الأرض، لكنه دخل بطريق الخطأ إلى مساحة ضباب رمادية غامضة. خلال هذه العملية، قام عن غير قصد بسحب وعي أودري هول وألجر ويلسون إلى مساحة الضباب الرمادي.",
-  "author": [
-   "Ai Qianshui de Wuzei",
-   "Chun Ba"
-  ],
-  "artist": [
-   "Yuanyan de Qiqiu"
-  ],
-  "genres": [
-   "أكشن",
-   "دراما",
-   "فانتازيا",
-   "رعب",
-   "غموض",
-   "إثارة"
-  ],
-  "country": "CN",
-  "year": 2025,
-  "status": "ongoing",
-  "chapters": 8,
-  "volumes": null,
-  "rating": 8.4,
-  "rating_source": "AniList",
-  "rating_count": 5025,
-  "language": "zh",
-  "source_url": "https://anilist.co/manga/188249",
-  "sources": [
-   {
-    "field": "titles",
-    "url": "https://anilist.co/manga/188249",
-    "provider": "AniList"
-   },
-   {
-    "field": "rating",
-    "url": "https://anilist.co/manga/188249",
-    "provider": "AniList"
-   },
-   {
-    "field": "rating_count",
-    "url": "https://anilist.co/manga/188249",
-    "provider": "AniList popularity (users with the title on a list)"
-   },
-   {
-    "field": "chapters",
-    "url": "https://anilist.co/manga/188249",
-    "provider": "AniList"
-   },
-   {
-    "field": "cover",
-    "url": "https://anilist.co/manga/188249",
-    "provider": "AniList"
-   }
-  ]
- },
- {
   "id": "mr-zombie",
   "section": "chinese_manhua",
   "title_original": "江思先生",
@@ -3983,7 +3956,7 @@
   "status": "ongoing",
   "chapters": 125,
   "volumes": null,
-  "rating": 7.0,
+  "rating": 7,
   "rating_source": "AniList",
   "rating_count": 4966,
   "language": "zh",
@@ -4786,7 +4759,7 @@
   "status": "ongoing",
   "chapters": 236,
   "volumes": null,
-  "rating": 7.0,
+  "rating": 7,
   "rating_source": "AniList",
   "rating_count": 4387,
   "language": "zh",
@@ -5013,7 +4986,7 @@
   "status": "ongoing",
   "chapters": 72,
   "volumes": null,
-  "rating": 8.0,
+  "rating": 8,
   "rating_source": "AniList",
   "rating_count": 4247,
   "language": "zh",
@@ -5069,7 +5042,7 @@
   "status": "ongoing",
   "chapters": 179,
   "volumes": null,
-  "rating": 8.0,
+  "rating": 8,
   "rating_source": "AniList",
   "rating_count": 4210,
   "language": "zh",
@@ -5643,7 +5616,7 @@
   "status": "completed",
   "chapters": 120,
   "volumes": null,
-  "rating": 6.0,
+  "rating": 6,
   "rating_source": "AniList",
   "rating_count": 3906,
   "language": "zh",
@@ -6541,7 +6514,7 @@
   "status": "completed",
   "chapters": 361,
   "volumes": null,
-  "rating": 6.0,
+  "rating": 6,
   "rating_source": "AniList",
   "rating_count": 3500,
   "language": "zh",
@@ -6880,7 +6853,7 @@
   "status": "ongoing",
   "chapters": null,
   "volumes": null,
-  "rating": 7.0,
+  "rating": 7,
   "rating_source": "AniList",
   "rating_count": 3363,
   "language": "zh",
@@ -7879,7 +7852,7 @@
   "status": "ongoing",
   "chapters": 450,
   "volumes": null,
-  "rating": 7.0,
+  "rating": 7,
   "rating_source": "AniList",
   "rating_count": 3099,
   "language": "zh",
@@ -8446,7 +8419,7 @@
   "status": "ongoing",
   "chapters": null,
   "volumes": null,
-  "rating": 6.0,
+  "rating": 6,
   "rating_source": "AniList",
   "rating_count": 2939,
   "language": "zh",
@@ -8666,7 +8639,7 @@
   "status": "completed",
   "chapters": 156,
   "volumes": null,
-  "rating": 7.0,
+  "rating": 7,
   "rating_source": "AniList",
   "rating_count": 2891,
   "language": "zh",
