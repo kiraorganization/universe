@@ -22,6 +22,10 @@ import path from 'node:path';
 // local run uses the build folder instead.
 const PUBLIC = process.env.WATCHTOWER_DIR || 'public';
 const BATCH = Number(process.argv[2] || process.env.WATCHTOWER_BATCH || 100);
+// The five-minute run does the cheap checks only (artwork, Arabic name, a mapped
+// source). Opening chapters is what costs a source real requests, so that audit
+// runs on its own slower schedule: `node scripts/watchtower.mjs 40 --deep`.
+const DEEP = process.argv.includes('--deep') || process.env.WATCHTOWER_DEEP === '1';
 const LOG_LIMIT = 500;
 const TIMEOUT = 12_000;
 
@@ -76,7 +80,13 @@ async function get(url, accept = '*/*', timeout = TIMEOUT) {
       signal: AbortSignal.timeout(timeout),
       redirect: 'follow',
     });
-    if (res.status === 429 || res.status === 403) state.blocked = true;
+    if (res.status === 429 || res.status === 403) {
+      // Backing off beats retrying: the next run starts later, the source is left
+      // alone for the rest of this one.
+      state.blocked = true;
+      state.status = res.status;
+      await sleep(1500);
+    }
     urlCache.set(url, res);
     return res.clone();
   } catch {
@@ -217,14 +227,25 @@ async function main() {
     const match = byName.get(fold(work.titleAr)) ?? byName.get(fold(work.title));
 
     // 1. The artwork: is there a file, and does it answer?
-    coversChecked += 1;
+    // A cover that answered a week ago does not need to be fetched again: the
+    // point of the five-minute run is to catch what broke, not to re-download
+    // every picture in the catalogue.
+    const verifiedAt = state.covers?.[work.id] ?? 0;
+    const coverKnownGood = !DEEP && Date.now() - verifiedAt < 7 * 24 * 3600 * 1000;
+    if (coverKnownGood) {
+      coversChecked += 1;
+    } else {
     let cover = typeof work.cover === 'string' ? work.cover : '';
     const coverUrl = !cover
       ? ''
       : cover.startsWith('http')
         ? cover
         : `https://uploads.mangadex.org/covers/${work.id}/${cover.replace(/\.(256|512)\.jpg$/i, '')}.256.jpg`;
-    const coverFine = coverUrl ? await imageOk(coverUrl) : false;
+    const coverFine = coverKnownGood || (coverUrl ? await imageOk(coverUrl) : false);
+    if (coverFine && coverUrl) {
+      state.covers = state.covers ?? {};
+      state.covers[work.id] = Date.now();
+    }
     if (!coverFine) {
       const replacement = match?.cover_url ?? '';
       if (replacement && (await imageOk(replacement))) {
@@ -235,6 +256,7 @@ async function main() {
       } else {
         repairs.push({ id: work.id, title: work.titleAr || work.title, problem: 'مفيش غلاف متاح', action: 'اتسجّل للمراجعة (مفيش بديل)', at: now() });
       }
+    }
     }
 
     // 2. The Arabic name: only a name written in Arabic counts as one.
@@ -248,7 +270,7 @@ async function main() {
 
     // 2b. A work with no reading source gets one looked for, so the reading check
     // has something real to check on the next pass.
-    if (!work.readSource && !mapped.has(work.id)) {
+    if (DEEP && !work.readSource && !mapped.has(work.id)) {
       const found = await findReadSource(work);
       if (found) {
         work.readSource = { kind: 'm9', slug: found.slug, chapter: 1 };
@@ -261,7 +283,7 @@ async function main() {
     // 3. Reading: open one chapter of a work that has a readable Arabic source
     // and count the pictures it actually serves. Fewer than two real pictures is
     // not a readable chapter, and it is written down as unavailable.
-    const reading = work.readSource;
+    const reading = DEEP ? work.readSource : null;
     if (reading?.kind === 'm9') {
       const pages = await man9aPageCount(reading.slug, reading.chapter ?? 1);
       if (pages !== null && pages < 2) {
@@ -353,6 +375,7 @@ async function main() {
     JSON.stringify(
       {
         batch: batch.length,
+        mode: DEEP ? 'deep' : 'cheap',
         sources: [...hostState.entries()].map(([host, info]) => ({ host, requests: info.count, blocked: info.blocked })),
         coversChecked,
         coversFixed,

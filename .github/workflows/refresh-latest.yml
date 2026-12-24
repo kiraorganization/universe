@@ -3,6 +3,7 @@ name: Refresh latest chapters
 on:
   schedule:
     - cron: '*/5 * * * *'
+    - cron: '7 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -20,12 +21,22 @@ jobs:
         run: node scripts/build-latest.mjs
       - name: Audit the catalogue and repair what the sources answer
         run: node scripts/audit-catalog.mjs
-      - name: Watchtower — review a batch of works and repair what it can
+      - name: Watchtower — cheap checks every run (artwork, Arabic name, mapped source)
         env:
           WATCHTOWER_DIR: .
           WATCHTOWER_HOST_GAP_MS: '1200'
-          WATCHTOWER_HOST_BUDGET: '30'
+          WATCHTOWER_HOST_BUDGET: '20'
         run: node scripts/watchtower.mjs 20
+      # Opening a chapter is the expensive part, and the sources answer a burst of
+      # chapter requests with a block. It runs once an hour, on a small batch.
+      - name: Watchtower — chapter audit (hourly)
+        if: github.event.schedule == '7 * * * *'
+        env:
+          WATCHTOWER_DIR: .
+          WATCHTOWER_HOST_GAP_MS: '2000'
+          WATCHTOWER_HOST_BUDGET: '12'
+          WATCHTOWER_PROBES: '10'
+        run: node scripts/watchtower.mjs 12 --deep
       - name: Commit only when something changed
         run: |
           git config user.name "kira-bot"
