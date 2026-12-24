@@ -4,7 +4,7 @@
   "section": "books",
   "title_original": "The Devotional Bible for Dads",
   "title_english": "The Devotional Bible for Dads",
-  "title_arabic": "ثي ديفوتيونال بيبلي فور دادس",
+  "title_arabic": "الكتاب المقدس التعبدي للآباء",
   "cover_url": "https://covers.openlibrary.org/b/id/12707846-L.jpg",
   "description_arabic": "كتاب، من تأليف Bible، صدرت عام 1200. التصنيف: تاريخ.",
   "author": [
@@ -47,7 +47,7 @@
   "section": "books",
   "title_original": "Pride and Prejudice",
   "title_english": "Pride and Prejudice",
-  "title_arabic": "بريدي اند بريجوديكي",
+  "title_arabic": null,
   "cover_url": "http://books.google.com/books/content?id=gwgON2IwgDUC&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "إصدار Insight مع ملاحظات جانبية جذابة تقدم خلفية عن العادات الاجتماعية، والأفكار حول موضوعات الإيمان في الكتاب، وغيرها من المعلومات الجذابة، أنت مدعو للاستمتاع بواحدة من أكثر الروايات المبهجة والمحبوبة والدائمة على الإطلاق...",
   "author": [
@@ -90,7 +90,7 @@
   "section": "books",
   "title_original": "The Picture of Dorian Gray",
   "title_english": "The Picture of Dorian Gray",
-  "title_arabic": "ثي بيكتوري وف دوريان غري",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/14314858-L.jpg",
   "description_arabic": "كتاب، من تأليف Oscar Wilde، صدرت عام 1890. التصنيف: فانتازيا، خيال، سلوك الحياة.",
   "author": [
@@ -138,7 +138,7 @@
   "section": "books",
   "title_original": "Sense and Sensibility",
   "title_english": "Sense and Sensibility",
-  "title_arabic": "سينسي اند سينسيبيليتي",
+  "title_arabic": "الشعور والحساسية",
   "cover_url": "https://covers.openlibrary.org/b/id/9278292-L.jpg",
   "description_arabic": "كتاب، من تأليف Jane Austen، صدرت عام 1811. التصنيف: قصص حب، تاريخ، رومانسية.",
   "author": [
@@ -184,7 +184,7 @@
   "section": "books",
   "title_original": "Don Quijote de la Mancha",
   "title_english": "Don Quijote de la Mancha",
-  "title_arabic": "دون كويجوتي دي لا مانتشا",
+  "title_arabic": "دون كيشوت دي لا مانشا",
   "cover_url": "http://books.google.com/books/content?id=CPWlxufKqp4C&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "كتاب، من تأليف Miguel de Cervantes Saavedra، صدرت عام 1600. التصنيف: خيال.",
   "author": [
@@ -227,7 +227,7 @@
   "section": "books",
   "title_original": "Madame Bovary",
   "title_english": "Madame Bovary",
-  "title_arabic": "مادامي بوفاري",
+  "title_arabic": null,
   "cover_url": "http://books.google.com/books/content?id=a0qJLvmPe5YC&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "لكن الحياة مع زوجها الطبيب الريفي في المقاطعات مملة للغاية، وتبدأ في علاقات حب لتحقيق خيالاتها. هذه الترجمة الجديدة التي قامت بها مارغريت مولدون تجسد بشكل مثالي أسلوب فلوبير المميز.",
   "author": [
@@ -271,7 +271,7 @@
   "section": "books",
   "title_original": "Great Expectations",
   "title_english": "Great Expectations",
-  "title_arabic": "غريت يكسبيكتاتيونس",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/13322313-L.jpg",
   "description_arabic": "كتاب، من تأليف Charles Dickens، صدرت عام 1861. التصنيف: سلوك الحياة، دراما، خيال.",
   "author": [
@@ -317,7 +317,7 @@
   "section": "books",
   "title_original": "La Divina Commedia",
   "title_english": "La Divina Commedia",
-  "title_arabic": "لا ديفينا كومميديا",
+  "title_arabic": "لا ديفينا كوميديا",
   "cover_url": "http://books.google.com/books/content?id=-4uEzwEACAAJ&printsec=frontcover&img=1&zoom=5&source=gbs_gdata",
   "description_arabic": "تم اختيار هذا العمل من قبل العلماء باعتباره ذا أهمية ثقافية، وهو جزء من القاعدة المعرفية للحضارة كما نعرفها. هذا العمل موجود في \"المجال العام في الولايات المتحدة الأمريكية، وربما في دول أخرى.",
   "author": [
@@ -360,7 +360,7 @@
   "section": "books",
   "title_original": "Анна Каренина",
   "title_english": "Анна Каренина",
-  "title_arabic": "",
+  "title_arabic": null,
   "cover_url": "http://books.google.com/books/content?id=c4wolyWgqagC&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "من النادر أن تجد قارئًا للكتاب لا يعاني من نفس النوع من الاضطرابات العاطفية: آنا كارنينا مليئة بالشخصيات الرئيسية والثانوية التي توجد في حد ذاتها وتجسد بالكامل شخصيتها الروسية في منتصف القرن التاسع عشر.",
   "author": [
@@ -403,7 +403,7 @@
   "section": "books",
   "title_original": "Persuasion",
   "title_english": "Persuasion",
-  "title_arabic": "بيرسواسيون",
+  "title_arabic": "الإقناع",
   "cover_url": "http://books.google.com/books/content?id=QcIKEAAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "الإقناع (1817) هي الرواية الأخيرة التي كتبتها الكاتبة الإنجليزية جين أوستن، وأول رواية تُنسب إلى اسمها.",
   "author": [
@@ -446,7 +446,7 @@
   "section": "books",
   "title_original": "The Taming of the Shrew",
   "title_english": "The Taming of the Shrew",
-  "title_arabic": "ثي تامينغ وف ثي شريو",
+  "title_arabic": "ترويض النمرة",
   "cover_url": "https://covers.openlibrary.org/b/id/7889534-L.jpg",
   "description_arabic": "كتاب، من تأليف William Shakespeare، صدرت عام 1631. التصنيف: دراما، تاريخ، غير خيالي.",
   "author": [
@@ -492,7 +492,7 @@
   "section": "books",
   "title_original": "Moby Dick",
   "title_english": "Moby Dick",
-  "title_arabic": "موبي ديك",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/10544254-L.jpg",
   "description_arabic": "كتاب، من تأليف Herman Melville، صدرت عام 1851. التصنيف: خيال، دراما، علم نفس.",
   "author": [
@@ -538,7 +538,7 @@
   "section": "books",
   "title_original": "Walden",
   "title_english": "Walden",
-  "title_arabic": "والدين",
+  "title_arabic": "والدن",
   "cover_url": "http://books.google.com/books/content?id=Km8PGu0IktgC&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "والدن: طبعة مشروحة تحتوي على النص النهائي للكتاب مع ملاحظات مستفيضة عن حياة ثورو وأوقاته من قبل كاتب السيرة الذاتية والناقد المتميز والتر هاردينج.",
   "author": [
@@ -586,7 +586,7 @@
   "section": "books",
   "title_original": "Moll Flanders",
   "title_english": "Moll Flanders",
-  "title_arabic": "مولل فلانديرس",
+  "title_arabic": null,
   "cover_url": "http://books.google.com/books/content?id=mu6g9Lc3iQ0C&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "كتب دانييل ديفو رواية مول فلاندرز عام 1722، بعد رواية روبنسون كروزو الناجحة للغاية. كان عمل ديفو السياسي متوقفًا في ذلك الوقت، على الرغم من أن تجربته مع حزب اليمين تتألق في الرواية.",
   "author": [
@@ -629,7 +629,7 @@
   "section": "books",
   "title_original": "Les trois Mousquetaires",
   "title_english": "Les trois Mousquetaires",
-  "title_arabic": "ليس ترويس ماوسكويتايريس",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/11929973-L.jpg",
   "description_arabic": "كتاب، من تأليف Alexandre Dumas، صدرت عام 1844. التصنيف: تاريخ، خيال.",
   "author": [
@@ -673,7 +673,7 @@
   "section": "books",
   "title_original": "Candide",
   "title_english": "Candide",
-  "title_arabic": "كانديدي",
+  "title_arabic": "كانديد",
   "cover_url": "http://books.google.com/books/content?id=oMl4DwAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "يمكن أن تستغرق عملية تحويل عناوين الكتب الإلكترونية والأغلفة الورقية وتوزيعها وقتًا طويلاً، ولكن العمل لا يستحق كل هذا الجهد، حيث لدينا بعض الأغلفة الملونة والمبهجة التي رأيتها منذ فترة.",
   "author": [
@@ -762,7 +762,7 @@
   "section": "books",
   "title_original": "Narrative of the life of Frederick Douglass",
   "title_english": "Narrative of the life of Frederick Douglass",
-  "title_arabic": "نارراتيفي وف ثي ليفي وف فريديريك داوغلاسس",
+  "title_arabic": "قصة حياة فريدريك دوغلاس",
   "cover_url": "http://books.google.com/books/content?id=l10sLOdS_OUC&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "تعد هذه الطبعة عنصرًا أساسيًا في العديد من الدورات التدريبية في الأدب والتاريخ الأمريكي، وقد تم تعزيز هذه الطبعة بمقدمة البروفيسور جيتس وببليوغرافياها، وستكون ضرورية لجميع قراء الأدب الأمريكي.",
   "author": [
@@ -805,7 +805,7 @@
   "section": "books",
   "title_original": "Twelve years a slave",
   "title_english": "Twelve years a slave",
-  "title_arabic": "تويلفي ييرس ا سلافي",
+  "title_arabic": null,
   "cover_url": "http://books.google.com/books/content?id=m6IHEgAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "يستند إصدار Broadview هذا إلى الطبعة الأولى لعام 1853 ويتضمن الرسوم التوضيحية الأصلية.",
   "author": [
@@ -848,7 +848,7 @@
   "section": "books",
   "title_original": "Hard Times",
   "title_english": "Hard Times",
-  "title_arabic": "هارد تيميس",
+  "title_arabic": "الأوقات الصعبة",
   "cover_url": "http://books.google.com/books/content?id=lR5Ab14UFB4C&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "يستعيد شخصية وأجواء هذه الحقبة الدرامية في مجموعة من الذكريات لكل من الأمريكيين المشهورين والغامضين.",
   "author": [
@@ -891,7 +891,7 @@
   "section": "books",
   "title_original": "The Moonstone",
   "title_english": "The Moonstone",
-  "title_arabic": "ثي مونستوني",
+  "title_arabic": "حجر القمر",
   "cover_url": "https://covers.openlibrary.org/b/id/8237041-L.jpg",
   "description_arabic": "كتاب، من تأليف Wilkie Collins، صدرت عام 1800. التصنيف: خيال، شرطة، دراما.",
   "author": [
@@ -939,7 +939,7 @@
   "section": "books",
   "title_original": "Troilus and Cressida",
   "title_english": "Troilus and Cressida",
-  "title_arabic": "ترويلوس اند كريسسيدا",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/8789523-L.jpg",
   "description_arabic": "كتاب، من تأليف William Shakespeare، صدرت عام 1609. التصنيف: دراما، خيال، سيرة.",
   "author": [
@@ -985,7 +985,7 @@
   "section": "books",
   "title_original": "Richard II",
   "title_english": "Richard II",
-  "title_arabic": "ريتشارد يي",
+  "title_arabic": "ريتشارد الثاني",
   "cover_url": "https://covers.openlibrary.org/b/id/9069548-L.jpg",
   "description_arabic": "كتاب، من تأليف William Shakespeare، صدرت عام 1597. التصنيف: دراما، تاريخ، خيال.",
   "author": [
@@ -1030,7 +1030,7 @@
   "section": "books",
   "title_original": "Henry IV, Part 1",
   "title_english": "Henry IV, Part 1",
-  "title_arabic": "هينري يف بارت",
+  "title_arabic": "هنري الرابع، الجزء الأول",
   "cover_url": "https://covers.openlibrary.org/b/id/116833-L.jpg",
   "description_arabic": "كتاب، من تأليف William Shakespeare، صدرت عام 1598. التصنيف: دراما، تاريخ، خيال.",
   "author": [
@@ -1075,7 +1075,7 @@
   "section": "books",
   "title_original": "Antony and Cleopatra",
   "title_english": "Antony and Cleopatra",
-  "title_arabic": "انتوني اند كليوباترا",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/8222096-L.jpg",
   "description_arabic": "كتاب، من تأليف William Shakespeare، صدرت عام 1734. التصنيف: دراما، خيال، تاريخ.",
   "author": [
@@ -1121,7 +1121,7 @@
   "section": "books",
   "title_original": "Cymbeline",
   "title_english": "Cymbeline",
-  "title_arabic": "كيمبيليني",
+  "title_arabic": "سيمبلين",
   "cover_url": "https://covers.openlibrary.org/b/id/8997203-L.jpg",
   "description_arabic": "كتاب، من تأليف William Shakespeare، صدرت عام 1734. التصنيف: دراما، تاريخ، خيال.",
   "author": [
@@ -1166,7 +1166,7 @@
   "section": "books",
   "title_original": "My Ántonia",
   "title_english": "My Ántonia",
-  "title_arabic": "مي نتونيا",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/8369013-L.jpg",
   "description_arabic": "كتاب، من تأليف Willa Cather، صدرت عام 1818. التصنيف: خيال، قصص حب، تاريخ.",
   "author": [
@@ -1213,7 +1213,7 @@
   "section": "books",
   "title_original": "The Old Curiosity Shop",
   "title_english": "The Old Curiosity Shop",
-  "title_arabic": "ثي ولد كوريوسيتي شوب",
+  "title_arabic": "متجر الفضول القديم",
   "cover_url": "https://covers.openlibrary.org/b/id/13119794-L.jpg",
   "description_arabic": "كتاب، من تأليف Charles Dickens، صدرت عام 1800. التصنيف: خيال، تاريخ.",
   "author": [
@@ -1257,7 +1257,7 @@
   "section": "books",
   "title_original": "The Merchant of Venice",
   "title_english": "The Merchant of Venice",
-  "title_arabic": "ثي ميرتشانت وف فينيكي",
+  "title_arabic": "تاجر البندقية",
   "cover_url": "https://covers.openlibrary.org/b/id/7182819-L.jpg",
   "description_arabic": "كتاب، من تأليف William Shakespeare، صدرت عام 1600. التصنيف: دراما، تاريخ، خيال.",
   "author": [
@@ -1304,7 +1304,7 @@
   "section": "books",
   "title_original": "The Woman in White",
   "title_english": "The Woman in White",
-  "title_arabic": "ثي وومان ين وهيتي",
+  "title_arabic": "المرأة ذات الرداء الأبيض",
   "cover_url": "https://covers.openlibrary.org/b/id/4684227-L.jpg",
   "description_arabic": "كتاب، من تأليف Wilkie Collins وJohn McLenan، صدرت عام 1800. التصنيف: خيال، تاريخ.",
   "author": [
@@ -1350,7 +1350,7 @@
   "section": "books",
   "title_original": "King John",
   "title_english": "King John",
-  "title_arabic": "كينغ جوهن",
+  "title_arabic": "الملك جون",
   "cover_url": "https://covers.openlibrary.org/b/id/7340949-L.jpg",
   "description_arabic": "كتاب، من تأليف William Shakespeare، صدرت عام 1623. التصنيف: دراما، تاريخ، خيال.",
   "author": [
@@ -1395,7 +1395,7 @@
   "section": "books",
   "title_original": "Leaves of Grass",
   "title_english": "Leaves of Grass",
-  "title_arabic": "ليفيس وف غراسس",
+  "title_arabic": "أوراق العشب",
   "cover_url": "https://covers.openlibrary.org/b/id/9000447-L.jpg",
   "description_arabic": "كتاب، من تأليف Walt Whitman، صدرت عام 1855. التصنيف: شعر، سيرة، تاريخ.",
   "author": [
@@ -1441,7 +1441,7 @@
   "section": "books",
   "title_original": "Metamorfosi",
   "title_english": "Metamorfosi",
-  "title_arabic": "ميتامورفوسي",
+  "title_arabic": "التحول",
   "cover_url": "https://covers.openlibrary.org/b/id/5701612-L.jpg",
   "description_arabic": "كتاب، من تأليف Ovid وWilliam S. Anderson، صدرت عام 1474. التصنيف: شعر، خيال، أدبي.",
   "author": [
@@ -1706,7 +1706,7 @@
   "section": "books",
   "title_original": "Le Comte de Monte-Cristo",
   "title_english": "Le Comte de Monte-Cristo",
-  "title_arabic": "لي كومتي دي مونتيكريستو",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/14566393-L.jpg",
   "description_arabic": "كتاب، من تأليف Alexandre Dumas، صدرت عام 1830. التصنيف: خيال، تاريخ، مغامرة.",
   "author": [
@@ -1753,7 +1753,7 @@
   "section": "books",
   "title_original": "Brave New World",
   "title_english": "Brave New World",
-  "title_arabic": "برافي نيو وورلد",
+  "title_arabic": "عالم جديد شجاع",
   "cover_url": "https://covers.openlibrary.org/b/id/8231823-L.jpg",
   "description_arabic": "كتاب، من تأليف Aldous Huxley، صدرت عام 1932. التصنيف: خيال، خيال علمي، أخلاق.",
   "author": [
@@ -1801,7 +1801,7 @@
   "section": "books",
   "title_original": "The Yellow Wallpaper",
   "title_english": "The Yellow Wallpaper",
-  "title_arabic": "ثي ييللوو واللبابير",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/652029-L.jpg",
   "description_arabic": "كتاب، من تأليف Charlotte Perkins Gilman، صدرت عام 1892. التصنيف: علم نفس، خيال.",
   "author": [
@@ -1893,7 +1893,7 @@
   "section": "books",
   "title_original": "Henry VIII",
   "title_english": "Henry VIII",
-  "title_arabic": "هينري فييي",
+  "title_arabic": "هنري الثامن",
   "cover_url": "https://covers.openlibrary.org/b/id/7897086-L.jpg",
   "description_arabic": "كتاب، من تأليف William Shakespeare وJohn Fletcher، صدرت عام 1670. التصنيف: دراما، تاريخ، خيال.",
   "author": [
@@ -1939,7 +1939,7 @@
   "section": "books",
   "title_original": "Tao te Ching",
   "title_english": "Tao te Ching",
-  "title_arabic": "تاو تي تشينغ",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/662232-L.jpg",
   "description_arabic": "كتاب، من تأليف 老子 وYang Peng، صدرت عام 1842. التصنيف: فلسفة، مراجع، خيال.",
   "author": [
@@ -1988,7 +1988,7 @@
   "section": "books",
   "title_original": "Riders of the Purple Sage",
   "title_english": "Riders of the Purple Sage",
-  "title_arabic": "ريديرس وف ثي بوربلي ساغي",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/872066-L.jpg",
   "description_arabic": "كتاب، من تأليف Zane Grey، صدرت عام 1912. التصنيف: خيال، رومانسية، تاريخ.",
   "author": [
@@ -2033,7 +2033,7 @@
   "section": "books",
   "title_original": "The Autobiography of Benjamin Franklin",
   "title_english": "The Autobiography of Benjamin Franklin",
-  "title_arabic": "ثي اوتوبيوغرافي وف بينجامين فرانكلين",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/5647361-L.jpg",
   "description_arabic": "كتاب، من تأليف Benjamin Franklin، صدرت عام 1791. التصنيف: تاريخ، سيرة، سيرة ذاتية.",
   "author": [
@@ -2081,7 +2081,7 @@
   "section": "books",
   "title_original": "The Mayor of Casterbridge",
   "title_english": "The Mayor of Casterbridge",
-  "title_arabic": "ثي ميور وف كاستيربريدغي",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/1260617-L.jpg",
   "description_arabic": "كتاب، من تأليف Thomas Hardy، صدرت عام 1800. التصنيف: خيال، علم نفس، حكايات رعب.",
   "author": [
@@ -2127,7 +2127,7 @@
   "section": "books",
   "title_original": "As a Man Thinketh",
   "title_english": "As a Man Thinketh",
-  "title_arabic": "اس ا مان ثينكيث",
+  "title_arabic": "كما يفكر الرجل",
   "cover_url": "https://covers.openlibrary.org/b/id/6268048-L.jpg",
   "description_arabic": "كتاب، من تأليف James Allen، صدرت عام 1902. التصنيف: سلوك الحياة، فلسفة، غير خيالي.",
   "author": [
@@ -2175,7 +2175,7 @@
   "section": "books",
   "title_original": "The Jewel of Seven Stars",
   "title_english": "The Jewel of Seven Stars",
-  "title_arabic": "ثي جيويل وف سيفين ستارس",
+  "title_arabic": "جوهرة النجوم السبعة",
   "cover_url": "https://covers.openlibrary.org/b/id/2760301-L.jpg",
   "description_arabic": "كتاب، من تأليف Bram Stoker، صدرت عام 1902. التصنيف: رعب، خيال، إثارة.",
   "author": [
@@ -2222,7 +2222,7 @@
   "section": "books",
   "title_original": "Henry VI, Part 3",
   "title_english": "Henry VI, Part 3",
-  "title_arabic": "هينري في بارت",
+  "title_arabic": "هنري السادس، الجزء 3",
   "cover_url": "https://covers.openlibrary.org/b/id/7182904-L.jpg",
   "description_arabic": "كتاب، من تأليف William Shakespeare، صدرت عام 1600. التصنيف: دراما، خيال، تاريخ.",
   "author": [
@@ -2315,7 +2315,7 @@
   "section": "books",
   "title_original": "War and Peace",
   "title_english": "War and Peace",
-  "title_arabic": "وار اند بيكي",
+  "title_arabic": "الحرب والسلام",
   "cover_url": "https://covers.openlibrary.org/b/id/12621906-L.jpg",
   "description_arabic": "كتاب، من تأليف Leo Tolstoy، صدرت عام 1845. التصنيف: تاريخ، خيال، كلاسيكيات.",
   "author": [
@@ -2360,7 +2360,7 @@
   "section": "books",
   "title_original": "Silas Marner",
   "title_english": "Silas Marner",
-  "title_arabic": "سيلاس مارنير",
+  "title_arabic": null,
   "cover_url": "http://books.google.com/books/content?id=vVIkAwAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "حكاية مثيرة للاهتمام - مع خاتمة تدفئ القلب - لحائك ريفي وحيد ومرير تغيرت حياته بشكل جذري عندما أصبح وصيًا على طفل يتيم.",
   "author": [
@@ -2403,7 +2403,7 @@
   "section": "books",
   "title_original": "O Pioneers!",
   "title_english": "O Pioneers!",
-  "title_arabic": "و بيونيرس",
+  "title_arabic": "أيها الرواد!",
   "cover_url": "https://covers.openlibrary.org/b/id/8242999-L.jpg",
   "description_arabic": "كتاب، من تأليف Willa Cather، صدرت عام 1913. التصنيف: خيال، تاريخ، تاريخي.",
   "author": [
@@ -2448,7 +2448,7 @@
   "section": "books",
   "title_original": "Ulysses",
   "title_english": "Ulysses",
-  "title_arabic": "وليسسيس",
+  "title_arabic": "يوليسيس",
   "cover_url": "http://books.google.com/books/content?id=xdZgCgAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "حكاية يوم واحد في دبلن عبر حياة العديد من الشخصيات، تبدو للوهلة الأولى فوضوية ولكنها في الواقع منظمة بدقة.",
   "author": [
@@ -2491,7 +2491,7 @@
   "section": "books",
   "title_original": "Goldsmith's The vicar of Wakefield",
   "title_english": "Goldsmith's The vicar of Wakefield",
-  "title_arabic": "غولدسميثس ثي فيكار وف واكيفيلد",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/6720851-L.jpg",
   "description_arabic": "كتاب، من تأليف Oliver Goldsmith، صدرت عام 1111. التصنيف: خيال، سلوك الحياة، تاريخ.",
   "author": [
@@ -2536,7 +2536,7 @@
   "section": "books",
   "title_original": "The Scarlet Pimpernel",
   "title_english": "The Scarlet Pimpernel",
-  "title_arabic": "ثي سكارليت بيمبيرنيل",
+  "title_arabic": "البيمبرنيل القرمزي",
   "cover_url": "https://covers.openlibrary.org/b/id/479102-L.jpg",
   "description_arabic": "كتاب، من تأليف Emma Orczy، صدرت عام 1900. التصنيف: خيال، تاريخ، مغامرة.",
   "author": [
@@ -2581,7 +2581,7 @@
   "section": "books",
   "title_original": "Flatland",
   "title_english": "Flatland",
-  "title_arabic": "فلاتلاند",
+  "title_arabic": "الأرض المسطحة",
   "cover_url": "https://covers.openlibrary.org/b/id/10069547-L.jpg",
   "description_arabic": "كتاب، من تأليف Edwin Abbott Abbott، صدرت عام 1884. التصنيف: خيال علمي، خيال، رياضيات.",
   "author": [
@@ -2628,7 +2628,7 @@
   "section": "books",
   "title_original": "Henry IV, Part 2",
   "title_english": "Henry IV, Part 2",
-  "title_arabic": "هينري يف بارت",
+  "title_arabic": "هنري الرابع، الجزء الثاني",
   "cover_url": "https://covers.openlibrary.org/b/id/7339581-L.jpg",
   "description_arabic": "كتاب، من تأليف William Shakespeare، صدرت عام 1600. التصنيف: دراما، تاريخ، خيال.",
   "author": [
@@ -2673,7 +2673,7 @@
   "section": "books",
   "title_original": "The Blithedale Romance",
   "title_english": "The Blithedale Romance",
-  "title_arabic": "ثي بليثيدالي رومانكي",
+  "title_arabic": "الرومانسية بليثديل",
   "cover_url": "https://covers.openlibrary.org/b/id/8245179-L.jpg",
   "description_arabic": "كتاب، من تأليف Nathaniel Hawthorne، صدرت عام 1852. التصنيف: خيال، تاريخ.",
   "author": [
@@ -2717,7 +2717,7 @@
   "section": "books",
   "title_original": "Ab urbe condita",
   "title_english": "Ab urbe condita",
-  "title_arabic": "اب وربي كونديتا",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/6657951-L.jpg",
   "description_arabic": "كتاب، من تأليف Titus Livius، صدرت عام 1481. التصنيف: سيرة، تاريخ، غير خيالي.",
   "author": [
@@ -2762,7 +2762,7 @@
   "section": "books",
   "title_original": "Also sprach Zarathustra",
   "title_english": "Also sprach Zarathustra",
-  "title_arabic": "السو سبراتش زاراثوسترا",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/1017466-L.jpg",
   "description_arabic": "كتاب، من تأليف Friedrich Nietzsche، صدرت عام 1883. التصنيف: خيال، فلسفة.",
   "author": [
@@ -2806,7 +2806,7 @@
   "section": "books",
   "title_original": "La chartreuse de Parme",
   "title_english": "La chartreuse de Parme",
-  "title_arabic": "لا تشارتريوسي دي بارمي",
+  "title_arabic": "لا شارتروز دي بارم",
   "cover_url": "https://covers.openlibrary.org/b/id/104382-L.jpg",
   "description_arabic": "كتاب، من تأليف Stendhal، صدرت عام 1800. التصنيف: خيال، تاريخ.",
   "author": [
@@ -2850,7 +2850,7 @@
   "section": "books",
   "title_original": "Heart of Darkness",
   "title_english": "Heart of Darkness",
-  "title_arabic": "هيرت وف داركنيسس",
+  "title_arabic": "قلب الظلام",
   "cover_url": "https://covers.openlibrary.org/b/id/12307847-L.jpg",
   "description_arabic": "كتاب، من تأليف Joseph Conrad، صدرت عام 1899. التصنيف: خيال، رومانسية، غموض.",
   "author": [
@@ -2898,7 +2898,7 @@
   "section": "books",
   "title_original": "Orthodoxy",
   "title_english": "Orthodoxy",
-  "title_arabic": "ورثودوكسي",
+  "title_arabic": "الأرثوذكسية",
   "cover_url": "https://covers.openlibrary.org/b/id/6268135-L.jpg",
   "description_arabic": "كتاب، من تأليف Gilbert Keith Chesterton، صدرت عام 1874. التصنيف: تاريخ، غير خيالي، سيرة.",
   "author": [
@@ -2943,7 +2943,7 @@
   "section": "books",
   "title_original": "Saint Francis of Assisi",
   "title_english": "Saint Francis of Assisi",
-  "title_arabic": "ساينت فرانكيس وف اسسيسي",
+  "title_arabic": "القديس فرنسيس الأسيزي",
   "cover_url": "https://covers.openlibrary.org/b/id/502618-L.jpg",
   "description_arabic": "كتاب، من تأليف Gilbert Keith Chesterton، صدرت عام 1923. التصنيف: سيرة ذاتية، غير خيالي، فلسفة.",
   "author": [
@@ -2991,7 +2991,7 @@
   "section": "books",
   "title_original": "Book of common prayer",
   "title_english": "Book of common prayer",
-  "title_arabic": "بوك وف كوممون بريير",
+  "title_arabic": "كتاب الصلاة المشتركة",
   "cover_url": "https://covers.openlibrary.org/b/id/5720552-L.jpg",
   "description_arabic": "كتاب، من تأليف Church of England وJ. A. Maurault، صدرت عام 1537. التصنيف: تاريخ.",
   "author": [
@@ -3035,7 +3035,7 @@
   "section": "books",
   "title_original": "De rerum natura",
   "title_english": "De rerum natura",
-  "title_arabic": "دي ريروم ناتورا",
+  "title_arabic": "من الطبيعة",
   "cover_url": "https://covers.openlibrary.org/b/id/566208-L.jpg",
   "description_arabic": "كتاب، من تأليف Titus Lucretius Carus، صدرت عام 1486. التصنيف: شعر، فلسفة، فيزياء.",
   "author": [
@@ -3083,7 +3083,7 @@
   "section": "books",
   "title_original": "The Riddle of the Sands",
   "title_english": "The Riddle of the Sands",
-  "title_arabic": "ثي ريددلي وف ثي ساندس",
+  "title_arabic": "لغز الرمال",
   "cover_url": "http://books.google.com/books/content?id=jwfym49DSc0C&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "تبدأ القصة بالإثارة عندما يكتشف كاروثرز وديفيز مؤامرة ألمانية لغزو إنجلترا.",
   "author": [
@@ -3126,7 +3126,7 @@
   "section": "books",
   "title_original": "Les Misérables",
   "title_english": "Les Misérables",
-  "title_arabic": "ليس ميسرابليس",
+  "title_arabic": "البؤساء",
   "cover_url": "http://books.google.com/books/content?id=CNTT12PLXeEC&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "هذه الطبعة هي الترجمة الإنجليزية الكلاسيكية لصديق هوغو تشارلز ويلبور، والتي ظهرت في نفس العام الذي نُشرت فيه الرواية في فرنسا.",
   "author": [
@@ -3169,7 +3169,7 @@
   "section": "books",
   "title_original": "Patrologiae cursus completus",
   "title_english": "Patrologiae cursus completus",
-  "title_arabic": "باترولوغياي كورسوس كومبليتوس",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/9735603-L.jpg",
   "description_arabic": "كتاب، من تأليف J.-P Migne وTheodor Hopfner، صدرت عام 1800. التصنيف: تاريخ.",
   "author": [
@@ -3216,7 +3216,7 @@
   "section": "books",
   "title_original": "My bondage and my freedom",
   "title_english": "My bondage and my freedom",
-  "title_arabic": "مي بونداغي اند مي فريدوم",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/14847114-L.jpg",
   "description_arabic": "كتاب، من تأليف Frederick Douglass، صدرت عام 1815. التصنيف: سيرة، تاريخ.",
   "author": [
@@ -3308,7 +3308,7 @@
   "section": "books",
   "title_original": "The Beautiful and Damned",
   "title_english": "The Beautiful and Damned",
-  "title_arabic": "ثي بيوتيفول اند دامنيد",
+  "title_arabic": "الجميل والملعون",
   "cover_url": "https://covers.openlibrary.org/b/id/7152019-L.jpg",
   "description_arabic": "كتاب، من تأليف F. Scott Fitzgerald، صدرت عام 1920. التصنيف: خيال، تاريخ، كلاسيكيات.",
   "author": [
@@ -3353,7 +3353,7 @@
   "section": "books",
   "title_original": "Eugenics and Other Evils",
   "title_english": "Eugenics and Other Evils",
-  "title_arabic": "يوغينيكس اند وثير يفيلس",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/5637433-L.jpg",
   "description_arabic": "كتاب، من تأليف Gilbert Keith Chesterton، صدرت عام 1922. التصنيف: تاريخ.",
   "author": [
@@ -3396,7 +3396,7 @@
   "section": "books",
   "title_original": "The Book of Tea",
   "title_english": "The Book of Tea",
-  "title_arabic": "ثي بوك وف تي",
+  "title_arabic": "كتاب الشاي",
   "cover_url": "https://covers.openlibrary.org/b/id/8245415-L.jpg",
   "description_arabic": "كتاب، من تأليف Okakura Kakuzō، صدرت عام 1900. التصنيف: فلسفة، خيال، غير خيالي.",
   "author": [
@@ -3442,7 +3442,7 @@
   "section": "books",
   "title_original": "A history of New York",
   "title_english": "A history of New York",
-  "title_arabic": "ا هيستوري وف نيو يورك",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/1991009-L.jpg",
   "description_arabic": "كتاب، من تأليف Washington Irving، صدرت عام 1800. التصنيف: خيال، سيرة، تاريخ.",
   "author": [
@@ -3487,7 +3487,7 @@
   "section": "books",
   "title_original": "The House of Seven Gables Readalong",
   "title_english": "The House of Seven Gables Readalong",
-  "title_arabic": "ثي هاوسي وف سيفين غابليس ريدالونغ",
+  "title_arabic": "قراءة بيت الجملونات السبعة",
   "cover_url": "https://covers.openlibrary.org/b/id/10956643-L.jpg",
   "description_arabic": "كتاب، من تأليف Nathaniel Hawthorne، صدرت عام 1851. التصنيف: خيال، تاريخ.",
   "author": [
@@ -3531,7 +3531,7 @@
   "section": "books",
   "title_original": "As You Like It",
   "title_english": "As You Like It",
-  "title_arabic": "اس ياو ليكي يت",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/7338874-L.jpg",
   "description_arabic": "كتاب، من تأليف William Shakespeare، صدرت عام 1734. التصنيف: دراما، كوميديا، خيال.",
   "author": [
@@ -3577,7 +3577,7 @@
   "section": "books",
   "title_original": "On Liberty",
   "title_english": "On Liberty",
-  "title_arabic": "ون ليبيرتي",
+  "title_arabic": "على الحرية",
   "cover_url": "http://books.google.com/books/content?id=rtZWvgAACAAJ&printsec=frontcover&img=1&zoom=5&source=gbs_gdata",
   "description_arabic": "يحاول جون ستيوارت ميل في عمله الأساسي الذي تم الاستشهاد به كثيرًا، عن الحرية، وضع معايير للعلاقة بين السلطة والحرية.",
   "author": [
@@ -3622,7 +3622,7 @@
   "section": "books",
   "title_original": "Manifest der Kommunistischen Partei",
   "title_english": "Manifest der Kommunistischen Partei",
-  "title_arabic": "مانيفيست دير كوممونيستيشين بارتي",
+  "title_arabic": "بيان الحزب الشيوعي",
   "cover_url": "https://covers.openlibrary.org/b/id/11048623-L.jpg",
   "description_arabic": "كتاب، من تأليف Karl Marx وFriedrich Engels، صدرت عام 1848. التصنيف: تاريخ، غير خيالي، سياسة.",
   "author": [
@@ -3670,7 +3670,7 @@
   "section": "books",
   "title_original": "Quo Vadis? Powieść z czasów Nerona",
   "title_english": "Quo Vadis? Powieść z czasów Nerona",
-  "title_arabic": "كوو فاديس بوويسك ز كزاسوو نيرونا",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/833096-L.jpg",
   "description_arabic": "كتاب، من تأليف Henryk Sienkiewicz، صدرت عام 1895. التصنيف: خيال، تاريخ، سيرة.",
   "author": [
@@ -3715,7 +3715,7 @@
   "section": "books",
   "title_original": "Orlando",
   "title_english": "Orlando",
-  "title_arabic": "ورلاندو",
+  "title_arabic": "أورلاندو",
   "cover_url": "https://covers.openlibrary.org/b/id/3240273-L.jpg",
   "description_arabic": "كتاب، من تأليف Virginia Woolf، صدرت عام 1928. التصنيف: خيال، تاريخ، فانتازيا.",
   "author": [
@@ -3760,7 +3760,7 @@
   "section": "books",
   "title_original": "Confessions",
   "title_english": "Confessions",
-  "title_arabic": "كونفيسسيونس",
+  "title_arabic": "اعترافات",
   "cover_url": "http://books.google.com/books/content?id=v2NMPwAACAAJ&printsec=frontcover&img=1&zoom=5&source=gbs_gdata",
   "description_arabic": "كتبت \"اعترافات\" بعد وقت قصير من توليه منصب أسقف فرس النهر، وتسلط الضوء على طفولة أوغسطين في نوميديا ​​وشبابه المشاغب ورجولته المبكرة في قرطاج وروما وميلانو.",
   "author": [
@@ -3803,7 +3803,7 @@
   "section": "books",
   "title_original": "I promessi sposi",
   "title_english": "I promessi sposi",
-  "title_arabic": "ي بروميسسي سبوسي",
+  "title_arabic": "أنا أعدك",
   "cover_url": "http://books.google.com/books/content?id=cbQa0AEACAAJ&printsec=frontcover&img=1&zoom=5&source=gbs_gdata",
   "description_arabic": "تم اختيار هذا العمل من قبل العلماء باعتباره ذا أهمية ثقافية، وهو جزء من القاعدة المعرفية للحضارة كما نعرفها. هذا العمل موجود في \"المجال العام في الولايات المتحدة الأمريكية، وربما في دول أخرى.",
   "author": [
@@ -3847,7 +3847,7 @@
   "section": "books",
   "title_original": "La père Goriot",
   "title_english": "La père Goriot",
-  "title_arabic": "لا بري غوريوت",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/8237944-L.jpg",
   "description_arabic": "كتاب، من تأليف Honoré de Balzac، صدرت عام 1800. التصنيف: خيال، تاريخ، كلاسيكيات.",
   "author": [
@@ -3893,7 +3893,7 @@
   "section": "books",
   "title_original": "The History of Tom Jones",
   "title_english": "The History of Tom Jones",
-  "title_arabic": "ثي هيستوري وف توم جونيس",
+  "title_arabic": null,
   "cover_url": "http://books.google.com/books/content?id=W4ATAAAAQAAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "كتاب، من تأليف Henry Fielding، صدرت عام 1749. التصنيف: خيال، تاريخ، سلوك الحياة.",
   "author": [
@@ -3938,7 +3938,7 @@
   "section": "books",
   "title_original": "Up from Slavery",
   "title_english": "Up from Slavery",
-  "title_arabic": "وب فروم سلافيري",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/119317-L.jpg",
   "description_arabic": "كتاب، من تأليف Booker T. Washington، صدرت عام 1900. التصنيف: سيرة، سيرة ذاتية، غير خيالي.",
   "author": [
@@ -3984,7 +3984,7 @@
   "section": "books",
   "title_original": "The Pathfinder",
   "title_english": "The Pathfinder",
-  "title_arabic": "ثي باثفيندير",
+  "title_arabic": "الباثفايندر",
   "cover_url": "http://books.google.com/books/content?id=gGvsngEACAAJ&printsec=frontcover&img=1&zoom=5&source=gbs_gdata",
   "description_arabic": "الكتاب الكلاسيكي \"الباثفايندر\" لجيمس فينيمور كوبر! هناك سبب يجعل كتاب The Pathfinder واحدًا من أفضل الكتب على الإطلاق.",
   "author": [
@@ -4027,7 +4027,7 @@
   "section": "books",
   "title_original": "Jude the Obscure",
   "title_english": "Jude the Obscure",
-  "title_arabic": "جودي ثي وبسكوري",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/12973053-L.jpg",
   "description_arabic": "كتاب، من تأليف Thomas Hardy، صدرت عام 1895. التصنيف: خيال، تاريخ، قصص حب.",
   "author": [
@@ -4073,7 +4073,7 @@
   "section": "books",
   "title_original": "De la démocratie en Amérique",
   "title_english": "De la démocratie en Amérique",
-  "title_arabic": "دي لا دموكراتي ين امريكوي",
+  "title_arabic": "دي لا ديمقراطية في أمريكا",
   "cover_url": "https://covers.openlibrary.org/b/id/45979-L.jpg",
   "description_arabic": "كتاب، من تأليف Alexis de Tocqueville وGustave de Beaumont، صدرت عام 1835. التصنيف: تاريخ، خيال، غير خيالي.",
   "author": [
@@ -4120,7 +4120,7 @@
   "section": "books",
   "title_original": "Henry VI, Part 2",
   "title_english": "Henry VI, Part 2",
-  "title_arabic": "هينري في بارت",
+  "title_arabic": null,
   "cover_url": "http://books.google.com/books/content?id=ImeEDwAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "يثق القراء في أن السلسلة تقدم نصوصًا موثوقة معززة بمقدمات وملاحظات من قبل علماء بارزين ومؤلفين معاصرين، بالإضافة إلى ترجمات حديثة بواسطة مترجمين حائزين على جوائز.",
   "author": [
@@ -4163,7 +4163,7 @@
   "section": "books",
   "title_original": "Bleak House",
   "title_english": "Bleak House",
-  "title_arabic": "بليك هاوسي",
+  "title_arabic": null,
   "cover_url": "http://books.google.com/books/content?id=9w9HuDs1FWoC&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "واحدة من روايات تشارلز ديكنز الأكثر إثارة للإعجاب، هذه القصة عن قضية قضائية ضخمة ومستهلكة للحياة، تتميز بواحدة من أكثر مجموعاته تنوعًا وتنوعًا من الشخصيات الملونة.",
   "author": [
@@ -4206,7 +4206,7 @@
   "section": "books",
   "title_original": "Nicomachean Ethics",
   "title_english": "Nicomachean Ethics",
-  "title_arabic": "نيكوماتشين يثيكس",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/12593945-L.jpg",
   "description_arabic": "كتاب، من تأليف Aristoteles، صدرت عام 1558. التصنيف: أخلاق.",
   "author": [
@@ -4249,7 +4249,7 @@
   "section": "books",
   "title_original": "Basil",
   "title_english": "Basil",
-  "title_arabic": "باسيل",
+  "title_arabic": "رَيحان",
   "cover_url": "http://books.google.com/books/content?id=8CepDwAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "يغطي هذا الكتاب جميع مجالات البحث المتعلقة بالنباتات مثل علم النبات والكيمياء والصيدلة، وسيكون موضع اهتمام جميع المشاركين في أبحاث النباتات الطبية والعطرية أو المجالات ذات الصلة.",
   "author": [
@@ -4293,7 +4293,7 @@
   "section": "books",
   "title_original": "Princesse de Clèves",
   "title_english": "Princesse de Clèves",
-  "title_arabic": "برينكيسسي دي كلفيس",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/119470-L.jpg",
   "description_arabic": "كتاب، من تأليف Madame de La Fayette (Marie-Madeleine Pioche de La Vergne) وMarie-Madeleine de La Fayette، صدرت عام 1678. التصنيف: خيال، تاريخ، علم نفس.",
   "author": [
@@ -4341,7 +4341,7 @@
   "section": "books",
   "title_original": "Jenseits von Gut und Böse",
   "title_english": "Jenseits von Gut und Böse",
-  "title_arabic": "جينسيتس فون غوت وند بوسي",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/8245356-L.jpg",
   "description_arabic": "كتاب، من تأليف Friedrich Nietzsche، صدرت عام 1885. التصنيف: أخلاق، فلسفة، غير خيالي.",
   "author": [
@@ -4386,7 +4386,7 @@
   "section": "books",
   "title_original": "The Souls of Black Folk",
   "title_english": "The Souls of Black Folk",
-  "title_arabic": "ثي ساولس وف بلاك فولك",
+  "title_arabic": "أرواح القوم السود",
   "cover_url": "http://books.google.com/books/content?id=XwrgFsjFVaYC&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "باعتباره عملًا مبكرًا في مجال علم الاجتماع، يحلل هذا الكتاب التفاعلات بين الأجناس ويقدم حلاً للصراع وعدم المساواة التي أصبحت تميز تلك التفاعلات.",
   "author": [
@@ -4432,7 +4432,7 @@
   "section": "books",
   "title_original": "Commentarii de bello gallico et de bello civili",
   "title_english": "Commentarii de bello gallico et de bello civili",
-  "title_arabic": "كوممينتاريي دي بيللو غالليكو يت دي بيللو كيفيلي",
+  "title_arabic": "تعليق على الحرب الغالية والحرب المدنية",
   "cover_url": "https://covers.openlibrary.org/b/id/2891112-L.jpg",
   "description_arabic": "كتاب، من تأليف Gaius Julius Caesar، صدرت عام 1471. التصنيف: تاريخ.",
   "author": [
@@ -4475,7 +4475,7 @@
   "section": "books",
   "title_original": "Our Androcentric Culture, or the Man-Made World",
   "title_english": "Our Androcentric Culture, or the Man-Made World",
-  "title_arabic": "اور اندروكينتريك كولتوري ور ثي مانمادي وورلد",
+  "title_arabic": "ثقافتنا الأندروستريكية، أو العالم من صنع الإنسان",
   "cover_url": "https://covers.openlibrary.org/b/id/2981535-L.jpg",
   "description_arabic": "كتاب، من تأليف Charlotte Perkins Gilman وHannah Wilson، صدرت عام 1911. التصنيف: تاريخ.",
   "author": [
@@ -4519,7 +4519,7 @@
   "section": "books",
   "title_original": "The Song of the Lark",
   "title_english": "The Song of the Lark",
-  "title_arabic": "ثي سونغ وف ثي لارك",
+  "title_arabic": "أغنية القبرة",
   "cover_url": "https://covers.openlibrary.org/b/id/6728038-L.jpg",
   "description_arabic": "كتاب، من تأليف Willa Cather، صدرت عام 1915. التصنيف: خيال، تاريخ.",
   "author": [
@@ -4563,7 +4563,7 @@
   "section": "books",
   "title_original": "Le rouge et le noir",
   "title_english": "Le rouge et le noir",
-  "title_arabic": "لي راوغي يت لي نوير",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/8231413-L.jpg",
   "description_arabic": "كتاب، من تأليف Stendhal، صدرت عام 1830. التصنيف: خيال، تاريخ، كلاسيكيات.",
   "author": [
@@ -4608,7 +4608,7 @@
   "section": "books",
   "title_original": "La tulipe noire",
   "title_english": "La tulipe noire",
-  "title_arabic": "لا توليبي نويري",
+  "title_arabic": "الخزامى الأسود",
   "cover_url": "https://covers.openlibrary.org/b/id/14565101-L.jpg",
   "description_arabic": "كتاب، من تأليف Alexandre Dumas، صدرت عام 1800. التصنيف: خيال، تاريخ.",
   "author": [
@@ -4652,7 +4652,7 @@
   "section": "books",
   "title_original": "Pensées",
   "title_english": "Pensées",
-  "title_arabic": "بينسييس",
+  "title_arabic": "أفكار",
   "cover_url": "https://covers.openlibrary.org/b/id/6550324-L.jpg",
   "description_arabic": "كتاب، من تأليف Blaise Pascal وPhilippe Sellier، صدرت عام 1670. التصنيف: تاريخ، فلسفة.",
   "author": [
@@ -4702,7 +4702,7 @@
   "section": "books",
   "title_original": "Henry VI, Part 1",
   "title_english": "Henry VI, Part 1",
-  "title_arabic": "هينري في بارت",
+  "title_arabic": "هنري السادس، الجزء الأول",
   "cover_url": "https://covers.openlibrary.org/b/id/12028971-L.jpg",
   "description_arabic": "كتاب، من تأليف William Shakespeare، صدرت عام 1735. التصنيف: دراما، تاريخ.",
   "author": [
@@ -4746,7 +4746,7 @@
   "section": "books",
   "title_original": "Incidents in the Life of a Slave Girl",
   "title_english": "Incidents in the Life of a Slave Girl",
-  "title_arabic": "ينكيدينتس ين ثي ليفي وف ا سلافي غيرل",
+  "title_arabic": "حوادث في حياة فتاة العبيد",
   "cover_url": "https://covers.openlibrary.org/b/id/411542-L.jpg",
   "description_arabic": "كتاب، من تأليف Harriet A. Jacobs، صدرت عام 1861. التصنيف: سيرة، سيرة ذاتية، تاريخ.",
   "author": [
@@ -4793,7 +4793,7 @@
   "section": "books",
   "title_original": "Der Antichrist",
   "title_english": "Der Antichrist",
-  "title_arabic": "دير انتيتشريست",
+  "title_arabic": "دير المسيح الدجال",
   "cover_url": "https://covers.openlibrary.org/b/id/1759313-L.jpg",
   "description_arabic": "كتاب، من تأليف Friedrich Nietzsche، صدرت عام 1895. التصنيف: فلسفة، سيرة، سيرة ذاتية.",
   "author": [
@@ -4841,7 +4841,7 @@
   "section": "books",
   "title_original": "Rob Roy",
   "title_english": "Rob Roy",
-  "title_arabic": "روب روي",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/8240340-L.jpg",
   "description_arabic": "كتاب، من تأليف Sir Walter Scott، صدرت عام 1817. التصنيف: خيال، تاريخ، تاريخي.",
   "author": [
@@ -4886,7 +4886,7 @@
   "section": "books",
   "title_original": "The pioneers",
   "title_english": "The pioneers",
-  "title_arabic": "ثي بيونيرس",
+  "title_arabic": "الرواد",
   "cover_url": "https://covers.openlibrary.org/b/id/9000512-L.jpg",
   "description_arabic": "كتاب، من تأليف James Fenimore Cooper، صدرت عام 1800. التصنيف: خيال، إثارة، تاريخ.",
   "author": [
@@ -4933,7 +4933,7 @@
   "section": "books",
   "title_original": "The Golden Bough",
   "title_english": "The Golden Bough",
-  "title_arabic": "ثي غولدين باوغ",
+  "title_arabic": "الغصن الذهبي",
   "cover_url": "https://covers.openlibrary.org/b/id/8876695-L.jpg",
   "description_arabic": "كتاب، من تأليف James George Frazer، صدرت عام 1890. التصنيف: سحر، تاريخ، فلسفة.",
   "author": [
@@ -4978,7 +4978,7 @@
   "section": "books",
   "title_original": "Les fleurs du mal",
   "title_english": "Les fleurs du mal",
-  "title_arabic": "ليس فليورس دو مال",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/8236412-L.jpg",
   "description_arabic": "كتاب، من تأليف Charles Baudelaire، صدرت عام 1855. التصنيف: سيرة، شعر، تاريخ.",
   "author": [
@@ -5023,7 +5023,7 @@
   "section": "books",
   "title_original": "Two years before the mast",
   "title_english": "Two years before the mast",
-  "title_arabic": "توو ييرس بيفوري ثي ماست",
+  "title_arabic": "قبل عامين من الصاري",
   "cover_url": "https://covers.openlibrary.org/b/id/8245243-L.jpg",
   "description_arabic": "كتاب، من تأليف Richard Henry Dana، صدرت عام 1000. التصنيف: سيرة، خيال، علم.",
   "author": [
@@ -5068,7 +5068,7 @@
   "section": "books",
   "title_original": "The uncommercial traveller",
   "title_english": "The uncommercial traveller",
-  "title_arabic": "ثي ونكومميركيال ترافيللير",
+  "title_arabic": "المسافر غير التجاري",
   "cover_url": "https://covers.openlibrary.org/b/id/9284872-L.jpg",
   "description_arabic": "كتاب، من تأليف Charles Dickens وPedro Tena، صدرت عام 1776. التصنيف: تاريخ، خيال.",
   "author": [
@@ -5113,7 +5113,7 @@
   "section": "books",
   "title_original": "Os Lusíadas",
   "title_english": "Os Lusíadas",
-  "title_arabic": "وس لوساداس",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/5943496-L.jpg",
   "description_arabic": "كتاب، من تأليف Luís de Camões وSouza Botelho، صدرت عام 1572. التصنيف: شعر، تاريخ.",
   "author": [
@@ -5158,7 +5158,7 @@
   "section": "books",
   "title_original": "Gone With the Wind",
   "title_english": "Gone With the Wind",
-  "title_arabic": "غوني ويث ثي ويند",
+  "title_arabic": "ذهب مع الريح",
   "cover_url": "https://covers.openlibrary.org/b/id/14817133-L.jpg",
   "description_arabic": "كتاب، من تأليف Margaret Mitchell، صدرت عام 1936. التصنيف: خيال، تاريخي، دراما.",
   "author": [
@@ -5205,7 +5205,7 @@
   "section": "books",
   "title_original": "The Spirit of the Border",
   "title_english": "The Spirit of the Border",
-  "title_arabic": "ثي سبيريت وف ثي بوردير",
+  "title_arabic": "روح الحدود",
   "cover_url": "https://covers.openlibrary.org/b/id/603551-L.jpg",
   "description_arabic": "كتاب، من تأليف Zane Grey، صدرت عام 1906. التصنيف: خيال، تاريخ.",
   "author": [
@@ -5249,7 +5249,7 @@
   "section": "books",
   "title_original": "The description of a new world",
   "title_english": "The description of a new world",
-  "title_arabic": "ثي ديسكريبتيون وف ا نيو وورلد",
+  "title_arabic": "هذا الوصف ل عالم جديد",
   "cover_url": "https://covers.openlibrary.org/b/id/103235-L.jpg",
   "description_arabic": "كتاب، من تأليف Margaret Cavendish, Duchess of Newcastle، صدرت عام 1666. التصنيف: تاريخ، خيال علمي، فانتازيا.",
   "author": [
@@ -5340,7 +5340,7 @@
   "section": "books",
   "title_original": "Le vicomte de Bragelonne, ou, dix ans plus tard",
   "title_english": "Le vicomte de Bragelonne, ou, dix ans plus tard",
-  "title_arabic": "لي فيكومتي دي براغيلونني او ديكس انس بلوس تارد",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/14564690-L.jpg",
   "description_arabic": "كتاب، من تأليف Alexandre Dumas وAuguste Maquet، صدرت عام 1848. التصنيف: خيال، تاريخ، مغامرة.",
   "author": [
@@ -5387,7 +5387,7 @@
   "section": "books",
   "title_original": "The Good Soldier",
   "title_english": "The Good Soldier",
-  "title_arabic": "ثي غود سولدير",
+  "title_arabic": "الجندي الصالح",
   "cover_url": "https://covers.openlibrary.org/b/id/908543-L.jpg",
   "description_arabic": "كتاب، من تأليف Ford Madox Ford، صدرت عام 1915. التصنيف: خيال، تاريخ، دراما.",
   "author": [
@@ -5432,7 +5432,7 @@
   "section": "books",
   "title_original": "Barnaby Rudge",
   "title_english": "Barnaby Rudge",
-  "title_arabic": "بارنابي رودغي",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/9283961-L.jpg",
   "description_arabic": "كتاب، من تأليف Charles Dickens وEileen Warren Norris، صدرت عام 1840. التصنيف: خيال، تاريخ.",
   "author": [
@@ -5477,7 +5477,7 @@
   "section": "books",
   "title_original": "The Federalist, or, The New Constitution",
   "title_english": "The Federalist, or, The New Constitution",
-  "title_arabic": "ثي فيديراليست ور ثي نيو كونستيتوتيون",
+  "title_arabic": "الفيدرالية، أو الدستور الجديد",
   "cover_url": "https://covers.openlibrary.org/b/id/14850185-L.jpg",
   "description_arabic": "كتاب، من تأليف Alexander Hamilton وJames Madison، صدرت عام 1788. التصنيف: خيال، تاريخ، سيرة ذاتية.",
   "author": [
@@ -5526,7 +5526,7 @@
   "section": "books",
   "title_original": "The sketch-book of Geoffrey Crayon, Esq",
   "title_english": "The sketch-book of Geoffrey Crayon, Esq",
-  "title_arabic": "ثي سكيتشبوك وف غيوففريي كريون يسق",
+  "title_arabic": "كتاب الرسم لجيفري كرايون، إسق",
   "cover_url": "https://covers.openlibrary.org/b/id/7162030-L.jpg",
   "description_arabic": "كتاب، من تأليف Washington Irving، صدرت عام 1819. التصنيف: خيال، تاريخ.",
   "author": [
@@ -5570,7 +5570,7 @@
   "section": "books",
   "title_original": "The Awakening",
   "title_english": "The Awakening",
-  "title_arabic": "ثي اواكينينغ",
+  "title_arabic": "الصحوة",
   "cover_url": "https://covers.openlibrary.org/b/id/8750241-L.jpg",
   "description_arabic": "كتاب، من تأليف Kate Chopin، صدرت عام 1899. التصنيف: خيال، تاريخ، علم نفس.",
   "author": [
@@ -5616,7 +5616,7 @@
   "section": "books",
   "title_original": "Death Comes for the Archbishop",
   "title_english": "Death Comes for the Archbishop",
-  "title_arabic": "ديث كوميس فور ثي ارتشبيشوب",
+  "title_arabic": "الموت يأتي لرئيس الأساقفة",
   "cover_url": "https://covers.openlibrary.org/b/id/6833506-L.jpg",
   "description_arabic": "كتاب، من تأليف Willa Cather، صدرت عام 1732. التصنيف: خيال، تاريخ.",
   "author": [
@@ -5660,7 +5660,7 @@
   "section": "books",
   "title_original": "Dialogues Concerning Natural Religion",
   "title_english": "Dialogues Concerning Natural Religion",
-  "title_arabic": "ديالوغويس كونكيرنينغ ناتورال ريليغيون",
+  "title_arabic": "حوارات بخصوص الدين الطبيعي",
   "cover_url": "https://covers.openlibrary.org/b/id/5704676-L.jpg",
   "description_arabic": "كتاب، من تأليف David Hume، صدرت عام 1779. التصنيف: فلسفة، تاريخ.",
   "author": [
@@ -5704,7 +5704,7 @@
   "section": "books",
   "title_original": "Erewhon",
   "title_english": "Erewhon",
-  "title_arabic": "يريوهون",
+  "title_arabic": "إيريوون",
   "cover_url": "https://covers.openlibrary.org/b/id/825789-L.jpg",
   "description_arabic": "كتاب، من تأليف Samuel Butler، صدرت عام 1708. التصنيف: خيال، تاريخ، سيرة.",
   "author": [
@@ -5749,7 +5749,7 @@
   "section": "books",
   "title_original": "The Elusive Pimpernel (Scarlet Pimpernel)",
   "title_english": "The Elusive Pimpernel (Scarlet Pimpernel)",
-  "title_arabic": "ثي يلوسيفي بيمبيرنيل سكارليت بيمبيرنيل",
+  "title_arabic": "البيمبيرنيل بعيد المنال (البيمبيرنيل القرمزي)",
   "cover_url": "https://covers.openlibrary.org/b/id/502823-L.jpg",
   "description_arabic": "كتاب، من تأليف Emma Orczy، صدرت عام 1908. التصنيف: خيال، تاريخ.",
   "author": [
@@ -5793,7 +5793,7 @@
   "section": "books",
   "title_original": "Godfrey of Bulloigne",
   "title_english": "Godfrey of Bulloigne",
-  "title_arabic": "غودفريي وف بوللويغني",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/5954727-L.jpg",
   "description_arabic": "كتاب، من تأليف Torquato Tasso وMarzio Pieri، صدرت عام 1581. التصنيف: شعر، تاريخ، خيال.",
   "author": [
@@ -5839,7 +5839,7 @@
   "section": "books",
   "title_original": "Lives",
   "title_english": "Lives",
-  "title_arabic": "ليفيس",
+  "title_arabic": "حياة",
   "cover_url": "https://covers.openlibrary.org/b/id/10679669-L.jpg",
   "description_arabic": "كتاب، من تأليف Plutarch، صدرت عام 1564. التصنيف: سيرة، أخلاق، تاريخ.",
   "author": [
@@ -5886,7 +5886,7 @@
   "section": "books",
   "title_original": "Astoria",
   "title_english": "Astoria",
-  "title_arabic": "استوريا",
+  "title_arabic": "أستوريا",
   "cover_url": "https://covers.openlibrary.org/b/id/448955-L.jpg",
   "description_arabic": "كتاب، من تأليف Washington Irving، صدرت عام 1800. التصنيف: تاريخ.",
   "author": [
@@ -5929,7 +5929,7 @@
   "section": "books",
   "title_original": "The history of the great plague in London in the year 1665",
   "title_english": "The history of the great plague in London in the year 1665",
-  "title_arabic": "ثي هيستوري وف ثي غريت بلاغوي ين لوندون ين ثي يير",
+  "title_arabic": "تاريخ الطاعون الكبير في لندن عام 1665",
   "cover_url": "https://covers.openlibrary.org/b/id/5935009-L.jpg",
   "description_arabic": "كتاب، من تأليف Daniel Defoe، صدرت عام 1722. التصنيف: تاريخ، خيال.",
   "author": [
@@ -5973,7 +5973,7 @@
   "section": "books",
   "title_original": "Measure for Measure",
   "title_english": "Measure for Measure",
-  "title_arabic": "ميسوري فور ميسوري",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/7339281-L.jpg",
   "description_arabic": "كتاب، من تأليف William Shakespeare، صدرت عام 1700. التصنيف: دراما، كوميديا، خيال.",
   "author": [
@@ -6019,7 +6019,7 @@
   "section": "books",
   "title_original": "An essay on man",
   "title_english": "An essay on man",
-  "title_arabic": "ان يسسي ون مان",
+  "title_arabic": "مقالة عن الرجل",
   "cover_url": "https://covers.openlibrary.org/b/id/14538511-L.jpg",
   "description_arabic": "كتاب، من تأليف Alexander Pope، صدرت عام 1733. التصنيف: شعر.",
   "author": [
@@ -6107,7 +6107,7 @@
   "section": "books",
   "title_original": "Tender is the Night",
   "title_english": "Tender is the Night",
-  "title_arabic": "تيندير يس ثي نيغت",
+  "title_arabic": "العطاء هو الليل",
   "cover_url": "https://covers.openlibrary.org/b/id/6984433-L.jpg",
   "description_arabic": "كتاب، من تأليف F. Scott Fitzgerald، صدرت عام 1933. التصنيف: خيال، قصص حب، كلاسيكيات.",
   "author": [
@@ -6153,7 +6153,7 @@
   "section": "books",
   "title_original": "Dead Men's Money",
   "title_english": "Dead Men's Money",
-  "title_arabic": "ديد مينس مونيي",
+  "title_arabic": "أموال الرجال الموتى",
   "cover_url": "https://covers.openlibrary.org/b/id/5844635-L.jpg",
   "description_arabic": "كتاب، من تأليف Joseph Smith Fletcher، صدرت عام 1920. التصنيف: تاريخ.",
   "author": [
@@ -6196,7 +6196,7 @@
   "section": "books",
   "title_original": "Rodney Stone",
   "title_english": "Rodney Stone",
-  "title_arabic": "رودنيي ستوني",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/2893764-L.jpg",
   "description_arabic": "كتاب، من تأليف Arthur Conan Doyle، صدرت عام 1896. التصنيف: خيال، تاريخ.",
   "author": [
@@ -6240,7 +6240,7 @@
   "section": "books",
   "title_original": "A Vindication of Rights of Woman",
   "title_english": "A Vindication of Rights of Woman",
-  "title_arabic": "ا فينديكاتيون وف ريغتس وف وومان",
+  "title_arabic": "الدفاع عن حقوق المرأة",
   "cover_url": "https://covers.openlibrary.org/b/id/675852-L.jpg",
   "description_arabic": "كتاب، من تأليف Mary Wollstonecraft، صدرت عام 1792. التصنيف: تاريخ.",
   "author": [
@@ -6283,7 +6283,7 @@
   "section": "books",
   "title_original": "The Old Man and the Sea",
   "title_english": "The Old Man and the Sea",
-  "title_arabic": "ثي ولد مان اند ثي سي",
+  "title_arabic": "الرجل العجوز والبحر",
   "cover_url": "https://covers.openlibrary.org/b/id/463307-L.jpg",
   "description_arabic": "كتاب، من تأليف Ernest Hemingway، صدرت عام 1952. التصنيف: خيال، علم نفس.",
   "author": [
@@ -6327,7 +6327,7 @@
   "section": "books",
   "title_original": "Plain tales from the hills",
   "title_english": "Plain tales from the hills",
-  "title_arabic": "بلاين تاليس فروم ثي هيللس",
+  "title_arabic": "حكايات عادي من التلال",
   "cover_url": "https://covers.openlibrary.org/b/id/8245216-L.jpg",
   "description_arabic": "كتاب، من تأليف Rudyard Kipling، صدرت عام 1888. التصنيف: خيال، تاريخ.",
   "author": [
@@ -6371,7 +6371,7 @@
   "section": "books",
   "title_original": "A Room of One's Own",
   "title_english": "A Room of One's Own",
-  "title_arabic": "ا روم وف ونيس وون",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/6559057-L.jpg",
   "description_arabic": "كتاب، من تأليف Virginia Woolf، صدرت عام 1929. التصنيف: تاريخ، فلسفة.",
   "author": [
@@ -6415,7 +6415,7 @@
   "section": "books",
   "title_original": "Houghton Mifflin Science California",
   "title_english": "Houghton Mifflin Science California",
-  "title_arabic": "هاوغتون ميففلين سكينكي كاليفورنيا",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/12746894-L.jpg",
   "description_arabic": "كتاب، من تأليف Houghton Mifflin Company Staff، صدرت عام 2006. التصنيف: علم.",
   "author": [
@@ -6458,7 +6458,7 @@
   "section": "books",
   "title_original": "With her in Ourland",
   "title_english": "With her in Ourland",
-  "title_arabic": "ويث هير ين اورلاند",
+  "title_arabic": "معها في أورلاند",
   "cover_url": "https://covers.openlibrary.org/b/id/186113-L.jpg",
   "description_arabic": "كتاب، من تأليف Charlotte Perkins Gilman وSajad Hussain، صدرت عام 1916. التصنيف: خيال، تاريخ.",
   "author": [
@@ -6503,7 +6503,7 @@
   "section": "books",
   "title_original": "The Age of Fable",
   "title_english": "The Age of Fable",
-  "title_arabic": "ثي اغي وف فابلي",
+  "title_arabic": "عصر الخرافة",
   "cover_url": "https://covers.openlibrary.org/b/id/419378-L.jpg",
   "description_arabic": "كتاب، من تأليف Thomas Bulfinch، صدرت عام 1800. التصنيف: خيال، تاريخ.",
   "author": [
@@ -6547,7 +6547,7 @@
   "section": "books",
   "title_original": "The life of Olaudah Equiano, or Gustavus Vassa, the African",
   "title_english": "The life of Olaudah Equiano, or Gustavus Vassa, the African",
-  "title_arabic": "ثي ليفي وف ولاوداه يكويانو ور غوستافوس فاسسا ثي افريكان",
+  "title_arabic": "حياة أولودا اكيانو أو غوستافوس فاسا الأفريقي",
   "cover_url": "http://books.google.com/books/content?id=ZgQSEQAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "\"يا أيها المسيحيون الاسميون!",
   "author": [
@@ -6590,7 +6590,7 @@
   "section": "books",
   "title_original": "Sailing alone around the world",
   "title_english": "Sailing alone around the world",
-  "title_arabic": "سايلينغ الوني اراوند ثي وورلد",
+  "title_arabic": "الإبحار بمفرده حول العالم",
   "cover_url": "https://covers.openlibrary.org/b/id/8247067-L.jpg",
   "description_arabic": "كتاب، من تأليف Joshua Slocum، صدرت عام 1800. التصنيف: غير خيالي، سيرة ذاتية، تاريخ.",
   "author": [
@@ -6636,7 +6636,7 @@
   "section": "books",
   "title_original": "Manon Lescaut",
   "title_english": "Manon Lescaut",
-  "title_arabic": "مانون ليسكاوت",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/8236918-L.jpg",
   "description_arabic": "كتاب، من تأليف Abbé Prévost، صدرت عام 1734. التصنيف: خيال، تاريخ، قصص حب.",
   "author": [
@@ -6682,7 +6682,7 @@
   "section": "books",
   "title_original": "Essais",
   "title_english": "Essais",
-  "title_arabic": "يسسايس",
+  "title_arabic": "مقالات",
   "cover_url": "http://books.google.com/books/content?id=Cb-0KNi7rU0C&printsec=frontcover&img=1&zoom=5&source=gbs_gdata",
   "description_arabic": "كتاب، من تأليف Donald Murdoch Frame، صدرت عام 1600. التصنيف: فلسفة، تاريخ.",
   "author": [
@@ -6726,7 +6726,7 @@
   "section": "books",
   "title_original": "The Problems of Philosophy",
   "title_english": "The Problems of Philosophy",
-  "title_arabic": "ثي بروبليمس وف فيلوسوفي",
+  "title_arabic": "مشاكل الفلسفة",
   "cover_url": "http://books.google.com/books/content?id=_696uQAACAAJ&printsec=frontcover&img=1&zoom=5&source=gbs_gdata",
   "description_arabic": "طباعة كاملة بخط موسع ومحدث: المظهر والواقع - وجود المادة - طبيعة المادة - المثالية - المعرفة بالمعارف والمعرفة بالوصف - بالاستقراء - بمعرفتنا ...",
   "author": [
@@ -6816,7 +6816,7 @@
   "section": "books",
   "title_original": "Rights of Man",
   "title_english": "Rights of Man",
-  "title_arabic": "ريغتس وف مان",
+  "title_arabic": "حقوق الإنسان",
   "cover_url": "http://books.google.com/books/content?id=h-elV4OEn5wC&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "كتاب، من تأليف Thomas Paine، صدرت عام 1791. التصنيف: تاريخ، خيال، غير خيالي.",
   "author": [
@@ -6863,7 +6863,7 @@
   "section": "books",
   "title_original": "Women and economics",
   "title_english": "Women and economics",
-  "title_arabic": "وومين اند يكونوميكس",
+  "title_arabic": "المرأة والاقتصاد",
   "cover_url": "https://covers.openlibrary.org/b/id/2978367-L.jpg",
   "description_arabic": "كتاب، من تأليف Charlotte Perkins Gilman وTushar Lohia، صدرت عام 1898. التصنيف: اقتصاد، تاريخ.",
   "author": [
@@ -6912,7 +6912,7 @@
   "section": "books",
   "title_original": "Summa Theologica",
   "title_english": "Summa Theologica",
-  "title_arabic": "سومما ثيولوغيكا",
+  "title_arabic": "الخلاصة اللاهوتية",
   "cover_url": "https://covers.openlibrary.org/b/id/8236222-L.jpg",
   "description_arabic": "كتاب، من تأليف Thomas Aquinas وKennedy, Daniel Joseph, 1862-1930، صدرت عام 1467. التصنيف: أخلاق، سعادة، فلسفة.",
   "author": [
@@ -6959,7 +6959,7 @@
   "section": "books",
   "title_original": "The Varieties of Religious Experience",
   "title_english": "The Varieties of Religious Experience",
-  "title_arabic": "ثي فاريتيس وف ريليغياوس يكسبيرينكي",
+  "title_arabic": "أصناف الخبرة الدينية",
   "cover_url": "http://books.google.com/books/content?id=Lu4RAQAAIAAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "كتاب، من تأليف William James، صدرت عام 1817. التصنيف: علم نفس، غير خيالي.",
   "author": [
@@ -7003,7 +7003,7 @@
   "section": "books",
   "title_original": "De consolatione philosophiae",
   "title_english": "De consolatione philosophiae",
-  "title_arabic": "دي كونسولاتيوني فيلوسوفياي",
+  "title_arabic": "دي عزاء الفلسفات",
   "cover_url": "https://covers.openlibrary.org/b/id/8237802-L.jpg",
   "description_arabic": "كتاب، من تأليف Mark Science، صدرت عام 1476. التصنيف: فلسفة، تاريخ، سعادة.",
   "author": [
@@ -7050,7 +7050,7 @@
   "section": "books",
   "title_original": "The Coming Race",
   "title_english": "The Coming Race",
-  "title_arabic": "ثي كومينغ راكي",
+  "title_arabic": "السباق القادم",
   "cover_url": "https://covers.openlibrary.org/b/id/2751882-L.jpg",
   "description_arabic": "كتاب، من تأليف Edward Bulwer Lytton, Baron Lytton، صدرت عام 1871. التصنيف: خيال، غير خيالي، فلسفة.",
   "author": [
@@ -7096,7 +7096,7 @@
   "section": "books",
   "title_original": "The Richest Man in Babylon",
   "title_english": "The Richest Man in Babylon",
-  "title_arabic": "ثي ريتشيست مان ين بابيلون",
+  "title_arabic": "أغنى رجل في بابل",
   "cover_url": "http://books.google.com/books/content?id=f1tXEAAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "إن كتاب أغنى رجل في بابل متجذر في مبادئ دائمة الخضرة بدلاً من حيل الثراء السريع، وهو كتاب لا غنى عنه، حيث يقدم إرشادات قوية وبسيطة حول كيفية تحقيق الأمن المالي والنجاح.",
   "author": [
@@ -7144,7 +7144,7 @@
   "section": "books",
   "title_original": "Civil Disobedience",
   "title_english": "Civil Disobedience",
-  "title_arabic": "كيفيل ديسوبيدينكي",
+  "title_arabic": "العصيان المدني",
   "cover_url": "http://books.google.com/books/content?id=Lwn4CAAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "في الواقع، لم يكن هذا العمل يحظى بشعبية كبيرة لدى القراء لدرجة أن ثورو اضطر إلى إعادة شراء أكثر من نصف الكتب من ناشره، وقد استمر هذا العمل لإلهام أمثال المهاتما غاندي ومارتن لوثر كينغ جونيور.",
   "author": [
@@ -7187,7 +7187,7 @@
   "section": "books",
   "title_original": "On the origin of species by means of natural selection",
   "title_english": "On the origin of species by means of natural selection",
-  "title_arabic": "ون ثي وريغين وف سبيكيس بي مينس وف ناتورال سيليكتيون",
+  "title_arabic": "عن أصل الأنواع عن طريق الانتقاء الطبيعي",
   "cover_url": "http://books.google.com/books/content?id=UZOxDwAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_gdata",
   "description_arabic": "استنساخ النسخة الأصلية: عن أصل الأنواع عن طريق الانتقاء الطبيعي بقلم تشارلز داروين",
   "author": [
@@ -7285,7 +7285,7 @@
   "section": "books",
   "title_original": "Poetics",
   "title_english": "Poetics",
-  "title_arabic": "بويتيكس",
+  "title_arabic": "شاعرية",
   "cover_url": "https://covers.openlibrary.org/b/id/6528920-L.jpg",
   "description_arabic": "كتاب، من تأليف Aristotle، صدرت عام 1536. التصنيف: شعر، دراما، موسيقى.",
   "author": [
@@ -7333,7 +7333,7 @@
   "section": "books",
   "title_original": "Heinemann Mathematics",
   "title_english": "Heinemann Mathematics",
-  "title_arabic": "هينيمانن ماثيماتيكس",
+  "title_arabic": "الرياضيات هاينمان",
   "cover_url": "https://covers.openlibrary.org/b/id/2417832-L.jpg",
   "description_arabic": "كتاب، من تأليف Scottish Primary Mathematics Group، صدرت عام 1983. التصنيف: رياضيات.",
   "author": [
@@ -7376,7 +7376,7 @@
   "section": "books",
   "title_original": "The Seven Lamps of Architecture",
   "title_english": "The Seven Lamps of Architecture",
-  "title_arabic": "ثي سيفين لامبس وف ارتشيتيكتوري",
+  "title_arabic": "مصابيح العمارة السبعة",
   "cover_url": "https://covers.openlibrary.org/b/id/5790382-L.jpg",
   "description_arabic": "كتاب، من تأليف John Ruskin، صدرت عام 1800. التصنيف: سلوك الحياة، فلسفة، فن.",
   "author": [
@@ -7422,7 +7422,7 @@
   "section": "books",
   "title_original": "Les confessions",
   "title_english": "Les confessions",
-  "title_arabic": "ليس كونفيسسيونس",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/6371045-L.jpg",
   "description_arabic": "كتاب، من تأليف Jean-Jacques Rousseau، صدرت عام 1782. التصنيف: سيرة، خيال، سيرة ذاتية.",
   "author": [
@@ -7469,7 +7469,7 @@
   "section": "books",
   "title_original": "Houghton Mifflin Science Leveled Readers",
   "title_english": "Houghton Mifflin Science Leveled Readers",
-  "title_arabic": "هاوغتون ميففلين سكينكي ليفيليد ريديرس",
+  "title_arabic": "هوتون ميفلين القراء المستوى العلمي",
   "cover_url": "https://covers.openlibrary.org/b/id/12917356-L.jpg",
   "description_arabic": "كتاب، من تأليف Houghton Mifflin Company Staff، صدرت عام 2005. التصنيف: علم.",
   "author": [
@@ -7512,7 +7512,7 @@
   "section": "books",
   "title_original": "[William Wheeler Hubbell, authorized to apply for patents.]",
   "title_english": "[William Wheeler Hubbell, authorized to apply for patents.]",
-  "title_arabic": "ويلليام وهيلير هوببيلل اوثوريزيد تو اببلي فور باتينتس",
+  "title_arabic": "[ويليام ويلر هابل، المصرح له بالتقدم بطلب للحصول على براءات الاختراع.]",
   "cover_url": "https://covers.openlibrary.org/b/id/10200621-L.jpg",
   "description_arabic": "كتاب، من تأليف United States. Congress. Senate. Committee on Patents، صدرت عام 1858. التصنيف: علم.",
   "author": [
@@ -7555,7 +7555,7 @@
   "section": "books",
   "title_original": "Picasso",
   "title_english": "Picasso",
-  "title_arabic": "بيكاسسو",
+  "title_arabic": "بيكاسو",
   "cover_url": "https://covers.openlibrary.org/b/id/2238306-L.jpg",
   "description_arabic": "كتاب، من تأليف Pablo Picasso وJean-Louis Andral، صدرت عام 1926. التصنيف: فن، تاريخ، فلسفة.",
   "author": [
@@ -7603,7 +7603,7 @@
   "section": "books",
   "title_original": "Gorin no sho",
   "title_english": "Gorin no sho",
-  "title_arabic": "غورين نو شو",
+  "title_arabic": "جورين لا شو",
   "cover_url": "https://covers.openlibrary.org/b/id/6621293-L.jpg",
   "description_arabic": "كتاب، من تأليف Miyamoto Musashi، صدرت عام 1963. التصنيف: سيرة، فلسفة، كلاسيكيات.",
   "author": [
@@ -7650,7 +7650,7 @@
   "section": "books",
   "title_original": "The Theory of the Leisure Class",
   "title_english": "The Theory of the Leisure Class",
-  "title_arabic": "ثي ثيوري وف ثي ليسوري كلاسس",
+  "title_arabic": "نظرية الطبقة الترفيهية",
   "cover_url": "https://covers.openlibrary.org/b/id/5815298-L.jpg",
   "description_arabic": "كتاب، من تأليف Thorstein Veblen، صدرت عام 1899. التصنيف: فلسفة، اقتصاد، أعمال.",
   "author": [
@@ -7696,7 +7696,7 @@
   "section": "books",
   "title_original": "The Book of Dreams and Ghosts",
   "title_english": "The Book of Dreams and Ghosts",
-  "title_arabic": "ثي بوك وف دريمس اند غوستس",
+  "title_arabic": "كتاب الأحلام والأشباح",
   "cover_url": "https://covers.openlibrary.org/b/id/1826864-L.jpg",
   "description_arabic": "كتاب، من تأليف Andrew Lang، صدرت عام 1897. التصنيف: علم نفس.",
   "author": [
@@ -7739,7 +7739,7 @@
   "section": "books",
   "title_original": "Advances in Heterocyclic Chemistry",
   "title_english": "Advances in Heterocyclic Chemistry",
-  "title_arabic": "ادفانكيس ين هيتيروكيكليك تشيميستري",
+  "title_arabic": "التقدم في الكيمياء الحلقية غير المتجانسة",
   "cover_url": "https://covers.openlibrary.org/b/id/5030345-L.jpg",
   "description_arabic": "كتاب، من تأليف Alan R. Katritzky وJeanne Mund Lagowski، صدرت عام 1963. التصنيف: علم.",
   "author": [
@@ -7784,7 +7784,7 @@
   "section": "books",
   "title_original": "The principall navigations, voiages, and discoveries of the English nations",
   "title_english": "The principall navigations, voiages, and discoveries of the English nations",
-  "title_arabic": "ثي برينكيبالل نافيغاتيونس فوياغيس اند ديسكوفيريس وف ثي ينغليش ناتيونس",
+  "title_arabic": "الملاحة الأساسية والرحلات والاكتشافات للأمم الإنجليزية",
   "cover_url": "https://covers.openlibrary.org/b/id/6052194-L.jpg",
   "description_arabic": "كتاب، من تأليف Richard Hakluyt وJack Beeching، صدرت عام 1589. التصنيف: تاريخ، غير خيالي، علم.",
   "author": [
@@ -7832,7 +7832,7 @@
   "section": "books",
   "title_original": "Πολιτικά (Politiká)",
   "title_english": "Πολιτικά (Politiká)",
-  "title_arabic": "بوليتيك",
+  "title_arabic": "Ποлιτικά (سياسة)",
   "cover_url": "https://covers.openlibrary.org/b/id/1277085-L.jpg",
   "description_arabic": "كتاب، من تأليف Aristotle، صدرت عام 1492. التصنيف: شعر، سياسة، تاريخ.",
   "author": [
@@ -7877,7 +7877,7 @@
   "section": "books",
   "title_original": "Principles of Anatomy and Physiology",
   "title_english": "Principles of Anatomy and Physiology",
-  "title_arabic": "برينكيبليس وف اناتومي اند فيسيولوغي",
+  "title_arabic": "مبادئ التشريح وعلم وظائف الأعضاء",
   "cover_url": "https://covers.openlibrary.org/b/id/3810109-L.jpg",
   "description_arabic": "كتاب، من تأليف Gerard J. Tortora وBryan H. Derrickson، صدرت عام 1975. التصنيف: علم.",
   "author": [
@@ -7935,7 +7935,7 @@
   "section": "books",
   "title_original": "Gitanjali (song offerings)",
   "title_english": "Gitanjali (song offerings)",
-  "title_arabic": "غيتانجالي سونغ وففيرينغس",
+  "title_arabic": "جيتانجالي (عروض الأغاني)",
   "cover_url": "https://covers.openlibrary.org/b/id/8246100-L.jpg",
   "description_arabic": "كتاب، من تأليف Rabindranath Tagore وMarie Luise Gothein، صدرت عام 1910. التصنيف: خيال، شعر، فلسفة.",
   "author": [
@@ -7982,7 +7982,7 @@
   "section": "books",
   "title_original": "Du contrat social",
   "title_english": "Du contrat social",
-  "title_arabic": "دو كونترات سوكيال",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/6581958-L.jpg",
   "description_arabic": "كتاب، من تأليف Jean-Jacques Rousseau، صدرت عام 1762. التصنيف: اقتصاد.",
   "author": [
@@ -8025,7 +8025,7 @@
   "section": "books",
   "title_original": "Physiologie du goût, ou, Méditations de gastronomie transcendante, ouvrage théorique, historique et à l'ordre du jour, dédié aux gastronomes parisiens",
   "title_english": "Physiologie du goût, ou, Méditations de gastronomie transcendante, ouvrage théorique, historique et à l'ordre du jour, dédié aux gastronomes parisiens",
-  "title_arabic": "فيسيولوغي دو غاوت او ميديتاتيونس دي غاسترونومي ترانسكيندانتي اوفراغي ثيوريكوي هيستوريكوي يت ا لوردري دو جاور ديدي اوكس غاسترونوميس باريسينس",
+  "title_arabic": "فسيولوجيا الطعام، أو، تأملات في فن الطهو المتعالي، والنظرية، والتاريخية، ونمط اليوم، المقدمة من فن الطهو الباريسيين",
   "cover_url": "https://covers.openlibrary.org/b/id/5812168-L.jpg",
   "description_arabic": "كتاب، من تأليف Jean Anthelme Brillat-Savarin وM. F. K. Fisher، صدرت عام 1800. التصنيف: فلسفة، تاريخ، طبخ.",
   "author": [
@@ -8091,7 +8091,7 @@
   "section": "books",
   "title_original": "Tractatus Logico-Philosophicus",
   "title_english": "Tractatus Logico-Philosophicus",
-  "title_arabic": "تراكتاتوس لوغيكوفيلوسوفيكوس",
+  "title_arabic": "الرسالة المنطقية الفلسفية",
   "cover_url": "https://covers.openlibrary.org/b/id/5415771-L.jpg",
   "description_arabic": "كتاب، من تأليف Ludwig Wittgenstein، صدرت عام 1921. التصنيف: منطق، فلسفة.",
   "author": [
@@ -8226,7 +8226,7 @@
   "section": "books",
   "title_original": "Utopia",
   "title_english": "Utopia",
-  "title_arabic": "وتوبيا",
+  "title_arabic": "المدينة الفاضلة",
   "cover_url": "https://covers.openlibrary.org/b/id/7222976-L.jpg",
   "description_arabic": "كتاب، من تأليف Thomas More، صدرت عام 1518. التصنيف: خيال، غير خيالي، سياسة.",
   "author": [
@@ -8272,7 +8272,7 @@
   "section": "books",
   "title_original": "Works (Awakening / Beyond the Bayou / Desiree's Baby / Kiss / Locket / Ma'ame Pelagie / Pair of Silk Stockings / Reflection / Respectable Woman)",
   "title_english": "Works (Awakening / Beyond the Bayou / Desiree's Baby / Kiss / Locket / Ma'ame Pelagie / Pair of Silk Stockings / Reflection / Respectable Woman)",
-  "title_arabic": "ووركس اواكينينغ بييوند ثي بياو ديسيريس بابي كيسس لوكيت ماامي بيلاغي باير وف سيلك ستوكينغس ريفليكتيون ريسبيكتابلي وومان",
+  "title_arabic": "الأعمال (الصحوة / ما وراء البايو / طفل ديزيريه / قبلة / المنجد / مدام بيلاجي / زوج من الجوارب الحريرية / الانعكاس / امرأة محترمة)",
   "cover_url": "https://covers.openlibrary.org/b/id/11513625-L.jpg",
   "description_arabic": "كتاب، من تأليف Kate Chopin، صدرت عام 1981. التصنيف: خيال، علم نفس، نفسي.",
   "author": [
@@ -8318,7 +8318,7 @@
   "section": "books",
   "title_original": "The Economic Consequences of the Peace (Twentieth-Century Classics)",
   "title_english": "The Economic Consequences of the Peace (Twentieth-Century Classics)",
-  "title_arabic": "ثي يكونوميك كونسيكوينكيس وف ثي بيكي توينتيثكينتوري كلاسسيكس",
+  "title_arabic": "العواقب الاقتصادية للسلام (كلاسيكيات القرن العشرين)",
   "cover_url": "https://covers.openlibrary.org/b/id/10925001-L.jpg",
   "description_arabic": "كتاب، من تأليف John Maynard Keynes وJens Hölscher، صدرت عام 1919. التصنيف: اقتصاد، غير خيالي، تاريخ.",
   "author": [
@@ -8366,7 +8366,7 @@
   "section": "books",
   "title_original": "Ten Days That Shook the World",
   "title_english": "Ten Days That Shook the World",
-  "title_arabic": "تين ديس ثات شوك ثي وورلد",
+  "title_arabic": "عشرة أيام هزت العالم",
   "cover_url": "https://covers.openlibrary.org/b/id/12727155-L.jpg",
   "description_arabic": "كتاب، من تأليف John Reed، صدرت عام 1919. التصنيف: تاريخ، غير خيالي، سياسة.",
   "author": [
@@ -8411,7 +8411,7 @@
   "section": "books",
   "title_original": "Der Zauberberg",
   "title_english": "Der Zauberberg",
-  "title_arabic": "دير زاوبيربيرغ",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/2056242-L.jpg",
   "description_arabic": "كتاب، من تأليف Thomas Mann، صدرت عام 1924. التصنيف: خيال، فلسفة.",
   "author": [
@@ -8455,7 +8455,7 @@
   "section": "books",
   "title_original": "How to Win Friends and Influence People",
   "title_english": "How to Win Friends and Influence People",
-  "title_arabic": "هوو تو وين فريندس اند ينفلوينكي بيوبلي",
+  "title_arabic": "كيف تكسب الأصدقاء وتؤثر في الناس",
   "cover_url": "https://covers.openlibrary.org/b/id/13314878-L.jpg",
   "description_arabic": "كتاب، من تأليف Dale Carnegie، صدرت عام 1936. التصنيف: نجاح، سلوك الحياة، فلسفة.",
   "author": [
@@ -8500,7 +8500,7 @@
   "section": "books",
   "title_original": "Das Kapital",
   "title_english": "Das Kapital",
-  "title_arabic": "داس كابيتال",
+  "title_arabic": "داس رأس المال",
   "cover_url": "https://covers.openlibrary.org/b/id/10995820-L.jpg",
   "description_arabic": "كتاب، من تأليف Karl Marx، صدرت عام 1867. التصنيف: اقتصاد، تاريخ، سعادة.",
   "author": [
@@ -8545,7 +8545,7 @@
   "section": "books",
   "title_original": "Essays",
   "title_english": "Essays",
-  "title_arabic": "يسسيس",
+  "title_arabic": "مقالات",
   "cover_url": "https://covers.openlibrary.org/b/id/8236351-L.jpg",
   "description_arabic": "كتاب، من تأليف Francis Bacon، صدرت عام 1618. التصنيف: منطق، علم، فلسفة.",
   "author": [
@@ -8592,7 +8592,7 @@
   "section": "books",
   "title_original": "Sesame and Lilies, three lectures",
   "title_english": "Sesame and Lilies, three lectures",
-  "title_arabic": "سيسامي اند ليليس ثري ليكتوريس",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/526624-L.jpg",
   "description_arabic": "كتاب، من تأليف John Ruskin وJhon Rusin، صدرت عام 1800. التصنيف: سلوك الحياة، فن، اقتصاد.",
   "author": [
@@ -8640,7 +8640,7 @@
   "section": "books",
   "title_original": "Familiar quotations; a collection of passages, phrases, and proverbs traced to their sources in ancient and modern literature",
   "title_english": "Familiar quotations; a collection of passages, phrases, and proverbs traced to their sources in ancient and modern literature",
-  "title_arabic": "فاميليار كووتاتيونس ا كولليكتيون وف باسساغيس فراسيس اند بروفيربس تراكيد تو ثير ساوركيس ين انكينت اند موديرن ليتيراتوري",
+  "title_arabic": "اقتباسات مألوفة؛ مجموعة من المقاطع والعبارات والأمثال التي تعود إلى مصادرها في الأدب القديم والحديث",
   "cover_url": "https://covers.openlibrary.org/b/id/4991649-L.jpg",
   "description_arabic": "كتاب، من تأليف John Bartlett، صدرت عام 1855. التصنيف: غير خيالي، مراجع، فلسفة.",
   "author": [
@@ -8685,7 +8685,7 @@
   "section": "books",
   "title_original": "Mein Kampf",
   "title_english": "Mein Kampf",
-  "title_arabic": "مين كامبف",
+  "title_arabic": null,
   "cover_url": "https://covers.openlibrary.org/b/id/12724015-L.jpg",
   "description_arabic": "كتاب، من تأليف Adolf Hitler، صدرت عام 1922. التصنيف: تاريخ، سيرة ذاتية، سياسة.",
   "author": [
@@ -8731,7 +8731,7 @@
   "section": "books",
   "title_original": "Democracy and Education",
   "title_english": "Democracy and Education",
-  "title_arabic": "ديموكراكي اند يدوكاتيون",
+  "title_arabic": "الديمقراطية والتعليم",
   "cover_url": "https://covers.openlibrary.org/b/id/6738842-L.jpg",
   "description_arabic": "كتاب، من تأليف John Dewey، صدرت عام 1916. التصنيف: فلسفة.",
   "author": [
@@ -8774,7 +8774,7 @@
   "section": "books",
   "title_original": "Prince",
   "title_english": "Prince",
-  "title_arabic": "برينكي",
+  "title_arabic": "الأمير",
   "cover_url": "https://covers.openlibrary.org/b/id/13345917-L.jpg",
   "description_arabic": "كتاب، من تأليف Niccolò Machiavelli، صدرت عام 1998. التصنيف: فلسفة.",
   "author": [
@@ -8879,7 +8879,7 @@
   "section": "books",
   "title_original": "A Brief History of Time",
   "title_english": "A Brief History of Time",
-  "title_arabic": "تاريخ موجز للزمن",
+  "title_arabic": null,
   "cover_url": "http://books.google.com/books/content?id=iOBT0qN8DKUC&printsec=frontcover&img=1&zoom=5&source=gbs_gdata",
   "description_arabic": "يُقال بلغة يمكننا جميعًا فهمها، يغوص كتاب \"تاريخ موجز للزمن\" في العوالم الغريبة للثقوب السوداء والكواركات، والمادة المضادة و\"سهام الزمن\"، والانفجار الأعظم والإله الأكبر - حيث تكون الاحتمالات عجيبة و...",
   "author": [
