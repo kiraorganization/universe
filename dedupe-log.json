@@ -1,0 +1,111 @@
+{
+ "generatedAt": "2026-12-24T16:17:22.545Z",
+ "library": {
+  "before": 1359,
+  "after": 1358,
+  "removed": 1
+ },
+ "catalog": {
+  "before": 8800,
+  "after": 8789,
+  "removed": 11
+ },
+ "removed": [
+  {
+   "section": "chinese_manhua",
+   "removedId": "lord-of-mysteries",
+   "removedName": "سيد الألغاز",
+   "keptId": "lord-of-the-mysteries",
+   "keptName": "سيد الأسرار",
+   "reason": "نفس الاسم في نفس القسم"
+  },
+  {
+   "section": "catalog",
+   "removedId": "dd407c5e-8676-4e0d-a9f2-2693006685e4",
+   "removedName": "My Simulated Path to Immortality",
+   "keptId": "rq-simulated-immortality",
+   "keptName": "محاكاة الخلود",
+   "reason": "نفس الاسم في الكتالوج"
+  },
+  {
+   "section": "catalog",
+   "removedId": "8081ece5-62f5-4f01-a72b-4eebffd1d122",
+   "removedName": "Villainess Maker",
+   "keptId": "018c2577-f29d-42e2-9e74-979e03bd8930",
+   "keptName": "The Villainess' Maker",
+   "reason": "نفس الاسم في الكتالوج"
+  },
+  {
+   "section": "catalog",
+   "removedId": "78b0ac93-3573-460a-a2f4-e3b944b16434",
+   "removedName": "An Ideal Relationship",
+   "keptId": "20103e27-d602-4cd5-9245-d8a747ac2b5b",
+   "keptName": "The Ideal Relationship",
+   "reason": "نفس الاسم في الكتالوج"
+  },
+  {
+   "section": "catalog",
+   "removedId": "5f1d3c6b-84f5-441a-95b6-362b106b1e75",
+   "removedName": "God of War",
+   "keptId": "a28d9b0f-4833-46b5-9de2-ea7aa332e307",
+   "keptName": "The God of War",
+   "reason": "نفس الاسم في الكتالوج"
+  },
+  {
+   "section": "catalog",
+   "removedId": "7eced906-216c-4d92-ab12-d2e32b24aecc",
+   "removedName": "The Strongest Cultivation System",
+   "keptId": "12e10d30-bd81-4920-a51f-e29293d52fd2",
+   "keptName": "Strongest Cultivation System",
+   "reason": "نفس الاسم في الكتالوج"
+  },
+  {
+   "section": "catalog",
+   "removedId": "84b528f2-86ef-4817-a499-6e9da177d914",
+   "removedName": "The King's Favor",
+   "keptId": "0a82f99a-9f55-4f51-b8a4-4960fe4ee98f",
+   "keptName": "King's Favor",
+   "reason": "نفس الاسم في الكتالوج"
+  },
+  {
+   "section": "catalog",
+   "removedId": "0579795d-b500-4308-bfee-9af4b44d97dc",
+   "removedName": "Zenith",
+   "keptId": "5a12b52c-7b57-47ef-99ce-18cd4633722c",
+   "keptName": "The Zenith",
+   "reason": "نفس الاسم في الكتالوج"
+  },
+  {
+   "section": "catalog",
+   "removedId": "11626d3c-f096-4d54-ab6e-362dd32c61e0",
+   "removedName": "Antidote",
+   "keptId": "c84db1a2-36c5-4e6e-997e-724053ab975e",
+   "keptName": "The Antidote",
+   "reason": "نفس الاسم في الكتالوج"
+  },
+  {
+   "section": "catalog",
+   "removedId": "7b523978-67f8-48f2-be91-f7e2f2367b7c",
+   "removedName": "The Distance Between Us",
+   "keptId": "b87173bb-4565-40f9-8c7a-ce0879dea78f",
+   "keptName": "Distance Between Us",
+   "reason": "نفس الاسم في الكتالوج"
+  },
+  {
+   "section": "catalog",
+   "removedId": "d6f01dcb-fe7e-4074-9396-374bc85abe18",
+   "removedName": "The Poisonous Lily",
+   "keptId": "af51f53c-9244-4f14-8a2f-07ad3e3658bd",
+   "keptName": "A Poisonous Lily",
+   "reason": "نفس الاسم في الكتالوج"
+  },
+  {
+   "section": "catalog",
+   "removedId": "3e7a6ae0-83cf-4529-a799-d0949e0312f1",
+   "removedName": "The Strongest Player",
+   "keptId": "f5d1cf67-3621-4a17-be55-9d6c5d370c86",
+   "keptName": "Strongest Player",
+   "reason": "نفس الاسم في الكتالوج"
+  }
+ ]
+}
