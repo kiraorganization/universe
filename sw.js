@@ -1,5 +1,5 @@
 /* KIRA Universe service worker: the app shell works offline, nothing else is cached. */
-const CACHE = 'kira-universe-v2';
+const CACHE = 'kira-universe-v3';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -25,6 +25,13 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  // The published build number is always asked for live; a cached answer would
+  // make an old copy believe it is current.
+  if (url.pathname.endsWith('/version.json')) {
+    event.respondWith(fetch(new Request(request.url, { cache: 'no-store' })));
+    return;
+  }
 
   if (request.mode === 'navigate') {
     // no-store: the browser's own HTTP cache must not hand back an older build

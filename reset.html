@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>تحديث KIRA Universe</title>
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0b0b0f; color: #f2f2f5; font-family: system-ui, sans-serif; }
+      .box { text-align: center; padding: 24px; }
+      p { color: #a8a8b3; font-size: 14px; line-height: 1.7; }
+      a { display: inline-block; margin-top: 16px; padding: 10px 18px; border-radius: 12px; background: #6d5efc; color: #fff; text-decoration: none; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <h1 style="font-size: 18px">بنجهّز النسخة الجديدة</h1>
+      <p id="state">بنمسح النسخة القديمة المحفوظة على الجهاز…</p>
+      <a id="go" href="./" hidden>افتح KIRA Universe</a>
+    </div>
+    <script>
+      // A page the old offline worker never cached, so it always arrives from the
+      // server. It removes every registration and cache for this origin and then
+      // opens the app, which is the only way out of a stuck old build.
+      (async () => {
+        const state = document.getElementById('state');
+        try {
+          if ('serviceWorker' in navigator) {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            await Promise.all(regs.map((reg) => reg.unregister()));
+          }
+          if (window.caches) {
+            const keys = await caches.keys();
+            await Promise.all(keys.map((key) => caches.delete(key)));
+          }
+          state.textContent = 'خلصنا. بنفتح النسخة الجديدة…';
+          location.replace('./?v=' + Date.now());
+        } catch (err) {
+          state.textContent = 'مقدرناش نمسح الكاش تلقائيًا. اقفل التاب وافتحه تاني.';
+          document.getElementById('go').hidden = false;
+        }
+      })();
+    </script>
+  </body>
+</html>
