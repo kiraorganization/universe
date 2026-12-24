@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-12-24T08:53:20.674Z",
+  "totals": {
+    "works": 10442,
+    "coversChecked": 10437,
+    "coversFixed": 0,
+    "noCover": 5,
+    "noArabicTitles": 10252,
+    "duplicates": 0,
+    "batchesFailed": 0,
+    "pinnedMissingCovers": 0
+  },
+  "repairs": []
+}
