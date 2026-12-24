@@ -1,11 +1,24 @@
 /* KIRA Universe service worker: the app shell works offline, nothing else is cached. */
-const CACHE = 'kira-universe-v3';
+// The cache name carries the build number, so a new deploy starts clean and the
+// previous build's cache is deleted on activate instead of lingering forever.
+const CACHE_PREFIX = 'kira-universe';
+let CACHE = CACHE_PREFIX;
+async function nameCache() {
+  try {
+    const res = await fetch('./version.json', { cache: 'no-store' });
+    const data = await res.json();
+    if (data && data.build) CACHE = `${CACHE_PREFIX}-${data.build}`;
+  } catch {
+    // offline install: keep the generic name, activate still prunes older ones
+  }
+  return CACHE;
+}
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches
-      .open(CACHE)
+    nameCache()
+      .then((name) => caches.open(name))
       .then((cache) => cache.addAll(ASSETS))
       .then(() => self.skipWaiting()),
   );
@@ -16,6 +29,7 @@ self.addEventListener('activate', (event) => {
     caches
       .keys()
       .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
       .then(() => self.clients.claim()),
   );
 });
@@ -28,7 +42,7 @@ self.addEventListener('fetch', (event) => {
 
   // The published build number is always asked for live; a cached answer would
   // make an old copy believe it is current.
-  if (url.pathname.endsWith('/version.json')) {
+  if (/(\/|\/universe\/)(version\.json|manifest\.json|latest\.json)$/.test(url.pathname)) {
     event.respondWith(fetch(new Request(request.url, { cache: 'no-store' })));
     return;
   }
