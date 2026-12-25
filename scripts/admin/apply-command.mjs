@@ -366,8 +366,13 @@ const COMMANDS = {
   'chapter.add'({ id, slug, numbers }) {
     const found = findEntry({ id, slug });
     if (!found) throw new Error(`no chapters.json entry for ${id || slug}`);
-    const list = [...new Set([...(found.entry.chapters || []).map(Number), ...numbers.map(Number)].filter((n) => Number.isFinite(n) && n > 0))].sort((a, b) => a - b);
+    // Chapter 0 is the prologue some sources publish; it is a real chapter, so it is kept
+    // and sorted first instead of being dropped.
+    const list = [...new Set([...(found.entry.chapters || []).map(Number), ...numbers.map(Number)].filter((n) => Number.isFinite(n) && n >= 0))].sort((a, b) => a - b);
     found.entry.chapters = list;
+    if (list.includes(0)) {
+      found.entry.chapter_meta = { ...(found.entry.chapter_meta || {}), 0: { ...((found.entry.chapter_meta || {})[0] || {}), title: ((found.entry.chapter_meta || {})[0]?.title) || 'مقدمة' } };
+    }
     touched.files.add('chapters.json');
     syncLibraryCounts(found.key);
     note(`${found.key}: chapters now ${list.length}`);
