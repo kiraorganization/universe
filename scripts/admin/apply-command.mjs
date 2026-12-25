@@ -127,6 +127,22 @@ function findEntry({ id, slug }) {
   return null;
 }
 
+/**
+ * A chapter list only grows.
+ *
+ * A source that suddenly lists three chapters where the file holds 172 is having a
+ * bad day, not a work that lost 169 chapters, so a shorter list is refused instead
+ * of overwriting the record. A longer list is merged, so no number is ever dropped.
+ */
+function mergeChapterList(existing, incoming) {
+  const clean = (list) =>
+    [...new Set((list || []).map(Number))].filter((n) => Number.isFinite(n) && n >= 0).sort((a, b) => a - b);
+  const before = clean(existing);
+  const after = clean(incoming);
+  if (after.length < before.length) return before;
+  return clean([...before, ...after]);
+}
+
 /** After a chapter change, bring the work's own counters in line with chapters.json. */
 function syncLibraryCounts(key) {
   const entry = chapters[key];
@@ -136,7 +152,15 @@ function syncLibraryCounts(key) {
   for (const [section, rows] of Object.entries(library)) {
     const index = rows.findIndex((w) => String(w.read_source?.slug || '') === String(key));
     if (index === -1) continue;
-    rows[index] = { ...rows[index], latest_chapter: max, chapters: numbers.length };
+    // A counter only goes up: a source that lists fewer chapters for a moment must
+    // not make a work of 172 chapters claim three.
+    const currentCount = Number(rows[index].chapters) || 0;
+    const currentLatest = Number(rows[index].latest_chapter) || 0;
+    rows[index] = {
+      ...rows[index],
+      latest_chapter: Math.max(currentLatest, max),
+      chapters: Math.max(currentCount, numbers.length),
+    };
     touched.files.add(`library/${section}.json`);
     return;
   }
@@ -339,7 +363,7 @@ const COMMANDS = {
         kind: section.includes('manhua') ? 'manhua' : 'manhwa',
         base: requestedBase || base,
       });
-      entry.chapters = listedNumbers.slice();
+      entry.chapters = mergeChapterList(entry.chapters, listedNumbers);
       entry.source = kind;
       entry.slug = nextSlug;
       if (!entry.base) entry.base = requestedBase || base;
@@ -595,8 +619,12 @@ const COMMANDS = {
       if (entryKey && Array.isArray(item?.chapters)) {
         const entry = chapters[entryKey];
         if (!entry) { failed.push({ id: entryKey, reason: 'no-chapters-entry' }); continue; }
-        const next = [...new Set(item.chapters.map(Number))].filter((n) => Number.isFinite(n) && n >= 0).sort((a, b) => a - b);
+        const next = mergeChapterList(entry.chapters, item.chapters);
         if (!next.length) { failed.push({ id: entryKey, reason: 'empty-chapters' }); continue; }
+        if (next.length < (entry.chapters || []).length) {
+          failed.push({ id: entryKey, reason: 'shorter-than-existing' });
+          continue;
+        }
         entry.chapters = next;
         touched.files.add('chapters.json');
         syncLibraryCounts(entryKey);
@@ -740,7 +768,10 @@ const COMMANDS = {
     }
     if (data.chapters && typeof data.chapters === 'object') {
       const before = Object.keys(chapters).length;
-      for (const [key, entry] of Object.entries(data.chapters)) chapters[key] = entry;
+      for (const [key, entry] of Object.entries(data.chapters)) {
+        const existing = chapters[key];
+        chapters[key] = existing ? { ...entry, chapters: mergeChapterList(existing.chapters, entry.chapters) } : entry;
+      }
       report.chapters = { before, after: Object.keys(chapters).length };
       touched.files.add('chapters.json');
     }
