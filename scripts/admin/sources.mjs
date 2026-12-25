@@ -33,8 +33,11 @@ export async function fetchRaw(url, { timeout = 20000, headers = {}, retries = 2
     try {
       const res = await fetch(url, { method, headers: { ...UA, ...headers }, body, signal: AbortSignal.timeout(timeout), redirect: 'follow' });
       if (res.status === 429 || res.status >= 500) {
-        lastError = new Error(`http-${res.status}`);
-        await sleep(1200 * (attempt + 1));
+        // 429 means "too many requests", not "this page is broken": wait what the
+        // host asks for (retry-after, seconds) and try again.
+        const asked = Number(res.headers.get('retry-after') || 0);
+        lastError = new Error(res.status === 429 ? `rate-limited:${asked || '?'}` : `http-${res.status}`);
+        await sleep(res.status === 429 && asked > 0 ? Math.min(asked, 60) * 1000 : 1200 * (attempt + 1));
         continue;
       }
       return res;
@@ -265,20 +268,28 @@ export function imageSize(buf) {
 const IMG_PROXY = 'https://manflah-api.smartalarm-kira.workers.dev/img?url=';
 export async function probeImage(url, { bytes = 65536 } = {}) {
   const attempts = [url, `${IMG_PROXY}${encodeURIComponent(url)}`, proxied(url)];
+  const IMG_GAP_MS = Number(process.env.IMPORT_IMG_GAP_MS || 1500);
   let last = { ok: false, status: 0, size: 0, dimensions: null };
+  let rateLimited = false;
   for (const [index, target] of attempts.entries()) {
     try {
-      const res = await fetchRaw(target, { headers: { range: `bytes=0-${bytes - 1}`, accept: 'image/*,*/*' }, retries: 1 });
+      if (index) await sleep(IMG_GAP_MS); // image hosts throttle: one route at a time, slowly
+      const res = await fetchRaw(target, { headers: { range: `bytes=0-${bytes - 1}`, accept: 'image/*,*/*' }, retries: 2 });
       if (!res.ok && res.status !== 206) {
-        last = { ok: false, status: res.status, size: 0, dimensions: null };
+        if (res.status === 429) rateLimited = true;
+        last = { ok: false, status: res.status, size: 0, dimensions: null, rateLimited: res.status === 429 };
         continue;
       }
       const buf = Buffer.from(await res.arrayBuffer());
       return { ok: true, status: res.status, size: buf.length, dimensions: imageSize(buf), via: index === 0 ? 'direct' : index === 1 ? 'img-proxy' : 'site-proxy' };
     } catch (error) {
-      last = { ok: false, status: 0, size: 0, dimensions: null, error: error.message };
+      const message = String(error?.message || error);
+      if (message.includes('rate-limited') || message.includes('http-429')) rateLimited = true;
+      last = { ok: false, status: 429, size: 0, dimensions: null, error: message, rateLimited: message.includes('rate-limited') || message.includes('http-429') };
     }
   }
+  // a throttled page is not a broken page: say so, so the caller parks it for later
+  if (!last.ok && (rateLimited || last.rateLimited)) return { ...last, ok: false, rateLimited: true, status: last.status || 429, error: last.error || 'rate-limited' };
   return last;
 }
 
