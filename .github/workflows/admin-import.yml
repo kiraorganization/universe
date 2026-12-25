@@ -70,7 +70,7 @@ jobs:
           mkdir -p admin
           git config user.name "kira-bot"
           git config user.email "kira-bot@users.noreply.github.com"
-          git add -A -- chapters.json library admin
+          git add -A -- chapters.json library admin covers.json
           if git diff --staged --quiet; then
             echo "nothing new"
           else
