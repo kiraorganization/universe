@@ -169,6 +169,7 @@ const COMMANDS = {
       'title_arabic', 'title_english', 'title_original', 'description_arabic', 'cover_url', 'author', 'artist',
       'genres', 'country', 'year', 'status', 'chapters', 'volumes', 'rating', 'rating_source', 'rating_count',
       'language', 'source_url', 'sources', 'latest_chapter', 'chapter1_pages', 'read_source', 'source_label', 'section',
+      'unavailable', 'unavailable_reason', 'chapters_original', 'read_status', 'read_status_note',
     ];
     const rejected = Object.keys(fields).filter((k) => !allowed.includes(k) && k !== 'id');
     if (rejected.length) throw new Error(`fields not allowed: ${rejected.join(', ')}`);
