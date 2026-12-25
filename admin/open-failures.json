@@ -1,6 +1,1 @@
-{
-  "generated_at": "2026-12-25T17:41:00+02:00",
-  "what": "Works whose page or chapter failed to open, so the source team can re-link them.",
-  "fields": ["work_id", "source", "error", "at"],
-  "items": []
-}
+{"generated_at":"2026-12-25T17:41:00+02:00","what":"Works whose page or chapter failed to open, so the source team can re-link them.","fields":["work_id","source","error","at"],"items":[]}
