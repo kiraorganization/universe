@@ -76,8 +76,9 @@ const note = (text) => {
   console.log(text);
 };
 
-function findWork(id) {
+function findWork(id, onlySection) {
   for (const [section, rows] of Object.entries(library)) {
+    if (onlySection && section !== onlySection) continue;
     const index = rows.findIndex((w) => String(w.id) === String(id));
     if (index !== -1) return { section, rows, index, work: rows[index] };
   }
@@ -112,8 +113,8 @@ function syncLibraryCounts(key) {
 }
 
 const requireWork = (payload) => {
-  const found = findWork(payload?.id);
-  if (!found) throw new Error(`work not found: ${payload?.id}`);
+  const found = findWork(payload?.id, payload?.section);
+  if (!found) throw new Error(`work not found: ${payload?.id}${payload?.section ? ` in ${payload.section}` : ''}`);
   return found;
 };
 
@@ -203,11 +204,12 @@ const COMMANDS = {
    * the survivor was missing is copied over. Chapters and page lists are unioned
    * into the chapters.json entry. The whole thing is written to admin/merge-log.json.
    */
-  'work.merge'({ keep, merge }) {
+  'work.merge'({ keep, merge, keepSection, mergeSection }) {
     if (!keep || !merge) throw new Error('keep and merge are required');
-    if (keep === merge) throw new Error('keep and merge are the same id');
-    const survivor = requireWork({ id: keep });
-    const absorbed = requireWork({ id: merge });
+    if (keep === merge && keepSection === mergeSection) throw new Error('keep and merge are the same row');
+    const survivor = requireWork({ id: keep, section: keepSection });
+    const absorbed = requireWork({ id: merge, section: mergeSection });
+    if (survivor.section === absorbed.section && survivor.index === absorbed.index) throw new Error('keep and merge are the same row');
     const rowA = survivor.work;
     const rowB = absorbed.work;
     const merged = { ...rowB, ...rowA };
@@ -304,6 +306,25 @@ const COMMANDS = {
     syncLibraryCounts(found.key);
     note(`${found.key}: chapter ${number} -> ${pages.length} pages (manual)`);
     return { key: found.key, number, pages: pages.length };
+  },
+
+
+  /** Several commands in one run, applied in order. Stops at the first failure. */
+  'batch'({ commands }) {
+    if (!Array.isArray(commands) || !commands.length) throw new Error('commands must be a non-empty array');
+    const results = [];
+    for (const [i, item] of commands.entries()) {
+      const handler = COMMANDS[String(item?.command || '')];
+      if (!handler) throw new Error(`batch[${i}]: unknown command ${item?.command}`);
+      if (item.command === 'batch') throw new Error(`batch[${i}]: nested batch`);
+      try {
+        results.push({ index: i, command: item.command, result: handler(item.payload || {}) });
+      } catch (error) {
+        throw new Error(`batch[${i}] ${item.command} failed: ${error.message}`);
+      }
+    }
+    note(`batch: ${results.length} commands applied`);
+    return results;
   },
 
   'quality.report'() {
