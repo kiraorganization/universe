@@ -141,6 +141,14 @@ function syncLibraryCounts(key) {
   }
 }
 
+const PATCH_FIELDS = [
+  'title_arabic', 'title_english', 'title_original', 'description_arabic', 'cover_url', 'author', 'artist',
+  'genres', 'country', 'year', 'status', 'chapters', 'volumes', 'rating', 'rating_source', 'rating_count',
+  'language', 'source_url', 'sources', 'latest_chapter', 'chapter1_pages', 'read_source', 'source_label', 'section',
+  'unavailable', 'unavailable_reason', 'chapters_original', 'read_status', 'read_status_note', 'watch_links',
+  'status_arabic', 'next_episode', 'episodes', 'aired_episodes',
+];
+
 const requireWork = (payload) => {
   const found = findWork(payload?.id, payload?.section);
   if (!found) throw new Error(`work not found: ${payload?.id}${payload?.section ? ` in ${payload.section}` : ''}`);
@@ -398,6 +406,18 @@ const COMMANDS = {
     return { keep, merge, copied, pagesMoved, coverMoved, chapters: merged.chapters, latest_chapter: merged.latest_chapter, aliases: merged.aliases };
   },
 
+  /** Remove one whole chapters.json entry. Explicit only: nothing else ever drops an entry. */
+  'entry.delete'({ key, slug }) {
+    const target = String(key || slug || '').trim();
+    if (!target) throw new Error('key is required');
+    if (!chapters[target]) throw new Error(`no chapters.json entry for ${target}`);
+    const had = (chapters[target].chapters || []).length;
+    delete chapters[target];
+    touched.files.add('chapters.json');
+    note(`entry.delete: ${target} removed (${had} chapters)`);
+    return { key: target, removed: true, chapters: had };
+  },
+
   'chapter.add'({ id, slug, numbers }) {
     const found = findEntry({ id, slug });
     if (!found) throw new Error(`no chapters.json entry for ${id || slug}`);
@@ -443,10 +463,12 @@ const COMMANDS = {
     return { key: found.key, unavailable: found.entry.unavailable };
   },
 
-  'chapter.pages'({ id, slug, number, pages }) {
-    const found = findEntry({ id, slug });
+  'chapter.pages'({ id, slug, key, number, pages }) {
+    // `key` names the chapters.json entry itself: a work whose read_source.slug points at
+    // another source still keeps its chapter list under its own entry.
+    const found = key && chapters[String(key)] ? { key: String(key), entry: chapters[String(key)] } : findEntry({ id, slug });
     if (!found) throw new Error(`no chapters.json entry for ${id || slug}`);
-    if (!Array.isArray(pages) || pages.length < 2) throw new Error('pages must hold at least two urls');
+    if (!Array.isArray(pages) || pages.length < 1) throw new Error('pages must hold at least one url');
     found.entry.pages = { ...(found.entry.pages || {}), [String(number)]: pages };
     found.entry.chapter_meta = { ...(found.entry.chapter_meta || {}), [String(number)]: { source: 'manual', pages: pages.length, at: now() } };
     found.entry.chapters = [...new Set([...(found.entry.chapters || []).map(Number), Number(number)])].sort((a, b) => a - b);
@@ -457,22 +479,26 @@ const COMMANDS = {
   },
 
 
-  /** Several commands in one run, applied in order. Stops at the first failure. */
+  /**
+   * Several commands in one run, applied in order. A bad item is skipped and reported
+   * instead of killing the whole batch: one malformed chapter must not cost the other 900.
+   */
   'batch'({ commands }) {
     if (!Array.isArray(commands) || !commands.length) throw new Error('commands must be a non-empty array');
     const results = [];
+    const skipped = [];
     for (const [i, item] of commands.entries()) {
       const handler = COMMANDS[String(item?.command || '')];
-      if (!handler) throw new Error(`batch[${i}]: unknown command ${item?.command}`);
-      if (item.command === 'batch') throw new Error(`batch[${i}]: nested batch`);
+      if (!handler) { skipped.push({ index: i, command: item?.command || '(none)', reason: 'unknown command' }); continue; }
+      if (item.command === 'batch') { skipped.push({ index: i, command: 'batch', reason: 'nested batch' }); continue; }
       try {
         results.push({ index: i, command: item.command, result: handler(item.payload || {}) });
       } catch (error) {
-        throw new Error(`batch[${i}] ${item.command} failed: ${error.message}`);
+        skipped.push({ index: i, command: item.command, id: item?.payload?.id || item?.payload?.key || null, reason: error.message });
       }
     }
-    note(`batch: ${results.length} commands applied`);
-    return results;
+    note(`batch: ${results.length} applied, ${skipped.length} skipped`);
+    return { applied: results.length, skippedCount: skipped.length, skipped: skipped.slice(0, 60), results };
   },
 
 
@@ -495,6 +521,20 @@ const COMMANDS = {
     const skipped = [];
     const failed = [];
     for (const item of updates) {
+      // an item with {key, chapters} updates a chapters.json entry's number list and the
+      // library row's count; pages are left exactly as they are
+      const entryKey = String(item?.key || '').trim();
+      if (entryKey && Array.isArray(item?.chapters)) {
+        const entry = chapters[entryKey];
+        if (!entry) { failed.push({ id: entryKey, reason: 'no-chapters-entry' }); continue; }
+        const next = [...new Set(item.chapters.map(Number))].filter((n) => Number.isFinite(n) && n >= 0).sort((a, b) => a - b);
+        if (!next.length) { failed.push({ id: entryKey, reason: 'empty-chapters' }); continue; }
+        entry.chapters = next;
+        touched.files.add('chapters.json');
+        syncLibraryCounts(entryKey);
+        applied.push(entryKey);
+        continue;
+      }
       const id = String(item?.id || '').trim();
       const fields = item?.after && typeof item.after === 'object' ? item.after : item?.fields;
       if (!id || !fields) { failed.push({ id: id || '(none)', reason: 'missing id or fields' }); continue; }
@@ -510,7 +550,13 @@ const COMMANDS = {
       }
       if (!Object.keys(changes).length) { skipped.push(id); continue; }
       try {
-        COMMANDS['work.update']({ id, fields: changes });
+        // write the row this batch resolved, not whatever work.update finds by id alone:
+        // the same id can exist in two sections (anime + manhwa) and the second would be missed
+        const rejected = Object.keys(changes).filter((k) => !PATCH_FIELDS.includes(k));
+        if (rejected.length) { failed.push({ id, reason: `fields not allowed: ${rejected.join(', ')}` }); continue; }
+        found.rows[found.index] = { ...found.work, ...changes };
+        touched.files.add(`library/${found.section}.json`);
+        note(`patched ${id} (${found.section}): ${Object.keys(changes).join(', ')}`);
         applied.push(id);
       } catch (error) {
         failed.push({ id, reason: error.message });
