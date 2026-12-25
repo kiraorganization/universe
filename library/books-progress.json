@@ -1,0 +1,378 @@
+{
+ "updated_at": "2026-12-25T14:04:51",
+ "round": 1,
+ "sources": {
+  "Project Gutenberg (public domain)": 35
+ },
+ "totals": {
+  "books_in_section": 314,
+  "books_with_text": 35,
+  "chapters": 963,
+  "chapter_files": 1142,
+  "data_mb": 19.8,
+  "converted_from_index_to_readable": 35
+ },
+ "rules": [
+  "public domain only; a Project Gutenberg eBook flagged COPYRIGHTED is skipped automatically",
+  "every entry: cover verified HTTP 200 image >5KB, Arabic title, complete Arabic description, chapter files that load from novels/<id>/"
+ ],
+ "skipped": [
+  {
+   "gid": 5200,
+   "title": "Metamorphosis",
+   "reason": "Project Gutenberg flags this translation as copyrighted - not public domain"
+  }
+ ],
+ "items": [
+  {
+   "id": "the-art-of-war",
+   "title": "فن الحرب",
+   "author": "صن تزو",
+   "chapters": 21,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/132/pg132.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/132",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "meditations",
+   "title": "التأملات",
+   "author": "ماركوس أوريليوس",
+   "chapters": 13,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/2680/pg2680.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/2680",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "the-republic",
+   "title": "الجمهورية",
+   "author": "أفلاطون",
+   "chapters": 6,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/1497/pg1497.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/1497",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "the-prince",
+   "title": "الأمير",
+   "author": "نيكولو ميكيافيللي",
+   "chapters": 33,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/1232/pg1232.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/1232",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "pride-and-prejudice",
+   "title": "كبرياء وهوى",
+   "author": "جين أوستن",
+   "chapters": 60,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/1342/pg1342.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/1342",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "sherlock-holmes-adventures",
+   "title": "مغامرات شيرلوك هولمز",
+   "author": "آرثر كونان دويل",
+   "chapters": 12,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/1661/pg1661.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/1661",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "dracula",
+   "title": "دراكولا",
+   "author": "برام ستوكر",
+   "chapters": 28,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/345/pg345.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/345",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "frankenstein",
+   "title": "فرانكنشتاين",
+   "author": "ماري شيلي",
+   "chapters": 28,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/84/pg84.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/84",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "the-time-machine",
+   "title": "آلة الزمن",
+   "author": "هربرت جورج ويلز",
+   "chapters": 17,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/35/pg35.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/35",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "war-of-the-worlds",
+   "title": "حرب العوالم",
+   "author": "هربرت جورج ويلز",
+   "chapters": 27,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/36/pg36.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/36",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "alice-in-wonderland",
+   "title": "أليس في بلاد العجائب",
+   "author": "لويس كارول",
+   "chapters": 12,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/11/pg11.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/11",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "treasure-island",
+   "title": "جزيرة الكنز",
+   "author": "روبرت لويس ستيفنسون",
+   "chapters": 34,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/120/pg120.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/120",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "moby-dick",
+   "title": "موبي ديك",
+   "author": "هرمان ملفيل",
+   "chapters": 60,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/2701/pg2701.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/2701",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "great-expectations",
+   "title": "آمال عظيمة",
+   "author": "تشارلز ديكنز",
+   "chapters": 53,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/1400/pg1400.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/1400",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "a-tale-of-two-cities",
+   "title": "قصة مدينتين",
+   "author": "تشارلز ديكنز",
+   "chapters": 45,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/98/pg98.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/98",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "jane-eyre",
+   "title": "جين إير",
+   "author": "شارلوت برونتي",
+   "chapters": 35,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/1260/pg1260.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/1260",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "wuthering-heights",
+   "title": "مرتفعات وذرينغ",
+   "author": "إميلي برونتي",
+   "chapters": 34,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/768/pg768.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/768",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "the-picture-of-dorian-gray",
+   "title": "صورة دوريان غراي",
+   "author": "أوسكار وايلد",
+   "chapters": 21,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/174/pg174.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/174",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "heart-of-darkness",
+   "title": "قلب الظلمات",
+   "author": "جوزيف كونراد",
+   "chapters": 3,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/219/pg219.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/219",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "the-great-gatsby",
+   "title": "غاتسبي العظيم",
+   "author": "ف. سكوت فيتزجيرالد",
+   "chapters": 9,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/64317/pg64317.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/64317",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "the-odyssey",
+   "title": "الأوديسة",
+   "author": "هوميروس",
+   "chapters": 26,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/1727/pg1727.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/1727",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "grimms-fairy-tales",
+   "title": "حكايات جريم",
+   "author": "الأخوان جريم",
+   "chapters": 60,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/2591/pg2591.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/2591",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "peter-pan",
+   "title": "بيتر بان",
+   "author": "ج. م. باري",
+   "chapters": 17,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/16/pg16.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/16",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "the-jungle-book",
+   "title": "كتاب الأدغال",
+   "author": "روديارد كيبلينغ",
+   "chapters": 14,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/236/pg236.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/236",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "little-women",
+   "title": "نساء صغيرات",
+   "author": "لويزا ماي ألكوت",
+   "chapters": 42,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/514/pg514.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/514",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "anne-of-green-gables",
+   "title": "آن في المرتفعات الخضراء",
+   "author": "لوسي مود مونتغمري",
+   "chapters": 38,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/45/pg45.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/45",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "dr-jekyll-and-mr-hyde",
+   "title": "د. جيكل ومستر هايد",
+   "author": "روبرت لويس ستيفنسون",
+   "chapters": 10,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/43/pg43.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/43",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "walden",
+   "title": "والدين",
+   "author": "هنري ديفيد ثورو",
+   "chapters": 19,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/205/pg205.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/205",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "the-prophet",
+   "title": "النبي",
+   "author": "جبران خليل جبران",
+   "chapters": 14,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/58585/pg58585.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/58585",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "tom-sawyer",
+   "title": "مغامرات توم سوير",
+   "author": "مارك توين",
+   "chapters": 35,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/74/pg74.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/74",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "huckleberry-finn",
+   "title": "مغامرات هكلبيري فن",
+   "author": "مارك توين",
+   "chapters": 43,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/76/pg76.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/76",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "emma",
+   "title": "إيما",
+   "author": "جين أوستن",
+   "chapters": 55,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/158/pg158.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/158",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "crime-and-punishment",
+   "title": "الجريمة والعقاب",
+   "author": "فيودور دوستويفسكي",
+   "chapters": 32,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/2554/pg2554.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/2554",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "the-yellow-wallpaper",
+   "title": "ورق الحائط الأصفر",
+   "author": "شارلوت بيركنز جيلمان",
+   "chapters": 4,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/1952/pg1952.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/1952",
+   "license": "Public domain — Project Gutenberg"
+  },
+  {
+   "id": "a-dolls-house",
+   "title": "بيت الدمية",
+   "author": "هنريك إبسن",
+   "chapters": 3,
+   "language": "en",
+   "cover": "https://www.gutenberg.org/cache/epub/2542/pg2542.cover.medium.jpg",
+   "source": "https://www.gutenberg.org/ebooks/2542",
+   "license": "Public domain — Project Gutenberg"
+  }
+ ]
+}
