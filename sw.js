@@ -67,6 +67,25 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Published data (a section file, the chapter list, a cover list, a novel) is
+  // asked for live first and only falls back to the cache when the network is
+  // gone. Served cache-first, a data file would keep the previous deploy's copy
+  // for as long as the cache lives: a work added today would stay invisible.
+  if (url.pathname.endsWith('.json')) {
+    event.respondWith(
+      fetch(new Request(request.url, { cache: 'no-store' }))
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(request).then((cached) => cached || Response.error())),
+    );
+    return;
+  }
+
   if (request.mode === 'navigate') {
     // no-store: the browser's own HTTP cache must not hand back an older build
     // after a deploy. The cache below is only the offline fallback.
