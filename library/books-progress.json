@@ -1,14 +1,14 @@
 {
- "updated_at": "2026-12-25T15:29:57",
+ "updated_at": "2026-12-25T15:32:06",
  "round": 1,
  "sources": {
   "Project Gutenberg (public domain)": 35
  },
  "totals": {
-  "books_in_section": 334,
-  "books_with_text": 55,
-  "books_with_text_arabic": 20,
-  "chapters": 1375
+  "books_in_section": 336,
+  "books_with_text": 57,
+  "books_with_text_arabic": 22,
+  "chapters": 1389
  },
  "rules": [
   "public domain only; a Project Gutenberg eBook flagged COPYRIGHTED is skipped automatically",
@@ -516,6 +516,24 @@
    "language": "ar",
    "cover": "https://archive.org/services/img/sunan-nasai-arabic",
    "source": "https://ar.wikisource.org/wiki/%D8%B3%D9%86%D9%86%20%D8%A7%D9%84%D9%86%D8%B3%D8%A7%D8%A6%D9%8A"
+  },
+  {
+   "id": "tafsir-ibn-kathir",
+   "title": "تفسير ابن كثير",
+   "author": "ابن كثير",
+   "chapters": 6,
+   "language": "ar",
+   "cover": "https://archive.org/services/img/anouaroc_hotmail_2_201607",
+   "source": "https://ar.wikisource.org/wiki/%D8%AA%D9%81%D8%B3%D9%8A%D8%B1%20%D8%A7%D8%A8%D9%86%20%D9%83%D8%AB%D9%8A%D8%B1"
+  },
+  {
+   "id": "al-tabaqat-al-kubra",
+   "title": "الطبقات الكبرى",
+   "author": "ابن سعد",
+   "chapters": 8,
+   "language": "ar",
+   "cover": "https://archive.org/services/img/20260212_20260212_0322",
+   "source": "https://ar.wikisource.org/wiki/%D8%A7%D9%84%D8%B7%D8%A8%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
   }
  ],
  "rounds": 1
