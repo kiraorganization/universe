@@ -15,3 +15,8 @@ CACHE_TTL = "300"
 
 [triggers]
 crons = ["0 */6 * * *"]
+
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true

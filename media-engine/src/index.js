@@ -3,6 +3,7 @@
 // Nothing here writes to the site's JSON files; D1 is the only store.
 
 import { runDueJobs } from './sync.js';
+import adminHtml from './admin.html';
 
 const JSON_HEADERS = { 'content-type': 'application/json; charset=utf-8' };
 const CORS = {
@@ -315,6 +316,52 @@ async function adminOverview(env, req) {
 
 // ---- router ---------------------------------------------------------------
 
+async function adminWorks(env, req, url) {
+  const s = await requireAdmin(env, req);
+  if (!s) return err(401, 'unauthorized', 'admin session required');
+  const q = (url.searchParams.get('q') || '').trim();
+  const filter = url.searchParams.get('filter') || '';
+  const limit = clampInt(url.searchParams.get('limit'), 100, 1, 500);
+
+  const where = [];
+  const args = [];
+  if (q) {
+    where.push('(w.title_ar LIKE ? OR w.title_en LIKE ? OR w.id LIKE ?)');
+    const like = `%${q}%`;
+    args.push(like, like, like);
+  }
+  const inner = `
+    SELECT w.id, w.section, COALESCE(w.title_ar, w.title_en, w.id) AS title,
+           w.chapters_count AS declared, w.updated_at, w.cover_url, w.episodes_source,
+           (SELECT COALESCE(MAX(c.number), 0) FROM chapters c WHERE c.work_id = w.id) AS latest_chapter,
+           (SELECT COUNT(*) FROM chapters c WHERE c.work_id = w.id) AS chapters,
+           (SELECT COUNT(*) FROM episodes e WHERE e.work_id = w.id) AS episodes
+    FROM works w
+    ${where.length ? 'WHERE ' + where.join(' AND ') : ''}`;
+
+  const outer = [];
+  if (filter === 'drift') outer.push('latest_chapter < COALESCE(declared, 0)');
+  if (filter === 'missing_eps') outer.push("section = 'anime' AND episodes = 0");
+  if (filter === 'no_source') outer.push("COALESCE(episodes_source, '') = 'none'");
+  if (filter === 'no_cover') outer.push("(cover_url IS NULL OR cover_url = '')");
+  const outerSql = outer.length ? 'WHERE ' + outer.join(' AND ') : '';
+
+  const total = await env.DB.prepare(`SELECT COUNT(*) AS n FROM (${inner}) t ${outerSql}`).bind(...args).first();
+  const { results } = await env.DB.prepare(
+    `SELECT * FROM (${inner}) t ${outerSql}
+     ORDER BY (COALESCE(declared,0) - latest_chapter) DESC, episodes ASC, title ASC LIMIT ?`
+  ).bind(...args, limit).all();
+
+  const items = results.map((r) => {
+    const drift = (r.declared ?? 0) - (r.latest_chapter ?? 0);
+    let status = 'ok';
+    if ((r.section === 'anime' && r.episodes === 0) || (r.declared && !r.latest_chapter)) status = 'missing';
+    else if (drift > 0) status = 'review';
+    return { ...r, drift, status };
+  });
+  return json({ ok: true, total: total.n, count: items.length, items });
+}
+
 async function adminSync(env, req, url) {
   const s = await requireAdmin(env, req);
   if (!s) return err(401, 'unauthorized', 'admin session required');
@@ -371,6 +418,17 @@ export default {
       if (p === '/v1/progress') return progress(env, req, url);
       if (p === '/v1/favorites') return favorites(env, req);
       if (p === '/v1/admin/login' && req.method === 'POST') return adminLogin(env, req);
+      if (p === '/admin' || p === '/admin/' || p === '/admin/index.html') {
+        return new Response(adminHtml, {
+          headers: {
+            'content-type': 'text/html; charset=utf-8',
+            'cache-control': 'no-store',
+            'x-frame-options': 'DENY',
+            'referrer-policy': 'no-referrer',
+          },
+        });
+      }
+      if (p === '/v1/admin/works') return adminWorks(env, req, url);
       if (p === '/v1/admin/overview') return adminOverview(env, req);
       if (p.startsWith('/v1/admin/sync/')) return adminSync(env, req, url);
       if (p === '/v1/identity/resolve' && req.method === 'POST') {

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KIRA Media Engine — لوحة التشغيل</title>
+<style>
+  :root { --bg:#0d0d12; --panel:#16161f; --line:#262633; --txt:#e8e8ef; --dim:#9a9aae; --ok:#2ecc71; --warn:#f5b942; --bad:#ef5350; --accent:#5b8cff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font:14px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif; }
+  header { display:flex; align-items:center; gap:12px; padding:12px 18px; border-bottom:1px solid var(--line); }
+  h1 { font-size:16px; margin:0; font-weight:600; }
+  .grow { flex:1; }
+  main { padding:18px; max-width:1200px; margin:0 auto; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px; margin-bottom:14px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  input, select, button { font:inherit; padding:8px 10px; border-radius:8px; border:1px solid var(--line); background:#101018; color:var(--txt); }
+  button { cursor:pointer; background:#1d2b52; border-color:#2c3f74; }
+  button:hover { background:#24345f; }
+  button.ghost { background:transparent; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { padding:7px 8px; border-bottom:1px solid var(--line); text-align:right; }
+  th { color:var(--dim); font-weight:600; position:sticky; top:0; background:var(--panel); }
+  .num { font-variant-numeric: tabular-nums; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px; }
+  .ok { background:#123522; color:#6ee7a1; }
+  .warn { background:#3a2f12; color:#f5cf7a; }
+  .bad { background:#3a1717; color:#ff9a9a; }
+  .dim { color:var(--dim); }
+  .tabs { display:flex; gap:6px; margin-bottom:14px; }
+  .tabs button[aria-selected="true"] { background:#2b3f79; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+  .kpi { background:#12121a; border:1px solid var(--line); border-radius:10px; padding:10px; }
+  .kpi b { display:block; font-size:22px; }
+  .kpi span { color:var(--dim); font-size:12px; }
+  .hide { display:none; }
+  .scroll { max-height:60vh; overflow:auto; }
+</style>
+</head>
+<body>
+<header>
+  <h1>KIRA Media Engine — لوحة التشغيل</h1>
+  <span class="grow"></span>
+  <span id="who" class="dim"></span>
+  <button id="logout" class="ghost hide">خروج</button>
+</header>
+
+<main>
+  <section id="login" class="card" style="max-width:380px">
+    <div class="row"><b>دخول الإدارة</b></div>
+    <div class="row" style="margin-top:10px"><input id="u" placeholder="اسم المستخدم" value="admin" autocomplete="username" /></div>
+    <div class="row" style="margin-top:8px"><input id="p" type="password" placeholder="كلمة السر" autocomplete="current-password" /></div>
+    <div class="row" style="margin-top:10px"><button id="go">دخول</button><span id="err" class="bad pill hide"></span></div>
+    <p class="dim" style="font-size:12px">المصادقة على السيرفر: كلمة السر بتتحول لجلسة ١٢ ساعة، ومفيش أي مفتاح في الصفحة.</p>
+  </section>
+
+  <section id="app" class="hide">
+    <div class="tabs">
+      <button data-tab="overview" aria-selected="true">نظرة عامة</button>
+      <button data-tab="works" aria-selected="false">حالة الأعمال</button>
+      <button data-tab="sync" aria-selected="false">المزامنة</button>
+    </div>
+
+    <div id="tab-overview">
+      <div class="card"><div class="kpis" id="kpis"></div></div>
+      <div class="card">
+        <div class="row"><b>المصادر</b><span class="grow"></span><button id="reloadOverview" class="ghost">تحديث</button></div>
+        <div id="sources" style="margin-top:10px"></div>
+      </div>
+    </div>
+
+    <div id="tab-works" class="hide">
+      <div class="card">
+        <div class="row">
+          <input id="q" placeholder="ابحث باسم العمل أو المعرّف" style="min-width:240px" />
+          <select id="filter">
+            <option value="">كل الأعمال</option>
+            <option value="drift">آخر فصل عندنا أقل من المعلن</option>
+            <option value="missing_eps">أنمي بلا حلقات</option>
+            <option value="no_source">مفيش مصدر حلقات/فصول</option>
+            <option value="no_cover">بلا غلاف</option>
+          </select>
+          <button id="loadWorks">عرض</button>
+          <span class="grow"></span>
+          <span id="worksCount" class="dim"></span>
+        </div>
+      </div>
+      <div class="card scroll">
+        <table id="worksTable">
+          <thead><tr>
+            <th>العمل</th><th>القسم</th><th>آخر فصل عندنا</th><th>المعلن</th><th>الفارق</th><th>حلقات</th><th>آخر تحديث</th><th>الحالة</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-sync" class="hide">
+      <div class="card">
+        <div class="row">
+          <select id="kind">
+            <option value="">المستحق فقط</option>
+            <option value="episodes">حلقات</option>
+            <option value="metadata">ميتاداتا</option>
+            <option value="covers">أغلفة</option>
+            <option value="availability">توفر الفيديو</option>
+            <option value="series">مسلسلات</option>
+          </select>
+          <button id="runSync">تشغيل الآن</button>
+          <button id="pause" class="ghost">إيقاف</button>
+          <button id="resume" class="ghost">استكمال</button>
+          <span class="grow"></span>
+          <span id="syncOut" class="dim"></span>
+        </div>
+      </div>
+      <div class="card"><b>آخر الوظائف</b><div id="jobs" style="margin-top:10px"></div></div>
+      <div class="card"><b>السجل</b><div id="logs" style="margin-top:10px"></div></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const API = '';
+let token = sessionStorage.getItem('kira_admin_token') || '';
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function api(path, opts = {}) {
+  const res = await fetch(API + path, {
+    ...opts,
+    headers: { 'content-type': 'application/json', ...(token ? { authorization: 'Bearer ' + token } : {}), ...(opts.headers || {}) },
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body?.error?.message || ('HTTP ' + res.status));
+  return body;
+}
+
+function show(authed) {
+  $('#login').classList.toggle('hide', authed);
+  $('#app').classList.toggle('hide', !authed);
+  $('#logout').classList.toggle('hide', !authed);
+  $('#who').textContent = authed ? 'متصل كمدير' : '';
+}
+
+$('#go').onclick = async () => {
+  $('#err').classList.add('hide');
+  try {
+    const r = await api('/v1/admin/login', { method: 'POST', body: JSON.stringify({ username: $('#u').value, password: $('#p').value }) });
+    token = r.token;
+    sessionStorage.setItem('kira_admin_token', token);
+    show(true);
+    loadOverview();
+  } catch (e) {
+    $('#err').textContent = e.message;
+    $('#err').classList.remove('hide');
+  }
+};
+$('#logout').onclick = () => { token = ''; sessionStorage.removeItem('kira_admin_token'); show(false); };
+
+document.querySelectorAll('.tabs button').forEach((b) => {
+  b.onclick = () => {
+    document.querySelectorAll('.tabs button').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+    ['overview', 'works', 'sync'].forEach((t) => $('#tab-' + t).classList.toggle('hide', t !== b.dataset.tab));
+    if (b.dataset.tab === 'works') loadWorks();
+    if (b.dataset.tab === 'sync') loadSync();
+  };
+});
+
+const KPI_LABELS = {
+  works: 'أعمال', anime: 'أنمي', movies: 'أفلام', series: 'مسلسلات', episodes: 'حلقات',
+  chapters: 'فصول', pages: 'صفحات', missing_covers: 'بلا غلاف', missing_metadata: 'بلا اسم عربي', failed_jobs: 'وظائف فاشلة',
+};
+
+async function loadOverview() {
+  try {
+    const r = await api('/v1/admin/overview');
+    $('#kpis').innerHTML = Object.entries(r.totals).map(([k, v]) =>
+      `<div class="kpi"><b class="num">${Number(v).toLocaleString('ar-EG')}</b><span>${KPI_LABELS[k] || k}</span></div>`).join('');
+    $('#sources').innerHTML = `<table><thead><tr><th>المصدر</th><th>النوع</th><th>مفعّل</th><th>الحالة</th><th>آخر نجاح</th></tr></thead><tbody>` +
+      r.sources.map((s) => `<tr><td>${esc(s.name)}<div class="dim">${esc(s.id)}</div></td><td>${esc(s.kind)}</td>
+        <td>${s.enabled ? 'نعم' : 'لا'}</td>
+        <td><span class="pill ${s.health === 'ok' ? 'ok' : s.health === 'down' ? 'bad' : 'warn'}">${esc(s.health)}</span></td>
+        <td class="dim">${esc(s.last_ok_at || '—')}</td></tr>`).join('') + '</tbody></table>';
+  } catch (e) { alert(e.message); }
+}
+
+async function loadWorks() {
+  const q = encodeURIComponent($('#q').value.trim());
+  const f = encodeURIComponent($('#filter').value);
+  try {
+    const r = await api(`/v1/admin/works?q=${q}&filter=${f}&limit=200`);
+    $('#worksCount').textContent = `${r.total.toLocaleString('ar-EG')} عمل`;
+    $('#worksTable tbody').innerHTML = r.items.map((w) => {
+      const gap = (w.declared ?? 0) - (w.latest_chapter ?? 0);
+      const gapCell = w.declared == null || w.latest_chapter == null ? '<span class="dim">—</span>'
+        : gap > 0 ? `<span class="pill warn num">-${gap}</span>` : `<span class="pill ok">مطابق</span>`;
+      const status = w.status === 'ok' ? '<span class="pill ok">سليم</span>'
+        : w.status === 'missing' ? '<span class="pill bad">ناقص</span>'
+        : '<span class="pill warn">مراجعة</span>';
+      return `<tr>
+        <td>${esc(w.title)}<div class="dim">${esc(w.id)}</div></td>
+        <td>${esc(w.section)}</td>
+        <td class="num">${w.latest_chapter ?? '—'}</td>
+        <td class="num">${w.declared ?? '—'}</td>
+        <td>${gapCell}</td>
+        <td class="num">${w.episodes ?? 0}</td>
+        <td class="dim">${esc((w.updated_at || '').slice(0, 10))}</td>
+        <td>${status}</td>
+      </tr>`;
+    }).join('');
+  } catch (e) { alert(e.message); }
+}
+$('#loadWorks').onclick = loadWorks;
+
+async function loadSync() {
+  try {
+    const [j, l] = await Promise.all([api('/v1/admin/sync/jobs'), api('/v1/admin/sync/logs')]);
+    $('#jobs').innerHTML = `<table><thead><tr><th>النوع</th><th>الحالة</th><th>بداية</th><th>نهاية</th><th>تم</th><th>فشل</th></tr></thead><tbody>` +
+      j.jobs.map((x) => `<tr><td>${esc(x.kind)}</td><td><span class="pill ${x.status === 'done' ? 'ok' : x.status === 'failed' ? 'bad' : 'warn'}">${esc(x.status)}</span></td>
+        <td class="dim">${esc((x.started_at || '').replace('T', ' ').slice(0, 19))}</td>
+        <td class="dim">${esc((x.finished_at || '').replace('T', ' ').slice(0, 19))}</td>
+        <td class="num">${x.processed ?? 0}</td><td class="num">${x.failed ?? 0}</td></tr>`).join('') + '</tbody></table>';
+    $('#logs').innerHTML = `<table><thead><tr><th>الوقت</th><th>المستوى</th><th>الرسالة</th></tr></thead><tbody>` +
+      l.logs.slice(0, 60).map((x) => `<tr><td class="dim">${esc((x.ts || '').slice(5, 19))}</td>
+        <td><span class="pill ${x.level === 'error' ? 'bad' : x.level === 'warn' ? 'warn' : 'ok'}">${esc(x.level)}</span></td>
+        <td>${esc(x.message)}</td></tr>`).join('') + '</tbody></table>';
+  } catch (e) { alert(e.message); }
+}
+
+$('#runSync').onclick = async () => {
+  $('#syncOut').textContent = 'جاري التشغيل…';
+  try {
+    const r = await api('/v1/admin/sync/run', { method: 'POST', body: JSON.stringify({ kind: $('#kind').value || null }) });
+    $('#syncOut').textContent = JSON.stringify(r.ran || r).slice(0, 160);
+    loadSync();
+  } catch (e) { $('#syncOut').textContent = e.message; }
+};
+$('#pause').onclick = async () => { await api('/v1/admin/sync/pause', { method: 'POST' }); loadSync(); };
+$('#resume').onclick = async () => { await api('/v1/admin/sync/resume', { method: 'POST' }); loadSync(); };
+$('#reloadOverview').onclick = loadOverview;
+
+show(!!token);
+if (token) loadOverview();
+</script>
+</body>
+</html>
