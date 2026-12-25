@@ -21,6 +21,7 @@
  *   quality.report      {}                        writes admin/quality.json
  *   export              {}                        writes admin/export.json
  *   import.apply        {data, dryRun?}           validates, diffs, then writes
+ *   patch.batch         {file, overwrite?}        applies admin/batches/<name>.json updates
  *
  *   node scripts/admin/apply-command.mjs --command '{"command":"..."}'      # dry run
  *   node scripts/admin/apply-command.mjs --command '...' --write            # applies
@@ -350,6 +351,38 @@ const COMMANDS = {
       touched.files.add('chapters.json');
     }
 
+    // A merged-away work can own hosted pages or a cover the survivor lacks. Neither may
+    // vanish with the row: hosted pages move onto the survivor's entry, and the cover entry
+    // is handed over before the absorbed key is dropped from covers.json.
+    const absorbedSlug = absorbed.work.read_source?.slug;
+    const absorbedEntry = absorbedSlug ? chapters[absorbedSlug] : null;
+    const survivorEntry = slug ? chapters[slug] : null;
+    let pagesMoved = 0;
+    if (absorbedEntry && survivorEntry && absorbedSlug !== slug) {
+      const held = Object.keys(absorbedEntry.pages || {});
+      if (held.length && !Object.keys(survivorEntry.pages || {}).length) {
+        survivorEntry.pages = { ...absorbedEntry.pages };
+        if (absorbedEntry.chapter_meta) survivorEntry.chapter_meta = { ...absorbedEntry.chapter_meta };
+        if (absorbedEntry.hosted) survivorEntry.hosted = absorbedEntry.hosted;
+        survivorEntry.chapters = [...new Set([...(survivorEntry.chapters || []).map(Number), ...held.map(Number), ...(absorbedEntry.chapters || []).map(Number)])].sort((a, b) => a - b);
+        merged.chapters = survivorEntry.chapters.length;
+        merged.latest_chapter = Math.max(...survivorEntry.chapters.map(Number));
+        pagesMoved = held.length;
+        touched.files.add('chapters.json');
+        note(`${keep}: took ${held.length} hosted pages from ${absorbedSlug}`);
+      }
+    }
+    const coverMap = coversWrite || readJson('covers.json', {});
+    const absorbedCover = coverMap[merge];
+    let coverMoved = false;
+    if (absorbedCover) {
+      if (!coverMap[keep]) { coverMap[keep] = absorbedCover; coverMoved = true; }
+      delete coverMap[merge];
+      coversWrite = coverMap;
+      touched.files.add('covers.json');
+      note(`covers.json: ${merge} -> ${keep}${coverMoved ? ' (moved)' : ' (survivor already had one)'}`);
+    }
+
     merged.merged_from = [...(rowA.merged_from || []), { id: merge, at: now(), copied }];
     library[survivor.section][survivor.index] = merged;
     library[absorbed.section] = absorbed.rows.filter((_, i) => i !== absorbed.index);
@@ -358,10 +391,10 @@ const COMMANDS = {
 
     // accumulate in memory: several merges in one batch must all reach the log
     mergeLogWrite = mergeLogWrite || readJson('admin/merge-log.json', { entries: [] });
-    mergeLogWrite.entries = [{ at: now(), keep, merge, copied, chapters: merged.chapters, latest_chapter: merged.latest_chapter, aliases: merged.aliases }, ...(mergeLogWrite.entries || [])].slice(0, 200);
+    mergeLogWrite.entries = [{ at: now(), keep, merge, copied, pagesMoved, coverMoved, chapters: merged.chapters, latest_chapter: merged.latest_chapter, aliases: merged.aliases }, ...(mergeLogWrite.entries || [])].slice(0, 200);
     touched.files.add('admin/merge-log.json');
     note(`merged ${merge} into ${keep} (copied ${copied.length} fields, ${merged.chapters} chapters)`);
-    return { keep, merge, copied, chapters: merged.chapters, latest_chapter: merged.latest_chapter, aliases: merged.aliases };
+    return { keep, merge, copied, pagesMoved, coverMoved, chapters: merged.chapters, latest_chapter: merged.latest_chapter, aliases: merged.aliases };
   },
 
   'chapter.add'({ id, slug, numbers }) {
@@ -441,6 +474,50 @@ const COMMANDS = {
     return results;
   },
 
+
+  /**
+   * Apply a patch file that travelled with the repo instead of inside the command.
+   * The workflow input caps a command at ~65KB, so a 900-work description batch cannot
+   * ride in the command: it is committed as admin/batches/<name>.json and read here.
+   * Each entry is {id, section?, after:{field:value}}; a field is only written when it is
+   * still empty unless overwrite:true. One bad id never stops the batch.
+   */
+  'patch.batch'(payload) {
+    const file = String((payload && payload.file) || '').trim();
+    if (!/^admin\/batches\/[A-Za-z0-9._-]+\.json$/.test(file)) throw new Error('file must be admin/batches/<name>.json');
+    const batch = readJson(file, null);
+    if (!batch) throw new Error(`cannot read ${file}`);
+    const updates = Array.isArray(batch) ? batch : batch.updates;
+    if (!Array.isArray(updates) || !updates.length) throw new Error(`${file} holds no updates`);
+    const overwrite = payload && payload.overwrite === true;
+    const applied = [];
+    const skipped = [];
+    const failed = [];
+    for (const item of updates) {
+      const id = String(item?.id || '').trim();
+      const fields = item?.after && typeof item.after === 'object' ? item.after : item?.fields;
+      if (!id || !fields) { failed.push({ id: id || '(none)', reason: 'missing id or fields' }); continue; }
+      // the batch's own section label can be stale: fall back to a search across sections
+      const found = findWork(id, item.section) || (item.section ? findWork(id) : null);
+      if (!found) { failed.push({ id, reason: 'not-found' }); continue; }
+      const changes = {};
+      for (const [key, value] of Object.entries(fields)) {
+        const current = found.work[key];
+        const empty = current === undefined || current === null || String(current).trim() === '';
+        if (!overwrite && !empty) continue;
+        changes[key] = value;
+      }
+      if (!Object.keys(changes).length) { skipped.push(id); continue; }
+      try {
+        COMMANDS['work.update']({ id, fields: changes });
+        applied.push(id);
+      } catch (error) {
+        failed.push({ id, reason: error.message });
+      }
+    }
+    note(`patch.batch ${file}: ${applied.length} applied, ${skipped.length} already filled, ${failed.length} failed`);
+    return { file, applied: applied.length, skipped: skipped.length, failedCount: failed.length, failed: failed.slice(0, 40) };
+  },
 
   /** Flatten every record that still carries a {set:{...}} wrapper. */
   'set.fix'() {
