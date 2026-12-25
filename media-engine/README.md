@@ -84,6 +84,29 @@ and every failure is written to `sync_logs`. A failing source never stops the ot
   continues from the last page it reached.
 - TV series use TVMaze; the job is dormant until the `series` section has rows.
 
+
+## Admin dashboard (phase 3)
+
+`GET /admin` serves a single static page (no build step, RTL Arabic). It logs in against
+`POST /v1/admin/login` and keeps a 12-hour session token in `sessionStorage`; the page itself
+holds no secret. The admin credentials live in the vault as **KIRA media engine admin**.
+
+Tabs:
+
+- **نظرة عامة** — counts and the source registry with each source's health.
+- **حالة الأعمال** — the health screen. Default filter is *has a chapter source*, sorted by the
+  gap. Columns: our latest chapter, the declared count, what the importer has pulled, the last
+  addition, episodes, status. Statuses: `سليم` / `متأخر` / `له مصدر بلا فصول` / `بلا مصدر`.
+  Works with no chapter source are a separate filter, because they are not a fault.
+- **المزامنة** — run a job kind now, pause, resume, the last 30 jobs and the last 100 log lines.
+
+### Where the source comparison comes from
+
+The dashboard never contacts a source. `jobRepoState` (every 6 hours) reads the site's own
+`chapters.json` and `admin/import-log.json` from `raw.githubusercontent.com` and stores a compact
+snapshot in `repo_state` / `repo_meta`. The importer owned by the library agent is the only thing
+that pulls from sources, so there is one source of truth and no duplicated fetching.
+
 ## Video
 
 No video is hosted or scraped. `media_sources_video` holds only URLs an admin registers and
