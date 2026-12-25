@@ -73,7 +73,12 @@ jobs:
             echo "nothing new"
           else
             git commit -m "chore(admin): chapter sync"
-            git push
+            # the refresh-latest workflow also commits every few minutes: rebase onto it
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin main && git push && break
+              echo "push attempt $i failed — retrying"
+              sleep 3
+            done
           fi
 
   command:
@@ -102,5 +107,9 @@ jobs:
             echo "command changed nothing"
           else
             git commit -m "admin: apply command"
-            git push
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin main && git push && break
+              echo "push attempt $i failed — retrying"
+              sleep 3
+            done
           fi
