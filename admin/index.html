@@ -55,6 +55,7 @@
       <button data-tab="quality">الجودة</button>
       <button data-tab="log">سجل المستورد</button>
       <button data-tab="stats">الحالة</button>
+      <button data-tab="add">إضافة عمل</button>
       <button data-tab="command">أمر</button>
     </div>
 
@@ -81,6 +82,28 @@
     <div id="tab-stats" class="hidden">
       <div class="row" style="margin-bottom:10px"><button id="loadStats" class="primary">تحميل</button><a id="exportLink" class="hidden">تنزيل نسخة كاملة (JSON)</a></div>
       <div class="card"><div id="statsOut" class="muted">—</div></div>
+    </div>
+
+    <div id="tab-add" class="hidden">
+      <div class="card">
+        <p class="muted">عمل جديد. الـid والمصدر مطلوبين، والباقي بيتكمّل بعدين من شاشة التعديل.</p>
+        <form id="addForm">
+          <div class="row">
+            <label style="flex:1;min-width:200px">العنوان العربي<input name="title_arabic" style="width:100%;margin-top:4px" required /></label>
+            <label style="flex:1;min-width:200px">English title<input name="title_english" style="width:100%;margin-top:4px" dir="ltr" /></label>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <label style="min-width:160px">القسم<select name="section" style="width:100%;margin-top:4px"></select></label>
+            <label style="min-width:120px">المصدر<select name="kind" id="addKind" style="width:100%;margin-top:4px"><option value="">بدون</option><option value="mt">mangatime</option><option value="az">azorafly</option><option value="rq">riwaq</option><option value="m9">man9a</option><option value="mr">mangarabi</option><option value="fx">fareeqx</option></select></label>
+            <label style="flex:1;min-width:200px">slug على المصدر<input name="slug" style="width:100%;margin-top:4px" dir="ltr" /></label>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <label style="flex:1;min-width:240px">رابط الغلاف<input name="cover_url" style="width:100%;margin-top:4px" dir="ltr" /></label>
+            <img id="addCoverPreview" alt="" style="width:70px;height:100px;object-fit:cover;border:1px solid var(--line);border-radius:8px;visibility:hidden" />
+          </div>
+          <div class="row" style="margin-top:10px"><button class="primary" type="submit">إضافة</button><span id="addOut" class="muted"></span></div>
+        </form>
+      </div>
     </div>
 
     <div id="tab-command" class="hidden">
@@ -144,7 +167,7 @@ $('tabs').addEventListener('click', (event) => {
   const button = event.target.closest('button[data-tab]');
   if (!button) return;
   for (const b of $('tabs').children) b.classList.toggle('active', b === button);
-  for (const name of ['works', 'quality', 'log', 'stats', 'command']) $(`tab-${name}`).classList.toggle('hidden', name !== button.dataset.tab);
+  for (const name of ['works', 'quality', 'log', 'stats', 'add', 'command']) $(`tab-${name}`).classList.toggle('hidden', name !== button.dataset.tab);
 });
 
 /* works */
@@ -302,6 +325,47 @@ async function loadStats() {
   } catch (error) { $('statsOut').innerHTML = `<span class="bad">${esc(error.message)}</span>`; }
 }
 $('loadStats').onclick = loadStats;
+
+/* add work */
+const addSection = document.querySelector('#addForm select[name="section"]');
+for (const name of SECTIONS) {
+  const option = document.createElement('option');
+  option.value = name; option.textContent = name;
+  addSection.appendChild(option);
+}
+document.querySelector('#addForm input[name="cover_url"]').addEventListener('input', (event) => {
+  const img = $('addCoverPreview');
+  const url = event.target.value.trim();
+  img.src = url;
+  img.style.visibility = url ? 'visible' : 'hidden';
+});
+$('addForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const form = event.target;
+  const get = (name) => String(form.elements[name]?.value || '').trim();
+  const titleArabic = get('title_arabic');
+  const kind = get('kind');
+  const slug = get('slug');
+  const out = $('addOut');
+  if (!titleArabic) { out.className = 'bad'; out.textContent = 'العنوان العربي مطلوب'; return; }
+  if (kind && !slug) { out.className = 'bad'; out.textContent = 'اكتب الـslug بتاع المصدر'; return; }
+  const id = (get('title_english') || slug || titleArabic)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '') || `work-${Date.now()}`;
+  const work = { id, title_arabic: titleArabic };
+  if (get('title_english')) work.title_english = get('title_english');
+  if (get('cover_url')) work.cover_url = get('cover_url');
+  if (kind) { work.read_source = { kind, slug, chapter: 1 }; work.source_label = ({ mt: 'مانجا تايم', az: 'أزورا فلاي', rq: 'رواق مانهوا', m9: 'مانجا 9', mr: 'مانجارابي', fx: 'فارق' })[kind] || kind; }
+  out.className = 'muted'; out.textContent = '…';
+  try {
+    const res = await api('/api/command', { method: 'POST', body: JSON.stringify({ command: 'work.add', payload: { section: get('section'), work } }) });
+    out.className = 'ok';
+    out.innerHTML = `اتبعت <a href="${esc(res.run)}" target="_blank" rel="noopener">الـrun</a> — id: <code>${esc(id)}</code>`;
+    form.reset();
+    $('addCoverPreview').style.visibility = 'hidden';
+  } catch (error) { out.className = 'bad'; out.textContent = error.message; }
+});
 
 /* command */
 $('runCmd').onclick = async () => {
