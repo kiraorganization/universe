@@ -1,0 +1,101 @@
+name: Admin — chapter sync
+
+# The importer is the only thing that writes chapters.json.
+# It runs on its own and commits with this workflow's own token, so no personal
+# token exists anywhere. A source that is down is a line in
+# admin/import-log.json, not a failed run.
+
+on:
+  # الكرون مقفول لحد ما كيرا يوافق على أول تشغيل تجريبي (limit 5)
+  # schedule:
+  #   - cron: '*/15 * * * *'
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'slug,slug — limit the run to these works'
+        required: false
+      limit:
+        description: 'maximum works this run'
+        required: false
+        default: '40'
+      budget:
+        description: 'minutes of wall clock'
+        required: false
+        default: '10'
+      probe_all:
+        description: 'true = try each work on every source and remember the slugs that answer'
+        required: false
+        default: 'false'
+      command:
+        description: 'admin command JSON (see admin/README.md) — runs instead of the importer'
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: admin-chapter-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.command == '')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Import new chapters from every source
+        env:
+          IMPORT_HOST_GAP_MS: '900'
+          ONLY: ${{ inputs.only }}
+          LIMIT: ${{ inputs.limit || '40' }}
+          BUDGET: ${{ inputs.budget || '10' }}
+          PROBE: ${{ inputs.probe_all || 'false' }}
+        run: |
+          args=(--write --limit "$LIMIT" --budget "$BUDGET")
+          if [ -n "$ONLY" ]; then args+=(--only "$ONLY"); fi
+          if [ "$PROBE" = "true" ]; then args+=(--probe-all); fi
+          node scripts/admin/import-chapters.mjs "${args[@]}" || echo "importer exited $? — see admin/import-log.json"
+
+      - name: Commit what changed
+        if: always()
+        run: |
+          git config user.name "kira-bot"
+          git config user.email "kira-bot@users.noreply.github.com"
+          git add chapters.json library admin/import-log.json admin/import-state.json
+          if git diff --staged --quiet; then
+            echo "nothing new"
+          else
+            git commit -m "chore(admin): chapter sync"
+            git push
+          fi
+
+  command:
+    if: github.event_name == 'workflow_dispatch' && inputs.command != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Apply one admin command
+        env:
+          ADMIN_COMMAND: ${{ inputs.command }}
+        run: node scripts/admin/apply-command.mjs --write
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "kira-bot"
+          git config user.email "kira-bot@users.noreply.github.com"
+          git add chapters.json library admin
+          if git diff --staged --quiet; then
+            echo "command changed nothing"
+          else
+            git commit -m "admin: apply command"
+            git push
+          fi
