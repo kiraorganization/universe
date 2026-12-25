@@ -507,47 +507,10 @@ const COMMANDS = {
    * work's index.json. Text never goes to D1 — git holds it and Pages serves it.
    */
   'novel.write'(payload) {
-    const { work, chapter, title, paras, work_title } = payload || {};
-    if (!work || !/^[a-z0-9-]+$/i.test(String(work))) throw new Error('work must be a simple slug');
-    const number = Number(chapter);
-    if (!Number.isFinite(number) || number <= 0) throw new Error('chapter must be a positive number');
-    if (!Array.isArray(paras) || !paras.length) throw new Error('paras must be a non-empty array');
-    if (paras.some((p) => typeof p !== 'string')) throw new Error('paras must hold strings only');
-
-    const chapterBody = { title: String(title || `Chapter ${number}`), paras };
-    const chapterText = JSON.stringify(chapterBody);
-    if (chapterText.length > 200 * 1024) throw new Error(`chapter is ${Math.round(chapterText.length / 1024)}KB — the cap is 200KB`);
-
-    let index = { title: '', chapters: [] };
-    try {
-      index = JSON.parse(readFileSync(join(ROOT, `novels/${work}/index.json`), 'utf8'));
-    } catch {
-      /* first chapter of a new work */
-    }
-    const storedTitle = String(index.title || '');
-    const givenWorkTitle = work_title ? String(work_title).trim() : '';
-    if (givenWorkTitle && (!storedTitle || storedTitle === String(work))) index.title = givenWorkTitle;
-    if (!index.title) index.title = String(work);
-    const chars = paras.reduce((n, p) => n + p.length, 0);
-    const rows = (index.chapters || []).filter((row) => Number(row.n) !== number);
-    rows.push({ n: number, title: chapterBody.title, paras: paras.length, chars });
-    index.chapters = rows.sort((a, b) => Number(a.n) - Number(b.n));
-
-    const others = index.chapters.filter((row) => Number(row.n) !== number && Number(row.chars) > 0);
-    if (others.length >= 3) {
-      const average = others.reduce((sum, row) => sum + Number(row.chars), 0) / others.length;
-      if (chars > average * 10) throw new Error(`chapter is ${chars} chars — more than ten times this work's average (${Math.round(average)})`);
-    }
-    const indexText = JSON.stringify(index);
-    if (indexText.length > 200 * 1024) throw new Error(`index.json for ${work} would be ${Math.round(indexText.length / 1024)}KB — the cap is 200KB`);
-
-    pendingNovelFiles.set(`novels/${work}/${number}.json`, chapterText);
-    pendingNovelFiles.set(`novels/${work}/index.json`, indexText);
-    touched.files.add(`novels/${work}/${number}.json`);
-    touched.files.add(`novels/${work}/index.json`);
-    note(`novel.write: ${work} chapter ${number} (${paras.length} paragraphs, ${chars} chars)`);
-    return { work, chapter: number, paragraphs: paras.length, chars, chaptersInIndex: index.chapters.length };
+    return writeNovelFile(payload);
   },
+
+  'novel.import': (payload) => novelImport(payload),
 
   'quality.report'() {
     return qualityReport();
@@ -586,6 +549,166 @@ const COMMANDS = {
     return report;
   },
 };
+
+/* ------------------------------------------------------------- novel text */
+// man9a serves a novel chapter as an <article> of <p> lines: text, no images. The
+// reader serves novels from the repo (`novels/<work>/index.json` + `<n>.json`), so an
+// import writes files and the reader never calls the source.
+const NOVEL_JUNK = [/^ترجمة\s*:/, /^المصدر\s*:/, /^نهاية الفصل\s*[0-9.]*\s*$/, /^يتبع/, /^فريق الترجمة/, /^رابط الترجمة/];
+
+const decodeEntities = (text) =>
+  text
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#([0-9]+);/g, (_, dec) => String.fromCodePoint(Number(dec)))
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&');
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function fetchText(url, timeoutMs = 30000) {
+  const response = await fetch(url, {
+    headers: { accept: 'text/html', 'user-agent': 'Mozilla/5.0 (compatible; kira-universe-importer)' },
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return response.text();
+}
+
+function novelParagraphs(html) {
+  const article = html.match(/<article[^>]*>([\s\S]*?)<\/article>/);
+  if (!article) return [];
+  const paras = [];
+  for (const match of article[1].matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)) {
+    const text = decodeEntities(match[1].replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
+    if (!text || NOVEL_JUNK.some((re) => re.test(text))) continue;
+    paras.push(text);
+  }
+  return paras;
+}
+
+function novelChapterTitle(html, number) {
+  const heading = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+  if (heading) {
+    const text = decodeEntities(heading[1].replace(/<[^>]+>/g, ' '))
+      .replace(/\s+/g, ' ')
+      .trim()
+      .replace(/^رواية\s+/, '')
+      .replace(/\s*مترجم(ة)?\s*للعربية\s*$/, '')
+      .replace(/\s*مترجم(ة)?\s*$/, '');
+    // "the return of the mount hua sect — الفصل 5": the work title is already on the
+    // page, so keep the chapter part only.
+    const tail = text.split(/\s+—\s+/).pop();
+    if (tail && tail !== text) return tail;
+    if (text) return text;
+  }
+  return `الفصل ${number}`;
+}
+
+/**
+ * Write one novel chapter as a repo file: novels/<work>/<chapter>.json plus the
+ * work's index.json. Text never goes to D1 — git holds it and Pages serves it.
+ */
+function writeNovelFile(payload) {
+  const { work, chapter, title, paras, work_title } = payload || {};
+  if (!work || !/^[a-z0-9-]+$/i.test(String(work))) throw new Error('work must be a simple slug');
+  const number = Number(chapter);
+  if (!Number.isFinite(number) || number <= 0) throw new Error('chapter must be a positive number');
+  if (!Array.isArray(paras) || !paras.length) throw new Error('paras must be a non-empty array');
+  if (paras.some((p) => typeof p !== 'string')) throw new Error('paras must hold strings only');
+
+  const chapterBody = { title: String(title || `Chapter ${number}`), paras };
+  const chapterText = JSON.stringify(chapterBody);
+  if (chapterText.length > 200 * 1024) throw new Error(`chapter is ${Math.round(chapterText.length / 1024)}KB — the cap is 200KB`);
+
+  let index = { title: '', chapters: [] };
+  try {
+    index = JSON.parse(readFileSync(join(ROOT, `novels/${work}/index.json`), 'utf8'));
+  } catch {
+    /* first chapter of a new work */
+  }
+  const storedTitle = String(index.title || '');
+  const givenWorkTitle = work_title ? String(work_title).trim() : '';
+  if (givenWorkTitle && (!storedTitle || storedTitle === String(work))) index.title = givenWorkTitle;
+  if (!index.title) index.title = String(work);
+  const chars = paras.reduce((n, p) => n + p.length, 0);
+  const rows = (index.chapters || []).filter((row) => Number(row.n) !== number);
+  rows.push({ n: number, title: chapterBody.title, paras: paras.length, chars });
+  index.chapters = rows.sort((a, b) => Number(a.n) - Number(b.n));
+
+  const others = index.chapters.filter((row) => Number(row.n) !== number && Number(row.chars) > 0);
+  if (others.length >= 3) {
+    const average = others.reduce((sum, row) => sum + Number(row.chars), 0) / others.length;
+    if (chars > average * 10) throw new Error(`chapter is ${chars} chars — more than ten times this work's average (${Math.round(average)})`);
+  }
+  const indexText = JSON.stringify(index);
+  if (indexText.length > 200 * 1024) throw new Error(`index.json for ${work} would be ${Math.round(indexText.length / 1024)}KB — the cap is 200KB`);
+
+  pendingNovelFiles.set(`novels/${work}/${number}.json`, chapterText);
+  pendingNovelFiles.set(`novels/${work}/index.json`, indexText);
+  touched.files.add(`novels/${work}/${number}.json`);
+  touched.files.add(`novels/${work}/index.json`);
+  note(`novel.write: ${work} chapter ${number} (${paras.length} paragraphs, ${chars} chars)`);
+  return { work, chapter: number, paragraphs: paras.length, chars, chaptersInIndex: index.chapters.length };
+}
+
+/**
+ * Import a novel's text from a source into novels/<work>/. Chapters are written one
+ * at a time with a gap between fetches: the sources answer 502 when they are hit in
+ * parallel. The run stops when its budget is spent and reports the next number, so a
+ * long novel is imported over several runs instead of one that times out.
+ */
+async function novelImport(payload) {
+  const { work, slug, numbers, from, to, work_title, budgetMinutes } = payload || {};
+  if (!work || !/^[a-z0-9-]+$/i.test(String(work))) throw new Error('work must be a simple slug');
+  const sourceSlug = String(slug || work);
+  if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(sourceSlug)) throw new Error(`slug "${sourceSlug}" is not a source slug`);
+  const base = String(payload.base || 'https://man9a.net').replace(/\/+$/, '');
+  const gap = Math.max(1000, Number(payload.gap) || 3000);
+  const budgetMs = Math.max(2, Number(budgetMinutes) || 25) * 60000;
+  const startedAt = Date.now();
+
+  let list = Array.isArray(numbers) ? numbers.map(Number).filter((n) => n > 0) : [];
+  if (!list.length) {
+    const first = Number(from) || 1;
+    const last = Number(to) || first;
+    if (last < first) throw new Error('to must be >= from');
+    if (last - first > 900) throw new Error('ask for at most 900 chapters in one run');
+    for (let n = first; n <= last; n += 1) list.push(n);
+  }
+  list = [...new Set(list)].sort((a, b) => a - b);
+
+  const written = [];
+  const failed = [];
+  let stoppedAt = null;
+  for (const number of list) {
+    if (Date.now() - startedAt > budgetMs) {
+      stoppedAt = number;
+      break;
+    }
+    try {
+      const html = await fetchText(`${base}/read/${sourceSlug}/${number}`);
+      const paras = novelParagraphs(html);
+      if (!paras.length) throw new Error('no-text');
+      writeNovelFile({ work, chapter: number, title: novelChapterTitle(html, number), paras, work_title });
+      written.push(number);
+    } catch (error) {
+      failed.push({ number, reason: error.message });
+    }
+    await sleep(gap);
+  }
+  note(`novel.import ${work}: ${written.length} written, ${failed.length} failed${stoppedAt ? `, stopped before ${stoppedAt}` : ''}`);
+  return {
+    work,
+    sourceSlug,
+    written: written.length,
+    first: written[0] ?? null,
+    last: written[written.length - 1] ?? null,
+    failed: failed.slice(0, 12),
+    nextFrom: stoppedAt ?? null,
+  };
+}
 
 /* -------------------------------------------------------------- quality report */
 let lastQualityItems = [];
@@ -643,7 +766,7 @@ if (!handler) {
 
 let result;
 try {
-  result = handler(command.payload || command.data || command);
+  result = await handler(command.payload || command.data || command);
 } catch (error) {
   console.error(`command failed: ${error.message}`);
   process.exit(1);
