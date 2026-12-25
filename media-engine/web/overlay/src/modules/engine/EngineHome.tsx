@@ -8,6 +8,7 @@ import { Badge } from '../../components/ui/Badge';
 import { sectionLabel } from '../../services/library/sections';
 import { WorkTile } from './WorkTile';
 import { API_BASE, fetchHome, fetchProgress, fetchWork, type EngineWork, type HomePayload, type ProgressRow } from './api';
+import { isHidden, loadLibrary } from './libraryRead';
 
 interface ContinueRow {
   row: ProgressRow;
@@ -22,8 +23,15 @@ export function EngineHome() {
 
   useEffect(() => {
     let alive = true;
-    fetchHome()
-      .then((payload) => alive && setHome(payload))
+    Promise.all([fetchHome(), loadLibrary()])
+      .then(([payload]) => {
+        if (!alive) return;
+        setHome({
+          ...payload,
+          recently_added: payload.recently_added.filter((work) => !isHidden(work.id)),
+          recently_updated: payload.recently_updated.filter((work) => !isHidden(work.id)),
+        });
+      })
       .catch((err: unknown) => alive && setError(err instanceof Error ? err.message : String(err)));
     return () => {
       alive = false;

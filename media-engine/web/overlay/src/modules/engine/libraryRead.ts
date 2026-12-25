@@ -25,6 +25,8 @@ export interface LibraryRow {
   id: string;
   section: string;
   chapters?: number | null;
+  status?: string | null;
+  read_status?: string | null;
   read_source?: ReadSource | null;
 }
 
@@ -38,6 +40,11 @@ const SECTIONS = ['korean_manhwa', 'chinese_manhua', 'web_novels', 'light_novels
 
 let libraryCache: Map<string, LibraryRow> | null = null;
 let indexCache: Record<string, IndexedRow> | null = null;
+/** Works the library marks hidden: a dead source, or pulled by hand. */
+const hidden = new Set<string>();
+
+/** A work the library hides is not shown anywhere, in any section, and not offered to read. */
+export const isHidden = (id: string): boolean => hidden.has(id);
 
 async function fetchJson<T>(url: string): Promise<T | null> {
   try {
@@ -55,12 +62,26 @@ export async function loadLibrary(): Promise<Map<string, LibraryRow>> {
   const map = new Map<string, LibraryRow>();
   await Promise.all(
     SECTIONS.map(async (section) => {
-      const rows =
-        (await fetchJson<LibraryRow[]>(`${RAW}/library/${section}.json`)) ??
-        (await fetchJson<LibraryRow[]>(`${LOCAL()}/library/${section}.json`));
-      if (!Array.isArray(rows)) return;
-      for (const row of rows) {
-        if (row?.id && !map.has(row.id)) map.set(row.id, { ...row, section });
+      // Both copies are read, not one or the other: the published file can be
+      // served from a cache that predates a work being hidden, and a work is
+      // hidden when either copy says so.
+      const [live, own] = await Promise.all([
+        fetchJson<LibraryRow[]>(`${RAW}/library/${section}.json`),
+        fetchJson<LibraryRow[]>(`${LOCAL()}/library/${section}.json`),
+      ]);
+      for (const rows of [live, own]) {
+        if (!Array.isArray(rows)) continue;
+        for (const row of rows) {
+          if (!row?.id) continue;
+          const status = String(row.status ?? '').toLowerCase();
+          const read = String(row.read_status ?? '').toLowerCase();
+          if (status === 'hidden' || read === 'unavailable') {
+            hidden.add(row.id);
+            map.delete(row.id);
+            continue;
+          }
+          if (!map.has(row.id) && !hidden.has(row.id)) map.set(row.id, { ...row, section });
+        }
       }
     }),
   );
@@ -99,6 +120,11 @@ const streamHref = (workId: string, src: string, slug: string, n: number) =>
 export async function chapterTargets(workId: string, fallbackCount: number | null): Promise<ChapterTarget[]> {
   const [library, index] = await Promise.all([loadLibrary(), loadIndex()]);
   const row = library.get(workId);
+  // Hidden twice over: by the set built while reading the sections, and by the
+  // row itself, in case the work was read before that set was complete.
+  const rowStatus = String(row?.status ?? '').toLowerCase();
+  const rowRead = String(row?.read_status ?? '').toLowerCase();
+  if (hidden.has(workId) || rowStatus === 'hidden' || rowRead === 'unavailable') return [];
   const rs = row?.read_source ?? null;
   const indexed = index[workId] ?? null;
 

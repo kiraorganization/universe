@@ -7,6 +7,7 @@ import { EmptyState } from '../../components/ui/EmptyState';
 import { sectionLabel } from '../../services/library/sections';
 import { WorkTile } from './WorkTile';
 import { fetchWorks, type EngineWork } from './api';
+import { isHidden, loadLibrary } from './libraryRead';
 
 const SORTS: Array<{ id: string; label: string }> = [
   { id: 'title', label: 'بالاسم' },
@@ -34,10 +35,10 @@ export function EngineSection() {
     let alive = true;
     setRows(null);
     setError(null);
-    fetchWorks({ section, q: query.trim() || undefined, page, sort, limit: 24 })
-      .then((payload) => {
+    Promise.all([fetchWorks({ section, q: query.trim() || undefined, page, sort, limit: 24 }), loadLibrary()])
+      .then(([payload]) => {
         if (!alive) return;
-        setRows(payload.items);
+        setRows(payload.items.filter((work) => !isHidden(work.id)));
         setTotal(payload.total);
         setPages(payload.pages);
       })
