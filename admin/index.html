@@ -176,14 +176,67 @@ $('worksOut').addEventListener('click', async (event) => {
     const data = await api(`/api/works/${encodeURIComponent(id)}`);
     const w = data.work;
     const chapters = data.chapters;
+    const sectionOptions = SECTIONS.map((name) => `<option value="${name}"${name === w.section ? ' selected' : ''}>${name}</option>`).join('');
+    const cover = w.cover_url || '';
     $('detail').innerHTML = `
       <div class="row" style="justify-content:space-between">
         <h2 style="font-size:15px;margin:0">${esc(w.title_arabic || w.title_english || w.id)}</h2>
         <button class="danger" data-del="${esc(w.id)}" data-section="${esc(w.section)}">حذف</button>
       </div>
-      <pre>${esc(JSON.stringify({ id: w.id, section: w.section, titles: [w.title_arabic, w.title_english, w.title_original], cover_url: w.cover_url, status: w.status, chapters: w.chapters, latest_chapter: w.latest_chapter, read_source: w.read_source, aliases: w.aliases }, null, 2))}</pre>
-      <p class="muted">chapters.json: ${chapters ? `${(chapters.chapters || []).length} فصل · آخر ${Math.max(0, ...(chapters.chapters || [0]))} · ${Object.keys(chapters.pages || {}).length} فصل بصور` : 'مفيش مدخل'}</p>`;
+      <p class="muted">${esc(w.id)} · ${esc(w.read_source?.kind || '—')}${w.read_source?.slug ? `:${esc(w.read_source.slug)}` : ''}</p>
+      <form id="editForm" data-id="${esc(w.id)}" data-orig="${esc(JSON.stringify({ title_arabic: w.title_arabic || '', title_english: w.title_english || '', title_original: w.title_original || '', status: w.status || '', section: w.section || '', description_arabic: w.description_arabic || '', cover_url: w.cover_url || '' }))}">
+        <div class="row">
+          <label style="flex:1;min-width:220px">العنوان العربي<input name="title_arabic" value="${esc(w.title_arabic || '')}" style="width:100%;margin-top:4px" /></label>
+          <label style="flex:1;min-width:220px">English title<input name="title_english" value="${esc(w.title_english || '')}" style="width:100%;margin-top:4px" dir="ltr" /></label>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <label style="flex:1;min-width:220px">العنوان الأصلي<input name="title_original" value="${esc(w.title_original || '')}" style="width:100%;margin-top:4px" dir="ltr" /></label>
+          <label style="min-width:150px">القسم<select name="section" style="width:100%;margin-top:4px">${sectionOptions}</select></label>
+          <label style="min-width:130px">الحالة<input name="status" value="${esc(w.status || '')}" style="width:100%;margin-top:4px" /></label>
+        </div>
+        <label style="display:block;margin-top:8px">الوصف العربي<textarea name="description_arabic" rows="4" style="width:100%;margin-top:4px">${esc(w.description_arabic || '')}</textarea></label>
+        <div class="row" style="margin-top:8px;align-items:flex-start">
+          <label style="flex:1;min-width:260px">رابط الغلاف<input name="cover_url" value="${esc(cover)}" style="width:100%;margin-top:4px" dir="ltr" /></label>
+          <img id="coverPreview" src="${esc(cover)}" alt="" style="width:70px;height:100px;object-fit:cover;border:1px solid var(--line);border-radius:8px;${cover ? '' : 'visibility:hidden'}" />
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button class="primary" type="submit">حفظ</button>
+          <span id="saveOut" class="muted"></span>
+        </div>
+      </form>
+      <p class="muted" style="margin-top:10px">chapters.json: ${chapters ? `${(chapters.chapters || []).length} فصل · آخر ${Math.max(0, ...(chapters.chapters || [0]))} · ${Object.keys(chapters.pages || {}).length} فصل بصور` : 'مفيش مدخل'}</p>
+      <details style="margin-top:8px"><summary class="muted">JSON</summary><pre>${esc(JSON.stringify({ id: w.id, section: w.section, titles: [w.title_arabic, w.title_english, w.title_original], cover_url: w.cover_url, status: w.status, chapters: w.chapters, latest_chapter: w.latest_chapter, read_source: w.read_source, aliases: w.aliases }, null, 2))}</pre></details>`;
   } catch (error) { $('detail').innerHTML = `<span class="bad">${esc(error.message)}</span>`; }
+});
+$('detail').addEventListener('input', (event) => {
+  if (event.target.name !== 'cover_url') return;
+  const img = $('coverPreview');
+  const url = event.target.value.trim();
+  img.src = url;
+  img.style.visibility = url ? 'visible' : 'hidden';
+});
+$('detail').addEventListener('submit', async (event) => {
+  const form = event.target.closest('#editForm');
+  if (!form) return;
+  event.preventDefault();
+  const id = form.dataset.id;
+  let orig = {};
+  try { orig = JSON.parse(form.dataset.orig || '{}'); } catch { orig = {}; }
+  const fields = {};
+  for (const el of form.elements) {
+    if (!el.name) continue;
+    const value = String(el.value || '').trim();
+    if (value === String(orig[el.name] ?? '')) continue;
+    fields[el.name] = value;
+  }
+  const out = $('saveOut');
+  if (!Object.keys(fields).length) { out.className = 'muted'; out.textContent = 'مفيش تغيير'; return; }
+  out.className = 'muted'; out.textContent = '…';
+  try {
+    const res = await api('/api/command', { method: 'POST', body: JSON.stringify({ command: 'work.update', payload: { id, fields } }) });
+    out.className = 'ok';
+    out.innerHTML = `اتبعت <a href="${esc(res.run)}" target="_blank" rel="noopener">الـrun</a>`;
+  } catch (error) { out.className = 'bad'; out.textContent = error.message; }
 });
 $('detail').addEventListener('click', async (event) => {
   const button = event.target.closest('button[data-del]');
