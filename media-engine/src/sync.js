@@ -145,6 +145,7 @@ async function jobEpisodes(env, jobId, net) {
             (SELECT COALESCE(MAX(number), 0) FROM episodes e WHERE e.work_id = w.id) AS max_no
      FROM works w
      WHERE w.section = 'anime' AND w.mal_id IS NOT NULL
+       AND COALESCE(w.episodes_source, '') <> 'none'
        AND (SELECT COUNT(*) FROM episodes e WHERE e.work_id = w.id) < COALESCE(w.episodes_count, 0)
      ORDER BY have ASC, w.updated_at ASC LIMIT ?`
   ).bind(BATCH.episodes).all();
@@ -162,7 +163,10 @@ async function jobEpisodes(env, jobId, net) {
           await env.DB.prepare('UPDATE works SET kitsu_id = ? WHERE id = ?').bind(String(kitsu), work.id).run();
         } else {
           const byTitle = await kitsuIdByTitle(net, work.title_en || work.title_ar);
-          if (!byTitle) throw new Error('no kitsu mapping');
+          if (!byTitle) {
+            await env.DB.prepare("UPDATE works SET episodes_source = 'none' WHERE id = ?").bind(work.id).run();
+            throw new Error('no kitsu mapping');
+          }
           kitsu = byTitle.id;
           await env.DB.prepare('UPDATE works SET kitsu_id = ? WHERE id = ?').bind(String(kitsu), work.id).run();
           await log(env, 'warn', `title match: ${work.id} = kitsu ${kitsu} (${byTitle.matched})`, { job_id: jobId, work_id: work.id, source_id: 'kitsu' });
@@ -176,6 +180,7 @@ async function jobEpisodes(env, jobId, net) {
         list.push(...(body.data || []));
       }
       episodes += await writeEpisodes(env, work, list, work.episodes_count);
+      await env.DB.prepare("UPDATE works SET episodes_source = 'kitsu' WHERE id = ?").bind(work.id).run();
       processed++;
     } catch (e) {
       failed++;
