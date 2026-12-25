@@ -946,12 +946,49 @@ function coversSet(payload) {
   const incoming = items && typeof items === 'object' ? items : id && cover_url ? { [id]: cover_url } : null;
   if (!incoming) throw new Error('pass {id, cover_url} or {items: {id: url}}');
   const covers = readJson('covers.json', {});
+  // One shape is written from now on: the object that also names the section and
+  // the chapter count, which the similar-works strip reads. A bare URL and an old
+  // object are both understood on the way in, so the guard handles either.
+  const shape = (value) => {
+    if (!value) return null;
+    if (typeof value === 'string') return { cover: value.trim(), section: null, chapters: null };
+    if (typeof value === 'object') {
+      return {
+        cover: String(value.cover || '').trim(),
+        section: value.section === undefined ? null : value.section,
+        chapters: value.chapters === undefined ? null : value.chapters,
+      };
+    }
+    return null;
+  };
+  const rowOf = (key) => {
+    for (const section of SECTIONS) {
+      const row = (library[section] || []).find((r) => r && String(r.id) === String(key));
+      if (row) return { section, row };
+    }
+    return null;
+  };
   let changed = 0;
-  for (const [key, url] of Object.entries(incoming)) {
-    const value = String(url || '').trim();
-    if (!key || !value) continue;
-    if (covers[key] === value) continue;
-    covers[key] = value;
+  for (const [key, raw] of Object.entries(incoming)) {
+    if (!key) continue;
+    const next = shape(raw);
+    if (!next || !next.cover) continue;
+    const current = shape(covers[key]);
+    const found = rowOf(key);
+    if (next.section === null) next.section = found ? found.section : current?.section ?? null;
+    if (next.chapters === null) {
+      const fromRow = found && typeof found.row.chapters === 'number' ? found.row.chapters : null;
+      next.chapters = fromRow ?? current?.chapters ?? null;
+    }
+    if (
+      current &&
+      current.cover === next.cover &&
+      (current.section ?? null) === (next.section ?? null) &&
+      (current.chapters ?? null) === (next.chapters ?? null)
+    ) {
+      continue;
+    }
+    covers[key] = { cover: next.cover, section: next.section ?? null, chapters: next.chapters ?? null };
     changed += 1;
   }
   coversWrite = covers;
