@@ -206,28 +206,82 @@ const COMMANDS = {
     return { id, cover_url };
   },
 
-  'work.source'({ id, source, slug, chapter }) {
+  /**
+   * Point one work at a source. The slug is the caller's: a work id is not a slug
+   * on any source, so it is never used as one (that is how nine fx -> rq works
+   * ended up asking riwaq for a work id and getting 404).
+   */
+  'work.source'(payload) {
+    const { id, source, slug, chapter } = payload || {};
     const { section, rows, index } = requireWork({ id });
-    const read_source = { kind: source, slug: slug || rows[index].read_source?.slug || rows[index].id, chapter: Number(chapter || 1) };
-    rows[index] = { ...rows[index], read_source };
+    const row = rows[index];
+    const kind = String(source || '').trim();
+    if (!kind) throw new Error('source is required');
+    const previous = row.read_source || {};
+    const previousKind = previous.kind ? String(previous.kind) : '';
+    const previousSlug = previous.slug ? String(previous.slug) : '';
+    const given = slug === undefined || slug === null ? '' : String(slug).trim();
+    if (given && !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(given)) throw new Error(`slug "${given}" is not a source slug`);
+    let nextSlug = given;
+    if (!nextSlug) {
+      if (previousSlug && (!previousKind || previousKind === kind)) nextSlug = previousSlug;
+      else if (previousSlug) throw new Error(`slug is required: ${id} moves from ${previousKind}:${previousSlug} to ${kind} — pass the ${kind} slug, never the work id`);
+      else throw new Error(`slug is required: ${id} has no ${kind} slug yet — pass the ${kind} slug`);
+    }
+    const warning = nextSlug === id ? 'slug equals the work id: the source answers 404 unless the work really is keyed by its id' : null;
+    const base = { mr: 'https://mangarabi.com', m9: 'https://man9a.net', mt: 'https://mangatime.org', rq: 'https://riwaqmanhwa.com', fx: 'https://fareeqx.com' }[kind] || '';
+    const read_source = { kind, slug: nextSlug, chapter: Number(chapter || previous.chapter || 1) };
+    const nextRow = { ...row, read_source };
+    if (payload.source_url) nextRow.source_url = String(payload.source_url);
+    if (payload.source_label) nextRow.source_label = String(payload.source_label);
+    rows[index] = nextRow;
     touched.files.add(`library/${section}.json`);
-    if (!chapters[read_source.slug]) {
-      chapters[read_source.slug] = {
-        title: rows[index].title_arabic || rows[index].title_english || rows[index].id,
-        source,
-        slug: read_source.slug,
+
+    // chapters.json is keyed by the source slug. Move the entry this work owned
+    // onto the new slug so the importer stops reading the stale key.
+    let oldKey = null;
+    let moved = null;
+    if (previousSlug && previousSlug !== nextSlug) {
+      oldKey = Object.keys(chapters).find((key) => key === previousSlug || key === id || String(chapters[key]?.slug || '') === previousSlug) || null;
+      if (oldKey && oldKey !== nextSlug) {
+        moved = chapters[oldKey];
+        delete chapters[oldKey];
+      }
+    }
+    const existing = chapters[nextSlug];
+    if (existing || moved) {
+      const entry = existing || moved;
+      const numbers = [...new Set([...(moved?.chapters || []), ...(existing?.chapters || [])].map(Number))].filter((n) => n > 0).sort((a, b) => a - b);
+      const parked = [...new Set([...(moved?.unavailable || []), ...(existing?.unavailable || [])].map(Number))].filter((n) => n > 0).sort((a, b) => a - b);
+      chapters[nextSlug] = {
+        ...entry,
+        source: kind,
+        slug: nextSlug,
+        base: entry.base || base,
+        chapters: numbers.length ? numbers : entry.chapters || [],
+        slugs: { ...(entry.slugs || {}), [kind]: nextSlug },
+      };
+      if (parked.length) chapters[nextSlug].unavailable = parked;
+      touched.files.add('chapters.json');
+      if (moved && !existing) note(`chapters.json: moved ${oldKey} -> ${nextSlug} (${numbers.length} chapters kept)`);
+      else note(`chapters.json: ${nextSlug} now reads from ${kind}`);
+    } else {
+      chapters[nextSlug] = {
+        title: nextRow.title_arabic || nextRow.title_english || nextRow.id,
+        source: kind,
+        slug: nextSlug,
         kind: section.includes('manhua') ? 'manhua' : 'manhwa',
-        base: { mr: 'https://mangarabi.com', m9: 'https://man9a.net', mt: 'https://mangatime.org', rq: 'https://riwaqmanhwa.com', fx: 'https://fareeqx.com' }[source] || '',
+        base,
         chapters: [],
-        slugs: { [source]: read_source.slug },
+        slugs: { [kind]: nextSlug },
       };
       touched.files.add('chapters.json');
-      note(`created chapters.json entry for ${read_source.slug}`);
+      note(`chapters.json: created entry for ${nextSlug} (${kind})`);
     }
-    note(`linked ${id} -> ${source}:${read_source.slug} (chapter ${read_source.chapter})`);
-    return { id, read_source };
+    note(`linked ${id} -> ${kind}:${nextSlug} (chapter ${read_source.chapter})`);
+    if (warning) note(`warning: ${id} ${warning}`);
+    return { id, read_source, chaptersKey: nextSlug, migratedFrom: moved && !existing ? oldKey : null, warning };
   },
-
 
   /**
    * Merge one work row into another. Nothing is lost: the absorbed row's id and
@@ -507,7 +561,7 @@ let mergeLogWrite = null;
 const pendingNovelFiles = new Map(); // path -> content written by novel.write
 function qualityReport() {
   const items = [];
-  const totals = { works: 0, missing_cover: 0, missing_arabic: 0, no_chapters: 0, no_source: 0, source_not_in_chapters: 0, gaps: 0, unavailable: 0, failed_imports: 0 };
+  const totals = { works: 0, missing_cover: 0, missing_arabic: 0, no_chapters: 0, no_source: 0, source_not_in_chapters: 0, slug_is_work_id: 0, gaps: 0, unavailable: 0, failed_imports: 0 };
   const importLog = readJson('admin/import-log.json', { errors: [] });
   const failedSlugs = new Set((importLog.errors || []).filter((e) => Date.now() - Date.parse(e.at) < 7 * 864e5).map((e) => e.work));
 
@@ -521,6 +575,7 @@ function qualityReport() {
       if (!sourceSlug) problems.push({ code: 'no_source', fix: 'work.source' });
       const entry = sourceSlug ? chapters[sourceSlug] : null;
       if (sourceSlug && !entry) problems.push({ code: 'source_not_in_chapters', fix: 'work.source' });
+      if (sourceSlug && String(sourceSlug) === String(work.id)) problems.push({ code: 'slug_is_work_id', fix: 'work.source', detail: 'read_source.slug is the work id, so the source answers 404' });
       const numbers = (entry?.chapters || []).map(Number).sort((a, b) => a - b);
       const imageWork = sourceSlug && !['novel', 'static'].includes(String(work.read_source?.kind || ''));
       if (imageWork && !numbers.length) problems.push({ code: 'no_chapters', fix: 'chapter.add' });
