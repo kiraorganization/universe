@@ -6,8 +6,11 @@ name: Admin — chapter sync
 # admin/import-log.json, not a failed run.
 
 on:
-  schedule:
-    - cron: '*/15 * * * *'
+  # cron paused 2026-12-25 ~18:48 EET while the admin command queue drains: a pending
+  # command run is cancelled whenever a scheduled run enters the concurrency group.
+  # Restore this block as soon as the queue is empty.
+  # schedule:
+  #   - cron: '*/15 * * * *'
   workflow_dispatch:
     inputs:
       only:
