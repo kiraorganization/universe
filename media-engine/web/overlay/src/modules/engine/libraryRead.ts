@@ -34,6 +34,8 @@ export interface IndexedRow {
   source?: string;
   slug?: string;
   chapters?: number[];
+  /** Page lists we already hold for this work, keyed by chapter number. */
+  pages?: Record<string, string[]>;
 }
 
 const SECTIONS = ['korean_manhwa', 'chinese_manhua', 'web_novels', 'light_novels', 'novels', 'books', 'comics', 'anime'];
@@ -143,10 +145,14 @@ export async function chapterTargets(workId: string, fallbackCount: number | nul
   return numbers.map((n) => {
     if (unavailable.has(n)) return { n, href: null, external: false, reason: 'المصدر نفسه معلّم الفصل ده غير متاح' };
     const kind = rs?.kind ?? null;
-    if (kind === 'fx') {
-      const slug = rs?.slug ?? workId;
-      return { n, href: `https://fareeqx.com/series/${encodeURIComponent(slug)}/${n}`, external: true };
+    // Pages we already hold are read here, from our own list: a chapter that
+    // exists in the published index is never sent off to the source.
+    if ((indexed?.pages?.[String(n)] ?? []).length >= 2) {
+      return { n, href: streamHref(workId, 'st', workId, n), external: false };
     }
+    // fareeqx carries no reader of its own here: its chapters come from the same
+    // stored page lists, so it reads exactly like a stored chapter.
+    if (kind === 'fx') return { n, href: streamHref(workId, 'st', workId, n), external: false };
     if (kind === 'novel') return { n, href: `/novels/${encodeURIComponent(workId)}/read/${n}`, external: false };
     if (kind === 'md') {
       const chapterId = rs?.chapterIds?.[String(n)] ?? String(n);

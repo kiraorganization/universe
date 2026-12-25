@@ -51,6 +51,10 @@ for (const name of await readdir(LIBRARY)) {
   if (name.endsWith('.json')) await cp(path.join(LIBRARY, name), path.join(OUT, 'public/library', name));
 }
 await writeFile(path.join(OUT, 'public/covers.json'), '{}\n');
+// The published chapter index: the reader reads stored page lists from it, so it
+// ships with the app instead of being asked for on another origin.
+const indexSource = path.join(UPSTREAM, '..', 'chapters.json');
+if (await exists(indexSource)) await cp(indexSource, path.join(OUT, 'public/chapters.json'));
 
 // Overlay: the engine area.
 console.log('applying overlay…');
@@ -111,6 +115,18 @@ await patch(
   'src/modules/manga/StreamReader.tsx',
   "{isTextChapter ? t('work.textChapterBody') : t('work.errNetwork')}",
   "{isTextChapter ? t('work.textChapterBody') : explainChapterError(error).body}",
+);
+// A chapter that is merely slow must not be announced as broken: the notice waits
+// longer, and never shows once a picture has arrived.
+await patch(
+  'src/modules/manga/StreamReader.tsx',
+  'const timer = window.setTimeout(() => setSlow(true), 10000);',
+  'const timer = window.setTimeout(() => setSlow(true), 25000);',
+);
+await patch(
+  'src/modules/manga/StreamReader.tsx',
+  '            {slow ? (',
+  '            {slow && !firstSeen.current ? (',
 );
 await patch('src/app/i18n/dict.ts', "  'nav.home': 'الرئيسية',", "  'nav.home': 'الرئيسية',\n  'nav.engine': 'محرك الوسائط',");
 await patch('vite.config.ts', "  base: '/universe/',", "  base: '/',");
