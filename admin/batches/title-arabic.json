@@ -1,0 +1,160 @@
+{
+ "patch": "title-arabic-map",
+ "count": 22,
+ "updates": [
+  {
+   "id": "sss-class-revival-hunter",
+   "section": "anime",
+   "after": {
+    "title_arabic": "صيّاد الإحياء من الفئة SSS"
+   }
+  },
+  {
+   "id": "the-sss-rank-paladin-who-breaks-all-rules",
+   "section": "chinese_manhua",
+   "after": {
+    "title_arabic": "الفارس المقدّس من الفئة SSS الذي يكسر كل القواعد"
+   }
+  },
+  {
+   "id": "conglingkaishi-wuxian-jinhua",
+   "section": "chinese_manhua",
+   "after": {
+    "title_arabic": "تطوّر لا محدود من الصفر"
+   }
+  },
+  {
+   "id": "meizi-tai-duo-zhihao-feisheng-le",
+   "section": "chinese_manhua",
+   "after": {
+    "title_arabic": "الفتيات أكثر من اللازم، فلم يبقَ سوى الصعود"
+   }
+  },
+  {
+   "id": "fengaotian-xiaoshuo-li-de-huangmao-fanpai-ye-xiang-xingfu",
+   "section": "chinese_manhua",
+   "after": {
+    "title_arabic": "الشرير الأشقر في رواية فينغ آو تيان يريد السعادة أيضًا"
+   }
+  },
+  {
+   "id": "sss-class-revival-hunter",
+   "section": "korean_manhwa",
+   "after": {
+    "title_arabic": "صيّاد الإحياء من الفئة SSS"
+   }
+  },
+  {
+   "id": "a-stepmothers-marchen",
+   "section": "korean_manhwa",
+   "after": {
+    "title_arabic": "حكاية زوجة أبٍ الخرافية"
+   }
+  },
+  {
+   "id": "the-sss-ranker-returns",
+   "section": "korean_manhwa",
+   "after": {
+    "title_arabic": "عودة المصنّف من الفئة SSS"
+   }
+  },
+  {
+   "id": "nekomonogatari-cat-tale-white",
+   "section": "light_novels",
+   "after": {
+    "title_arabic": "حكاية القط — الأبيض"
+   }
+  },
+  {
+   "id": "trapped-in-a-dating-sim-the-world-of-otome-games-is-tough-for-mobs",
+   "section": "light_novels",
+   "after": {
+    "title_arabic": "عالق في محاكي المواعدة: عالم ألعاب الأوتومي قاسٍ على الشخصيات الثانوية"
+   }
+  },
+  {
+   "id": "nier-automata-long-story-short",
+   "section": "light_novels",
+   "after": {
+    "title_arabic": "نيير: أوتوماتا — قصة طويلة باختصار"
+   }
+  },
+  {
+   "id": "nekomonogatari-cat-tale-black",
+   "section": "light_novels",
+   "after": {
+    "title_arabic": "حكاية القط — الأسود"
+   }
+  },
+  {
+   "id": "rokudenashi-majutsu-koushi-to-akashic-records",
+   "section": "light_novels",
+   "after": {
+    "title_arabic": "المعلّم الساحر الفاشل وسجلات الأكاشا"
+   }
+  },
+  {
+   "id": "ore-no-imouto-ga-konna-ni-kawaii-wake-ga-nai",
+   "section": "light_novels",
+   "after": {
+    "title_arabic": "لا يمكن أن تكون أختي بهذا اللطف"
+   }
+  },
+  {
+   "id": "isekai-meikyuu-de-harem-wo",
+   "section": "light_novels",
+   "after": {
+    "title_arabic": "حريم في متاهة عالم آخر"
+   }
+  },
+  {
+   "id": "class-de-2-banme-ni-kawaii-onnanoko-to-tomodachi-ni-natta",
+   "section": "light_novels",
+   "after": {
+    "title_arabic": "أصبحت صديقًا لثاني أجمل فتاة في الصف"
+   }
+  },
+  {
+   "id": "onimonogatari-demon-tale",
+   "section": "light_novels",
+   "after": {
+    "title_arabic": "حكاية الشيطان"
+   }
+  },
+  {
+   "id": "les-trois-mousquetaires",
+   "section": "novels",
+   "after": {
+    "title_arabic": "الفرسان الثلاثة"
+   }
+  },
+  {
+   "id": "quo-vadis-powiesc-z-czasow-nerona",
+   "section": "novels",
+   "after": {
+    "title_arabic": "إلى أين تمضي؟ رواية من زمن نيرون"
+   }
+  },
+  {
+   "id": "vingt-ans-apres",
+   "section": "novels",
+   "after": {
+    "title_arabic": "بعد عشرين عامًا"
+   }
+  },
+  {
+   "id": "nineteen-eighty-four",
+   "section": "novels",
+   "after": {
+    "title_arabic": "1984"
+   }
+  },
+  {
+   "id": "the-husky-and-his-white-cat-shizun-erha-he-ta-de-bai-mao-shizun",
+   "section": "web_novels",
+   "after": {
+    "title_arabic": "الهاسكي وأستاذه القط الأبيض"
+   }
+  }
+ ]
+}
