@@ -514,6 +514,8 @@ const COMMANDS = {
 
   'source.probe': (payload) => sourceProbe(payload),
 
+  'covers.set': (payload) => coversSet(payload),
+
   'quality.report'() {
     return qualityReport();
   },
@@ -740,10 +742,34 @@ async function sourceProbe(payload) {
   return probeWrite;
 }
 
+/**
+ * Write the reader's cover map (the repo-root covers.json, the only official path:
+ * the app fetches /universe/covers.json). Takes one id/cover_url pair or an items map.
+ */
+function coversSet(payload) {
+  const { id, cover_url, items } = payload || {};
+  const incoming = items && typeof items === 'object' ? items : id && cover_url ? { [id]: cover_url } : null;
+  if (!incoming) throw new Error('pass {id, cover_url} or {items: {id: url}}');
+  const covers = readJson('covers.json', {});
+  let changed = 0;
+  for (const [key, url] of Object.entries(incoming)) {
+    const value = String(url || '').trim();
+    if (!key || !value) continue;
+    if (covers[key] === value) continue;
+    covers[key] = value;
+    changed += 1;
+  }
+  coversWrite = covers;
+  touched.files.add('covers.json');
+  note(`covers.set: ${changed} changed, ${Object.keys(covers).length} entries`);
+  return { changed, entries: Object.keys(covers).length };
+}
+
 /* -------------------------------------------------------------- quality report */
 let lastQualityItems = [];
 let mergeLogWrite = null;
 let probeWrite = null;
+let coversWrite = null;
 const pendingNovelFiles = new Map(); // path -> content written by novel.write
 function qualityReport() {
   const items = [];
@@ -838,6 +864,7 @@ if (WRITE) {
     else if (file === 'admin/quality.json') writeJson('admin/quality.json', qualityPayload);
     else if (file === 'admin/merge-log.json' && mergeLogWrite) writeJson('admin/merge-log.json', mergeLogWrite);
     else if (file === 'admin/source-probe.json' && probeWrite) writeJson('admin/source-probe.json', probeWrite);
+    else if (file === 'covers.json' && coversWrite) writeJson('covers.json', coversWrite);
     else if (file === 'admin/export.json') writeJson('admin/export.json', { app: 'kira-universe', exportedAt: now(), library: Object.fromEntries(Object.entries(library)), chapters });
     else if (file.startsWith('library/') && file !== 'library/index.json') {
       const section = file.replace('library/', '').replace('.json', '');
