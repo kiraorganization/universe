@@ -398,7 +398,20 @@ function rebuildIndex() {
 run.seconds = Math.round((Date.now() - started) / 1000);
 
 if (WRITE) {
-  writeJson('chapters.json', chapters);
+  // chapters.json is written the same way as the library files: only the entries this run
+  // touched are copied onto a fresh read, so a command that landed mid-run is not lost.
+  {
+    const fresh = readJson('chapters.json', {});
+    const touchedKeys = new Set((run.chapters || []).map((item) => item.key).filter(Boolean));
+    let changed = false;
+    for (const key of touchedKeys) {
+      if (!chapters[key]) continue;
+      if (JSON.stringify(fresh[key]) === JSON.stringify(chapters[key])) continue;
+      fresh[key] = chapters[key];
+      changed = true;
+    }
+    if (changed) writeJson('chapters.json', fresh);
+  }
   for (const [section, updates] of countUpdates) {
     const fresh = readJson(`library/${section}.json`, null);
     if (!Array.isArray(fresh)) continue;
