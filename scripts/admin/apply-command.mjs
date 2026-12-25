@@ -27,6 +27,7 @@
  *   ADMIN_COMMAND='...' node scripts/admin/apply-command.mjs --write        # workflow path
  */
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { inflateRawSync } from 'node:zlib';
 import { dirname, join } from 'node:path';
 
 const argv = process.argv.slice(2);
@@ -516,6 +517,8 @@ const COMMANDS = {
 
   'covers.set': (payload) => coversSet(payload),
 
+  'novel.zip': (payload) => novelZip(payload),
+
   'quality.report'() {
     return qualityReport();
   },
@@ -763,6 +766,69 @@ function coversSet(payload) {
   touched.files.add('covers.json');
   note(`covers.set: ${changed} changed, ${Object.keys(covers).length} entries`);
   return { changed, entries: Object.keys(covers).length };
+}
+
+/* ------------------------------------------------------------------ zip + bulk */
+// A novel batch arrives as a zip (the workflow input caps a command at ~65KB, so the
+// text cannot travel inside the command). This reads the zip the runner downloads and
+// writes every novels/<work>/<n>.json it holds — never over a file that exists.
+function unzipEntries(buf) {
+  let eocd = -1;
+  for (let i = buf.length - 22; i >= Math.max(0, buf.length - 66000); i -= 1) {
+    if (buf.readUInt32LE(i) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('not a zip (no end-of-central-directory)');
+  const count = buf.readUInt16LE(eocd + 10);
+  let off = buf.readUInt32LE(eocd + 16);
+  const out = [];
+  for (let n = 0; n < count; n += 1) {
+    if (off + 46 > buf.length || buf.readUInt32LE(off) !== 0x02014b50) break;
+    const method = buf.readUInt16LE(off + 10);
+    const compSize = buf.readUInt32LE(off + 20);
+    const nameLen = buf.readUInt16LE(off + 28);
+    const extraLen = buf.readUInt16LE(off + 30);
+    const commentLen = buf.readUInt16LE(off + 32);
+    const localOff = buf.readUInt32LE(off + 42);
+    const name = buf.slice(off + 46, off + 46 + nameLen).toString('utf8');
+    const localNameLen = buf.readUInt16LE(localOff + 26);
+    const localExtraLen = buf.readUInt16LE(localOff + 28);
+    const dataStart = localOff + 30 + localNameLen + localExtraLen;
+    const raw = buf.slice(dataStart, dataStart + compSize);
+    let data;
+    if (method === 0) data = raw;
+    else if (method === 8) data = inflateRawSync(raw);
+    else throw new Error(`zip entry ${name}: unsupported method ${method}`);
+    out.push({ name, data });
+    off += 46 + nameLen + extraLen + commentLen;
+  }
+  return out;
+}
+
+async function novelZip(payload) {
+  const url = String((payload && payload.url) || '').trim();
+  const prefix = String((payload && payload.prefix) || 'novels/');
+  if (!/^https?:\/\//i.test(url)) throw new Error('url must be an http(s) link to a zip');
+  const res = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(180000) });
+  if (!res.ok) throw new Error(`download failed: HTTP ${res.status}`);
+  const buf = Buffer.from(await res.arrayBuffer());
+  if (buf.length < 1024) throw new Error(`download too small: ${buf.length} bytes`);
+  const entries = unzipEntries(buf);
+  const written = [];
+  const conflicts = [];
+  const skipped = [];
+  for (const entry of entries) {
+    const name = entry.name.replace(/^\.?\//, '');
+    if (!name.startsWith(prefix) || name.endsWith('/')) continue;
+    if (!/^novels\/[a-z0-9._-]+\/[a-z0-9._-]+\.json$/i.test(name)) { skipped.push(name); continue; }
+    if (existsSync(join(ROOT, name)) || pendingNovelFiles.has(name)) { conflicts.push(name); continue; }
+    const text = entry.data.toString('utf8');
+    assertNoSecrets(name, text);
+    pendingNovelFiles.set(name, text);
+    touched.files.add(name);
+    written.push(name);
+  }
+  note(`novel.zip: ${written.length} files written from a ${buf.length}-byte zip, ${conflicts.length} conflicts`);
+  return { bytes: buf.length, entries: entries.length, written: written.length, first: written.slice(0, 3), conflicts: conflicts.slice(0, 10), skipped: skipped.slice(0, 5) };
 }
 
 /* -------------------------------------------------------------- quality report */
