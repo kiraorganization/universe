@@ -10,7 +10,7 @@
    "sources": [
     "AniList"
    ],
-   "with_arabic_title": 184
+   "with_arabic_title": 197
   },
   "chinese_manhua": {
    "count": 200,
@@ -21,7 +21,7 @@
    "sources": [
     "AniList"
    ],
-   "with_arabic_title": 160
+   "with_arabic_title": 195
   },
   "web_novels": {
    "count": 155,
@@ -32,7 +32,7 @@
    "sources": [
     "MangaUpdates"
    ],
-   "with_arabic_title": 126
+   "with_arabic_title": 154
   },
   "light_novels": {
    "count": 200,
@@ -43,45 +43,46 @@
    "sources": [
     "AniList"
    ],
-   "with_arabic_title": 152
+   "with_arabic_title": 186
   },
   "novels": {
-   "count": 201,
+   "count": 200,
    "with_rating": 0,
-   "with_cover": 200,
-   "with_description": 201,
+   "with_cover": 199,
+   "with_description": 200,
    "with_chapters": 0,
    "sources": [
     "Google Books",
     "Open Library"
    ],
-   "with_arabic_title": 154
+   "with_arabic_title": 194
   },
   "books": {
-   "count": 194,
+   "count": 282,
    "with_rating": 0,
-   "with_cover": 194,
-   "with_description": 194,
+   "with_cover": 12,
+   "with_description": 282,
    "with_chapters": 0,
    "sources": [
     "Google Books",
     "Open Library"
    ],
-   "with_arabic_title": 139
+   "with_arabic_title": 282
   },
   "comics": {
-   "count": 190,
+   "count": 122,
    "with_rating": 0,
-   "with_cover": 190,
-   "with_description": 190,
+   "with_cover": 11,
+   "with_description": 122,
    "with_chapters": 0,
    "sources": [
     "Google Books",
     "Open Library"
    ],
-   "with_arabic_title": 126
+   "with_arabic_title": 121
   }
  },
- "total": 1340,
- "title_arabic_note": "title_arabic: manual Arabic name for well-known works, machine translation of the English title otherwise, null when neither was trustworthy (site falls back to the English title)."
+ "total": 1359,
+ "title_arabic_note": "title_arabic: manual Arabic name for well-known works, machine translation of the English title otherwise, null when neither was trustworthy (site falls back to the English title).",
+ "section_rules": "novels = fiction; books = non-fiction; comics = comics only (curated list verified against Open Library); no work appears in more than one section (normalized-title check)."
 }
