@@ -143,6 +143,22 @@ function mergeChapterList(existing, incoming) {
   return clean([...before, ...after]);
 }
 
+/**
+ * The Arabic description we wrote is never replaced by a source blurb.
+ *
+ * Source descriptions arrive cut off with "..." and used to overwrite a full Arabic
+ * one on every import. The text already in the record wins unless it is empty or
+ * itself cut off; every other field still updates normally.
+ */
+const CUT_OFF = /(\.\.\.|…)\s*$/;
+function keepArabicDescription(existing, incoming) {
+  const before = String(existing ?? '').trim();
+  const next = String(incoming ?? '').trim();
+  if (!next) return before || null;
+  if (before && !CUT_OFF.test(before)) return before;
+  return next;
+}
+
 /** After a chapter change, bring the work's own counters in line with chapters.json. */
 function syncLibraryCounts(key) {
   const entry = chapters[key];
@@ -232,6 +248,16 @@ const COMMANDS = {
       touched.files.add(`library/${fields.section}.json`);
       note(`moved ${id}: ${section} -> ${fields.section}`);
       return { id, moved: fields.section };
+    }
+    if (fields.description_arabic !== undefined) {
+      const kept = keepArabicDescription(work.description_arabic, fields.description_arabic);
+      if (kept === (String(work.description_arabic ?? '').trim() || null)) {
+        delete fields.description_arabic;
+        note(`kept the Arabic description of ${id}: the incoming one is a source blurb`);
+      } else {
+        fields.description_arabic = kept;
+      }
+      if (!Object.keys(fields).length) return { id, updated: [] };
     }
     rows[index] = { ...work, ...fields };
     touched.files.add(`library/${section}.json`);
@@ -642,6 +668,13 @@ const COMMANDS = {
         const current = found.work[key];
         const empty = current === undefined || current === null || String(current).trim() === '';
         if (!overwrite && !empty) continue;
+        if (key === 'description_arabic') {
+          // A batch never swaps a full Arabic description for a cut-off source blurb.
+          const kept = keepArabicDescription(current, value);
+          if (kept === (String(current ?? '').trim() || null)) continue;
+          changes[key] = kept;
+          continue;
+        }
         changes[key] = value;
       }
       if (!Object.keys(changes).length) { skipped.push(id); continue; }
@@ -762,6 +795,13 @@ const COMMANDS = {
       if (!SECTIONS.includes(section) || !Array.isArray(rows)) continue;
       rows = rows.map(unwrapRecord);
       const before = library[section]?.length || 0;
+      // An imported row does not carry a source blurb over the Arabic description we hold.
+      const held = new Map((library[section] || []).map((row) => [String(row.id), row.description_arabic]));
+      rows = rows.map((row) => {
+        const existing = held.get(String(row.id));
+        if (existing === undefined) return row;
+        return { ...row, description_arabic: keepArabicDescription(existing, row.description_arabic) };
+      });
       library[section] = rows;
       report.sections[section] = { before, after: rows.length };
       touched.files.add(`library/${section}.json`);
