@@ -61,6 +61,22 @@ export async function fetchJson(url, options = {}) {
   return res.json();
 }
 
+const LATEST_KEYS = ['latestChapterNumber', 'latest_chapter', 'latestChapter', 'chapters_count', 'chaptersCount', 'totalChapters', 'chapterCount', 'lastChapter'];
+// Client-rendered sources no longer put the chapter list in the HTML: they do put the
+// newest chapter number in their payload, and the numbers run 1..N. Read that instead of
+// counting links, so a work whose page renders in the browser still gets its chapters.
+function latestFromHtml(html) {
+  for (const key of LATEST_KEYS) {
+    const match = html.match(new RegExp(`\\?"${key}\\?"\\s*:\\s*([0-9]+(?:\\.[0-9]+)?)`));
+    if (!match) continue;
+    const number = Number(match[1]);
+    if (Number.isFinite(number) && number > 0) return number;
+  }
+  return 0;
+}
+
+const sequential = (latest) => Array.from({ length: Math.floor(latest) }, (_, i) => ({ number: i + 1 }));
+
 const proxied = (url) => `${PROXY}${encodeURIComponent(url)}`;
 const abs = (base, path) => (path.startsWith('http') ? path : `${base}${path.startsWith('/') ? '' : '/'}${path}`);
 
@@ -91,7 +107,11 @@ const mr = {
     for (const m of html.matchAll(new RegExp(`/read/${slug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/chapter-([0-9]+(?:\\.[0-9]+)?)`, 'g'))) {
       found.push(Number(m[1]));
     }
-    if (!found.length) throw new Error('no-chapters');
+    if (!found.length) {
+      const latest = latestFromHtml(html);
+      if (latest > 0) return sequential(latest);
+      throw new Error('no-chapters');
+    }
     return numbers(found).map((n) => ({ number: n }));
   },
   async listPages(slug, number) {
@@ -114,6 +134,8 @@ const m9 = {
         if (blob) for (const m of blob[1].matchAll(/\\"number\\":([0-9]+(?:\.[0-9]+)?)/g)) found.push(Number(m[1]));
         if (!found.length) for (const m of html.matchAll(new RegExp(`/read/${slug}/chapter-([0-9]+)`, 'g'))) found.push(Number(m[1]));
         if (found.length) return numbers(found).map((n) => ({ number: n }));
+        const latest = latestFromHtml(html);
+        if (latest > 0) return sequential(latest);
       } catch (error) {
         errors.push(`${section}:${error.message}`);
       }
@@ -221,7 +243,11 @@ const fx = {
     for (const m of html.matchAll(new RegExp(`/series/${slug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/([0-9]+(?:\\.[0-9]+)?)`, 'g'))) {
       found.push(Number(m[1]));
     }
-    if (!found.length) throw new Error('no-chapters');
+    if (!found.length) {
+      const latest = latestFromHtml(html);
+      if (latest > 0) return sequential(latest);
+      throw new Error('no-chapters');
+    }
     return numbers(found).map((n) => ({ number: n }));
   },
   async listPages(slug, number) {
