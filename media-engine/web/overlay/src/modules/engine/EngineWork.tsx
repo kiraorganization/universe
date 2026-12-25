@@ -146,14 +146,26 @@ export function EngineWork() {
                 ابدأ من الفصل {chapters[chapters.length - 1].number}
               </button>
             ) : targets && targets.length ? (
-              <Link
-                to={(targets.find((row) => row.href) ?? targets[0]).href ?? '#'}
-                className="inline-flex items-center gap-1 rounded-xl2 border border-primary/40 bg-primary/15 px-3 py-1.5 text-[11px] text-primaryLight"
-              >
+              targets.some((row) => row.href) ? (
+                <Link
+                  to={(targets.find((row) => row.href) as ChapterTarget).href as string}
+                  className="inline-flex items-center gap-1 rounded-xl2 border border-primary/40 bg-primary/15 px-3 py-1.5 text-[11px] text-primaryLight"
+                >
+                  <BookOpen size={12} />
+                  اقرأ من المصدر ({targets.filter((row) => row.href).length} فصل)
+                </Link>
+              ) : (
+                <span className="inline-flex items-center gap-1 rounded-xl2 border border-line px-3 py-1.5 text-[11px] text-muted">
+                  <BookOpen size={12} />
+                  مفيش فصل متاح للقراءة
+                </span>
+              )
+            ) : (
+              <span className="inline-flex items-center gap-1 rounded-xl2 border border-line px-3 py-1.5 text-[11px] text-muted">
                 <BookOpen size={12} />
-                اقرأ من المصدر ({targets.filter((row) => row.href).length} فصل)
-              </Link>
-            ) : null}
+                مفيش مصدر قراءة مسجّل
+              </span>
+            )}
             {siteHref ? (
               <Link to={siteHref} className="inline-flex items-center gap-1 text-[11px] text-primaryLight hover:underline">
                 <ExternalLink size={12} />

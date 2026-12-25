@@ -65,6 +65,7 @@ await patch(
     "import { EngineSection } from '../../modules/engine/EngineSection';",
     "import { EngineWork } from '../../modules/engine/EngineWork';",
     "import { EngineReader } from '../../modules/engine/EngineReader';",
+    "import { EngineReadable } from '../../modules/engine/EngineReadable';",
   ].join('\n'),
 );
 await patch(
@@ -75,6 +76,7 @@ await patch(
     '              <Route path="/engine" element={<EngineHome />} />',
     '              <Route path="/engine/section/:section" element={<EngineSection />} />',
     '              <Route path="/engine/work/:id" element={<EngineWork />} />',
+    '              <Route path="/engine/readable" element={<EngineReadable />} />',
   ].join('\n'),
 );
 await patch(
@@ -94,6 +96,21 @@ await patch(
   'src/components/navigation/navItems.ts',
   "  { to: '/sections', labelKey: 'nav.sections', icon: Layers },",
   "  { to: '/sections', labelKey: 'nav.sections', icon: Layers },\n  { to: '/engine', labelKey: 'nav.engine', icon: Database },",
+);
+await patch(
+  'src/modules/manga/StreamReader.tsx',
+  "import { chapterHref, neighbourFrom } from './readerNav';",
+  "import { chapterHref, neighbourFrom } from './readerNav';\nimport { explainChapterError } from '../../modules/engine/sourceError';",
+);
+await patch(
+  'src/modules/manga/StreamReader.tsx',
+  "{isTextChapter ? t('work.textChapterTitle') : t('work.chapterFailed')}",
+  "{isTextChapter ? t('work.textChapterTitle') : explainChapterError(error).title}",
+);
+await patch(
+  'src/modules/manga/StreamReader.tsx',
+  "{isTextChapter ? t('work.textChapterBody') : t('work.errNetwork')}",
+  "{isTextChapter ? t('work.textChapterBody') : explainChapterError(error).body}",
 );
 await patch('src/app/i18n/dict.ts', "  'nav.home': 'الرئيسية',", "  'nav.home': 'الرئيسية',\n  'nav.engine': 'محرك الوسائط',");
 await patch('vite.config.ts', "  base: '/universe/',", "  base: '/',");

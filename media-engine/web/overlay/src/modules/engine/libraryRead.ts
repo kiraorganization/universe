@@ -138,3 +138,23 @@ export async function chapterTargets(workId: string, fallbackCount: number | nul
     return { n, href: null, external: false, reason: 'مفيش مصدر قراءة مسجّل للعمل ده' };
   });
 }
+
+/**
+ * The engine's works that can actually be read.
+ *
+ * A work is readable when the library gives it a reading source (`read_source`)
+ * or the published index knows one for it. The engine has no such filter of its
+ * own, so its works are read page by page once and kept for the visit.
+ */
+export async function readableIds(): Promise<Set<string>> {
+  const [library, index] = await Promise.all([loadLibrary(), loadIndex()]);
+  const ids = new Set<string>();
+  for (const [id, row] of library) {
+    const kind = row.read_source?.kind ?? null;
+    if (kind && kind !== 'none') ids.add(id);
+  }
+  for (const id of Object.keys(index)) {
+    if (index[id]?.source) ids.add(id);
+  }
+  return ids;
+}

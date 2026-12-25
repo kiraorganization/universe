@@ -20,7 +20,7 @@ export function EngineReader() {
   const [pages, setPages] = useState<ChapterPage[] | null>(null);
   const [chapters, setChapters] = useState<ChapterRow[]>([]);
   const [error, setError] = useState<string | null>(null);
-  const [failed, setFailed] = useState<Record<number, boolean>>({});
+  const [failed, setFailed] = useState<Record<number, { reason: string } | boolean>>({});
 
   useEffect(() => {
     let alive = true;
@@ -104,8 +104,11 @@ export function EngineReader() {
             {pages.map((page) => (
               <figure key={page.idx} className="overflow-hidden rounded-md bg-card">
                 {failed[page.idx] ? (
-                  <div className="flex h-40 items-center justify-center px-4 text-center text-[11px] text-muted">
-                    الصفحة {page.idx + 1} مش متاحة من مصدرها.
+                  <div className="flex h-40 flex-col items-center justify-center gap-1 px-4 text-center text-[11px] text-muted">
+                    <span>الصفحة {page.idx + 1} مش متاحة.</span>
+                    <span className="text-danger">
+                      {typeof failed[page.idx] === 'object' ? (failed[page.idx] as { reason: string }).reason : 'المصدر مش راد'}
+                    </span>
                   </div>
                 ) : (
                   <img
@@ -114,7 +117,18 @@ export function EngineReader() {
                     loading={page.idx < 2 ? 'eager' : 'lazy'}
                     decoding="async"
                     referrerPolicy="no-referrer"
-                    onError={() => setFailed((prev) => ({ ...prev, [page.idx]: true }))}
+                    onError={async () => {
+                      // The browser only says "error"; asking the same address for its
+                      // status names the cause: a refusal, a missing page, or no answer.
+                      let reason = 'الصورة مش وصلت';
+                      try {
+                        const res = await fetch(page.url, { method: 'HEAD' });
+                        reason = res.ok ? 'المصدر رفض تحميل الصورة' : `المصدر رد ${res.status}`;
+                      } catch {
+                        reason = 'المصدر مش راد';
+                      }
+                      setFailed((prev) => ({ ...prev, [page.idx]: { reason } }));
+                    }}
                     className="mx-auto block w-full"
                   />
                 )}

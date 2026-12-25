@@ -103,6 +103,20 @@ export function EngineHome() {
             </SectionCard>
           ) : null}
 
+          <SectionCard
+            title="متاح للقراءة"
+            description="الأعمال اللي المكتبة عارفة مصدر قراءتها — الفصل بيفتح من مصدره وقت القراءة."
+            action={
+              <Link to="/engine/readable" className="text-[11px] text-primaryLight hover:underline">
+                الكل
+              </Link>
+            }
+          >
+            <Link to="/engine/readable" className="inline-flex items-center gap-1.5 rounded-xl2 border border-primary/40 bg-primary/15 px-3 py-1.5 text-[11px] text-primaryLight">
+              افتح قائمة القابل للقراءة
+            </Link>
+          </SectionCard>
+
           <SectionCard title="أضيف حديثًا" description="آخر الأعمال اللي دخلت المحرك.">
             {home.recently_added.length ? (
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
