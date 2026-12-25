@@ -92,8 +92,6 @@ export function EngineWork() {
 
   const work = detail.work;
   const name = work.title || work.title_en || work.title_original || work.id;
-  const siteSection = detail.sections[0] || work.section;
-  const siteHref = siteSection ? `/sections/${siteSection}/${work.id}` : null;
 
   const openChapter = async (row: ChapterRow) => {
     setNote(null);
@@ -137,42 +135,7 @@ export function EngineWork() {
               <Badge tone="ok">{detail.episode_stats.n} حلقة</Badge>
             </div>
             {work.description ? <p className="text-xs leading-6 text-muted">{work.description}</p> : null}
-            {chapters && chapters.length && chapters.some((row) => row.page_count) ? (
-              <button
-                type="button"
-                onClick={() => openChapter(chapters[chapters.length - 1])}
-                className="inline-flex items-center gap-1 rounded-xl2 border border-primary/40 bg-primary/15 px-3 py-1.5 text-[11px] text-primaryLight"
-              >
-                <BookOpen size={12} />
-                ابدأ من الفصل {chapters[chapters.length - 1].number}
-              </button>
-            ) : targets && targets.length ? (
-              targets.some((row) => row.href) ? (
-                <Link
-                  to={(targets.find((row) => row.href) as ChapterTarget).href as string}
-                  className="inline-flex items-center gap-1 rounded-xl2 border border-primary/40 bg-primary/15 px-3 py-1.5 text-[11px] text-primaryLight"
-                >
-                  <BookOpen size={12} />
-                  اقرأ من المصدر ({targets.filter((row) => row.href).length} فصل)
-                </Link>
-              ) : (
-                <span className="inline-flex items-center gap-1 rounded-xl2 border border-line px-3 py-1.5 text-[11px] text-muted">
-                  <BookOpen size={12} />
-                  مفيش فصل متاح للقراءة
-                </span>
-              )
-            ) : (
-              <span className="inline-flex items-center gap-1 rounded-xl2 border border-line px-3 py-1.5 text-[11px] text-muted">
-                <BookOpen size={12} />
-                مفيش مصدر قراءة مسجّل
-              </span>
-            )}
-            {siteHref ? (
-              <Link to={siteHref} className="inline-flex items-center gap-1 text-[11px] text-primaryLight hover:underline">
-                <ExternalLink size={12} />
-                صفحة العمل في الموقع
-              </Link>
-            ) : null}
+
             {note ? <p className="text-[11px] text-warn">{note}</p> : null}
           </div>
         </div>
@@ -196,31 +159,22 @@ export function EngineWork() {
           targets && targets.length ? (
             <div className="space-y-2">
               <p className="text-[11px] text-muted">
-                الأرقام دي من المكتبة اللي الموقع بينشرها، وكل فصل بيفتح من مصدره وقت القراءة
-                زي ما الموقع بيعمل — مفيش صور محفوظة عندنا.
+                الفصول اللي بتتقرا هنا هي اللي ليها صفحات. اللي مش متاح بيتعرض برقمه من غير لينك.
               </p>
               <ol className="divide-y divide-line">
-                {targets.slice(0, 300).map((row) => (
-                  <li key={row.n} className="flex items-center justify-between gap-3 py-2">
-                    {row.href ? (
-                      row.external ? (
-                        <a href={row.href} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-xs text-ink hover:text-primaryLight">
-                          الفصل {row.n}
-                          <ExternalLink size={11} className="text-muted" />
-                        </a>
-                      ) : (
-                        <Link to={row.href} className="text-xs text-ink hover:text-primaryLight">
-                          الفصل {row.n}
-                        </Link>
-                      )
-                    ) : (
-                      <span className="text-xs text-muted">الفصل {row.n}</span>
-                    )}
-                    <span className="shrink-0 text-[11px] text-muted">
-                      {row.href ? (row.external ? 'على المصدر' : 'يقرأ من المصدر') : row.reason ?? 'غير متاح'}
-                    </span>
-                  </li>
-                ))}
+                {targets.slice(0, 300).map((row) =>
+                  row.href && !row.external ? (
+                    <li key={row.n} className="flex items-center justify-between gap-3 py-2">
+                      <Link to={row.href} className="text-xs text-ink hover:text-primaryLight">
+                        الفصل {row.n}
+                      </Link>
+                    </li>
+                  ) : (
+                    <li key={row.n} className="py-2 text-xs text-muted">
+                      الفصل {row.n}
+                    </li>
+                  ),
+                )}
               </ol>
               {targets.length > 300 ? <p className="text-[11px] text-muted">أول ٣٠٠ فصل بس معروضين هنا.</p> : null}
             </div>
