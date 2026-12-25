@@ -141,6 +141,13 @@ function syncLibraryCounts(key) {
   }
 }
 
+const PATCH_FIELDS = [
+  'title_arabic', 'title_english', 'title_original', 'description_arabic', 'cover_url', 'author', 'artist',
+  'genres', 'country', 'year', 'status', 'chapters', 'volumes', 'rating', 'rating_source', 'rating_count',
+  'language', 'source_url', 'sources', 'latest_chapter', 'chapter1_pages', 'read_source', 'source_label', 'section',
+  'unavailable', 'unavailable_reason', 'chapters_original', 'read_status', 'read_status_note', 'watch_links',
+];
+
 const requireWork = (payload) => {
   const found = findWork(payload?.id, payload?.section);
   if (!found) throw new Error(`work not found: ${payload?.id}${payload?.section ? ` in ${payload.section}` : ''}`);
@@ -365,8 +372,9 @@ const COMMANDS = {
         if (absorbedEntry.chapter_meta) survivorEntry.chapter_meta = { ...absorbedEntry.chapter_meta };
         if (absorbedEntry.hosted) survivorEntry.hosted = absorbedEntry.hosted;
         survivorEntry.chapters = [...new Set([...(survivorEntry.chapters || []).map(Number), ...held.map(Number), ...(absorbedEntry.chapters || []).map(Number)])].sort((a, b) => a - b);
-        merged.chapters = survivorEntry.chapters.length;
-        merged.latest_chapter = Math.max(...survivorEntry.chapters.map(Number));
+        // the entry's list can be shorter than the row's real count: never lower it
+        merged.chapters = Math.max(Number(merged.chapters) || 0, survivorEntry.chapters.length);
+        merged.latest_chapter = Math.max(Number(merged.latest_chapter) || 0, ...survivorEntry.chapters.map(Number));
         pagesMoved = held.length;
         touched.files.add('chapters.json');
         note(`${keep}: took ${held.length} hosted pages from ${absorbedSlug}`);
@@ -494,6 +502,20 @@ const COMMANDS = {
     const skipped = [];
     const failed = [];
     for (const item of updates) {
+      // an item with {key, chapters} updates a chapters.json entry's number list and the
+      // library row's count; pages are left exactly as they are
+      const entryKey = String(item?.key || '').trim();
+      if (entryKey && Array.isArray(item?.chapters)) {
+        const entry = chapters[entryKey];
+        if (!entry) { failed.push({ id: entryKey, reason: 'no-chapters-entry' }); continue; }
+        const next = [...new Set(item.chapters.map(Number))].filter((n) => Number.isFinite(n) && n >= 0).sort((a, b) => a - b);
+        if (!next.length) { failed.push({ id: entryKey, reason: 'empty-chapters' }); continue; }
+        entry.chapters = next;
+        touched.files.add('chapters.json');
+        syncLibraryCounts(entryKey);
+        applied.push(entryKey);
+        continue;
+      }
       const id = String(item?.id || '').trim();
       const fields = item?.after && typeof item.after === 'object' ? item.after : item?.fields;
       if (!id || !fields) { failed.push({ id: id || '(none)', reason: 'missing id or fields' }); continue; }
@@ -509,7 +531,13 @@ const COMMANDS = {
       }
       if (!Object.keys(changes).length) { skipped.push(id); continue; }
       try {
-        COMMANDS['work.update']({ id, fields: changes });
+        // write the row this batch resolved, not whatever work.update finds by id alone:
+        // the same id can exist in two sections (anime + manhwa) and the second would be missed
+        const rejected = Object.keys(changes).filter((k) => !PATCH_FIELDS.includes(k));
+        if (rejected.length) { failed.push({ id, reason: `fields not allowed: ${rejected.join(', ')}` }); continue; }
+        found.rows[found.index] = { ...found.work, ...changes };
+        touched.files.add(`library/${found.section}.json`);
+        note(`patched ${id} (${found.section}): ${Object.keys(changes).join(', ')}`);
         applied.push(id);
       } catch (error) {
         failed.push({ id, reason: error.message });
