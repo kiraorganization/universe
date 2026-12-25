@@ -1,0 +1,1811 @@
+{
+ "generated_at": "2026-12-25T15:30:14.992Z",
+ "note": "قراءة فقط: أعمال لها مصدر فصول ومفيش لها أي فصول عندنا، وأعمال متأخرة عن المعلن. المستورد هو اللي بيسحب من المصادر.",
+ "counts": {
+  "has_source": 309,
+  "no_chapters": 186,
+  "behind": 31
+ },
+ "no_chapters": [
+  {
+   "id": "principles-of-heavens-zens-cultivation-of-immortality",
+   "title": "مبادئ السماوات: زراعة زن للخلود",
+   "section": "chinese_manhua",
+   "source": "md",
+   "slug": "cdae359d-5fa9-4d4e-b11a-69dd32b09742",
+   "declared_chapters": 1311
+  },
+  {
+   "id": "versatile-mage",
+   "title": "ساحر متعدد الاستخدامات",
+   "section": "chinese_manhua",
+   "source": "mangarabi",
+   "slug": "versatile-mage",
+   "declared_chapters": 1053
+  },
+  {
+   "id": "the-devil-butler",
+   "title": "الإمبراطور السحري",
+   "section": "chinese_manhua",
+   "source": "mangarabi",
+   "slug": "magic-emperor",
+   "declared_chapters": 952
+  },
+  {
+   "id": "rebirth-of-the-urban-immortal-cultivator",
+   "title": "ولادة جديدة للمزارع الحضري الخالد",
+   "section": "chinese_manhua",
+   "source": "mangarabi",
+   "slug": "rebirth-of-the-urban-immortal-cultivator",
+   "declared_chapters": 950
+  },
+  {
+   "id": "dragon-prince-yuan",
+   "title": "التنين الأمير يوان",
+   "section": "chinese_manhua",
+   "source": "manja9",
+   "slug": "yuan-zun",
+   "declared_chapters": 652
+  },
+  {
+   "id": "fx-yuan-zun",
+   "title": "يوان زون",
+   "section": "chinese_manhua",
+   "source": "fareeqx",
+   "slug": "yuan-zun",
+   "declared_chapters": 652
+  },
+  {
+   "id": "release-that-witch",
+   "title": "أطلق سراح تلك الساحرة",
+   "section": "chinese_manhua",
+   "source": "mangarabi",
+   "slug": "release-that-witch",
+   "declared_chapters": 500
+  },
+  {
+   "id": "god-of-martial-arts",
+   "title": "إله الفنون القتالية",
+   "section": "chinese_manhua",
+   "source": "manja9",
+   "slug": "god-of-martial-arts",
+   "declared_chapters": 423
+  },
+  {
+   "id": "sword-king-in-a-women-s-world",
+   "title": "ملك السيف في عالم المرأة",
+   "section": "chinese_manhua",
+   "source": "md",
+   "slug": "1b1ea715-c8f2-437d-ab86-6dec2b2b77ab",
+   "declared_chapters": 381
+  },
+  {
+   "id": "log-into-the-future",
+   "title": "تسجيل الدخول إلى المستقبل",
+   "section": "chinese_manhua",
+   "source": "manja9",
+   "slug": "logging-10-000-years-into-the-future",
+   "declared_chapters": 377
+  },
+  {
+   "id": "nano-machine",
+   "title": "آلة النانو",
+   "section": "korean_manhwa",
+   "source": "mangarabi",
+   "slug": "nano-machine",
+   "declared_chapters": 343
+  },
+  {
+   "id": "nano",
+   "title": "Nano Machine (آلة النانو) مترجمة",
+   "section": "korean_manhwa",
+   "source": "none",
+   "slug": null,
+   "declared_chapters": 343
+  },
+  {
+   "id": "rise-of-the-demon-king",
+   "title": "صعود ملك الشياطين",
+   "section": "chinese_manhua",
+   "source": "mangarabi",
+   "slug": "rise-of-the-demon-king",
+   "declared_chapters": 338
+  },
+  {
+   "id": "omniscient-reader",
+   "title": "قارئ كل المعرفة",
+   "section": "korean_manhwa",
+   "source": "mangarabi",
+   "slug": "omniscient-readers-viewpoint",
+   "declared_chapters": 321
+  },
+  {
+   "id": "the-game-that-i-came-from",
+   "title": "اللعبة التي جئت منها",
+   "section": "chinese_manhua",
+   "source": "mangarabi",
+   "slug": "the-game-that-i-came-from",
+   "declared_chapters": 310
+  },
+  {
+   "id": "fx-worlds-apocalypse-online",
+   "title": "نهاية العالم على الإنترنت",
+   "section": "chinese_manhua",
+   "source": "fareeqx",
+   "slug": "worlds-apocalypse-online",
+   "declared_chapters": 265
+  },
+  {
+   "id": "grandmaster-of-demonic-cultivation-mo-dao-zu-shi",
+   "title": "سيد تطويع الشياطين: مو داو زو شي",
+   "section": "chinese_manhua",
+   "source": "md",
+   "slug": "6e52262f-bcd5-49c4-b93a-f4652d189844",
+   "declared_chapters": 259
+  },
+  {
+   "id": "the-remarried-empress",
+   "title": "الإمبراطورة المتزوجة مرة أخرى",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "remarried-empress",
+   "declared_chapters": 252
+  },
+  {
+   "id": "pick-me-up",
+   "title": "اخترني",
+   "section": "korean_manhwa",
+   "source": "mangarabi",
+   "slug": "pick-me-up",
+   "declared_chapters": 233
+  },
+  {
+   "id": "dark-hunter",
+   "title": "صياد الظلام",
+   "section": "chinese_manhua",
+   "source": "mangarabi",
+   "slug": "the-dark-hunter",
+   "declared_chapters": 233
+  },
+  {
+   "id": "a-modern-man-who-got-transmigrated-into-the-murim-world",
+   "title": "رجل حديث ينتقل إلى عالم الموريم",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "a-modern-man-who-got-transmigrated-into-the-murim-world",
+   "declared_chapters": 206
+  },
+  {
+   "id": "the-infinite-mage",
+   "title": "الساحر اللانهائي",
+   "section": "korean_manhwa",
+   "source": "mangarabi",
+   "slug": "infinite-mage",
+   "declared_chapters": 199
+  },
+  {
+   "id": "trash-of-the-counts-family",
+   "title": "حثالة عائلة الكونت",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "trash-of-the-counts-family",
+   "declared_chapters": 198
+  },
+  {
+   "id": "return-of-the-blossoming-blade",
+   "title": "عودة النصل المزهر",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "return-of-the-mount-hua-sect",
+   "declared_chapters": 192
+  },
+  {
+   "id": "everlasting-god-of-sword",
+   "title": "إله السيف الأبدي",
+   "section": "chinese_manhua",
+   "source": "mangarabi",
+   "slug": "everlasting-god-of-sword",
+   "declared_chapters": 191
+  },
+  {
+   "id": "under-the-oak-tree",
+   "title": "تحت شجرة البلوط",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "under-the-oak-tree",
+   "declared_chapters": 171
+  },
+  {
+   "id": "the-great-mage-of-the-heros-party-reincarnates",
+   "title": "الساحر العظيم من فرقة الأبطال يتجسد من جديد",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "the-great-mage-of-the-heros-party-reincarnates",
+   "declared_chapters": 170
+  },
+  {
+   "id": "fx-the-time-of-rebirth",
+   "title": "زمن البعث",
+   "section": "chinese_manhua",
+   "source": "fareeqx",
+   "slug": "the-time-of-rebirth",
+   "declared_chapters": 167
+  },
+  {
+   "id": "villain-initialization",
+   "title": "تهيئة الشرير",
+   "section": "chinese_manhua",
+   "source": "mangarabi",
+   "slug": "villain-initialization",
+   "declared_chapters": 156
+  },
+  {
+   "id": "supreme-zerg-lord",
+   "title": "اللورد الزرغ الأعلى",
+   "section": "chinese_manhua",
+   "source": "manja9",
+   "slug": "supreme-zerg-lord",
+   "declared_chapters": 149
+  },
+  {
+   "id": "i-killed-the-main-player",
+   "title": "لقد قتلت اللاعب الرئيسي",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "i-killed-the-main-player",
+   "declared_chapters": 140
+  },
+  {
+   "id": "fx-invincible-at-the-start",
+   "title": "لا يُقهر من البداية",
+   "section": "chinese_manhua",
+   "source": "fareeqx",
+   "slug": "invincible-at-the-start",
+   "declared_chapters": 118
+  },
+  {
+   "id": "kaly-albtl",
+   "title": "كالي البطل",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "kaly-albtl",
+   "declared_chapters": 117
+  },
+  {
+   "id": "honey-why-cant-we-get-a-divorce",
+   "title": "عزيزي، لماذا لا يمكننا الطلاق؟",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "honey-why-cant-we-get-a-divorce",
+   "declared_chapters": 117
+  },
+  {
+   "id": "rotsbg",
+   "title": "تناسخ ملك المعارك الانتحاري",
+   "section": "korean_manhwa",
+   "source": "none",
+   "slug": null,
+   "declared_chapters": 115
+  },
+  {
+   "id": "the-villainess-is-a-marionette",
+   "title": "الشريرة هي دمية متحركة",
+   "section": "korean_manhwa",
+   "source": "mangatime",
+   "slug": "the-villainess-is-a-marionette",
+   "declared_chapters": 112
+  },
+  {
+   "id": "jack-be-invincible",
+   "title": "جاك كن لا يقهر",
+   "section": "korean_manhwa",
+   "source": "mangatime",
+   "slug": "jack-be-invincible",
+   "declared_chapters": 111
+  },
+  {
+   "id": "martial-master",
+   "title": "سيد الدفاع عن النفس",
+   "section": "chinese_manhua",
+   "source": "mangarabi",
+   "slug": "martial-master",
+   "declared_chapters": 111
+  },
+  {
+   "id": "fx-sword-of-benevolence",
+   "title": "سيف الإحسان",
+   "section": "chinese_manhua",
+   "source": "fareeqx",
+   "slug": "sword-of-benevolence",
+   "declared_chapters": 111
+  },
+  {
+   "id": "your-talent-is-mine",
+   "title": "موهبتك هي الألغام",
+   "section": "chinese_manhua",
+   "source": "mangarabi",
+   "slug": "your-talent-is-mine",
+   "declared_chapters": 106
+  },
+  {
+   "id": "please-bully-me-miss-villainess",
+   "title": "من فضلك الفتوة لي، ملكة جمال الشريرة!",
+   "section": "chinese_manhua",
+   "source": "mangarabi",
+   "slug": "please-bully-me-miss-villainess",
+   "declared_chapters": 102
+  },
+  {
+   "id": "my-simulated-path-to-immortality",
+   "title": "طريقي المحاكى للخلود",
+   "section": "chinese_manhua",
+   "source": "manja9",
+   "slug": "my-simulated-path-to-immortality",
+   "declared_chapters": 98
+  },
+  {
+   "id": "fx-master-of-gu",
+   "title": "سيد الغو",
+   "section": "chinese_manhua",
+   "source": "fareeqx",
+   "slug": "master-of-gu",
+   "declared_chapters": 96
+  },
+  {
+   "id": "the-male-lead-is-obsessed-with-my-health",
+   "title": "البطل مهووس بصحتي",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "the-male-lead-is-obsessed-with-my-health",
+   "declared_chapters": 93
+  },
+  {
+   "id": "the-evil-ring",
+   "title": "خاتم الشر",
+   "section": "chinese_manhua",
+   "source": "mangarabi",
+   "slug": "the-evil-ring",
+   "declared_chapters": 91
+  },
+  {
+   "id": "ending-maker",
+   "title": "صانع النهاية",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "ending-maker-manhwa",
+   "declared_chapters": 85
+  },
+  {
+   "id": "the-100th-regression-of-the-max-level-player",
+   "title": "التراجع رقم 100 للاعب ذو المستوى الأقصى",
+   "section": "korean_manhwa",
+   "source": "mangatime",
+   "slug": "the-100th-regression-of-the-max-level-player",
+   "declared_chapters": 82
+  },
+  {
+   "id": "fx-eternal-kingdom",
+   "title": "المملكة الأبدية",
+   "section": "chinese_manhua",
+   "source": "fareeqx",
+   "slug": "eternal-kingdom",
+   "declared_chapters": 81
+  },
+  {
+   "id": "fx-xewhri",
+   "title": "الأمير الشيطان يدخل الأكاديمية",
+   "section": "korean_manhwa",
+   "source": "fareeqx",
+   "slug": "xewhri",
+   "declared_chapters": 80
+  },
+  {
+   "id": "solo-leveling-ragnarok",
+   "title": "التسوية الفردية: راجناروك",
+   "section": "korean_manhwa",
+   "source": "mangarabi",
+   "slug": "solo-leveling-ragnarok",
+   "declared_chapters": 78
+  },
+  {
+   "id": "tower-of-god-s1",
+   "title": "برج الإله — الجزء الأول",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "tower-of-god-s1",
+   "declared_chapters": 78
+  },
+  {
+   "id": "aisha",
+   "title": "عائشة",
+   "section": "chinese_manhua",
+   "source": "mangatime",
+   "slug": "aisha",
+   "declared_chapters": 78
+  },
+  {
+   "id": "the-return-of-immortal-emperor-luo-wuji",
+   "title": "عودة الإمبراطور الخالد لوه ووجي",
+   "section": "chinese_manhua",
+   "source": "mangatime",
+   "slug": "return-of-immortal-emperor-luo-wuji",
+   "declared_chapters": 77
+  },
+  {
+   "id": "fx-cultivating-the-supreme-dantian",
+   "title": "زراعة الدانتان الأعلى",
+   "section": "chinese_manhua",
+   "source": "fareeqx",
+   "slug": "cultivating-the-supreme-dantian",
+   "declared_chapters": 77
+  },
+  {
+   "id": "the-blade-of-evolution-walking-alone-in-the-dungeon",
+   "title": "شفرة التطور تسير وحيدة في الزنزانة",
+   "section": "chinese_manhua",
+   "source": "md",
+   "slug": "c5422fa5-6d79-432e-ba66-9540a6f5ff6c",
+   "declared_chapters": 75
+  },
+  {
+   "id": "the-dawn-that-twists-your-neck",
+   "title": "الفجر الذي يلوي عنقك",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "the-dawn-that-twists-your-neck",
+   "declared_chapters": 74
+  },
+  {
+   "id": "fx-ifrrdb",
+   "title": "مدرّب الشيطان السماوي",
+   "section": "korean_manhwa",
+   "source": "fareeqx",
+   "slug": "ifrrdb",
+   "declared_chapters": 74
+  },
+  {
+   "id": "pigpen",
+   "title": "خنزير",
+   "section": "korean_manhwa",
+   "source": "mangatime",
+   "slug": "pigpen",
+   "declared_chapters": 66
+  },
+  {
+   "id": "lord-of-the-mysteries",
+   "title": "سيد الأسرار",
+   "section": "chinese_manhua",
+   "source": "mangarabi",
+   "slug": "lord-of-the-mysteries",
+   "declared_chapters": 65
+  },
+  {
+   "id": "fx-ako-sakl-gsd-fy-altarykh",
+   "title": "أقوى صاقل جسد في التاريخ",
+   "section": "chinese_manhua",
+   "source": "fareeqx",
+   "slug": "ako-sakl-gsd-fy-altarykh",
+   "declared_chapters": 65
+  },
+  {
+   "id": "thats-not-what-my-will-said",
+   "title": "لم يكن هذا ما قالته وصيتي",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "thats-not-what-my-will-said",
+   "declared_chapters": 63
+  },
+  {
+   "id": "feng-shen-ji",
+   "title": "فنغ شين جي",
+   "section": "chinese_manhua",
+   "source": "mangarabi",
+   "slug": "feng-shen-ji",
+   "declared_chapters": 62
+  },
+  {
+   "id": "pride-and-prejudice",
+   "title": "كبرياء وهوى",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 60
+  },
+  {
+   "id": "moby-dick",
+   "title": "موبي ديك",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 60
+  },
+  {
+   "id": "grimms-fairy-tales",
+   "title": "حكايات جريم",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 60
+  },
+  {
+   "id": "fx-q7cz4fuyp3eg",
+   "title": "لستُ عائدًا من المستقبل",
+   "section": "korean_manhwa",
+   "source": "fareeqx",
+   "slug": "q7cz4fuyp3eg",
+   "declared_chapters": 55
+  },
+  {
+   "id": "emma",
+   "title": "إيما",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 55
+  },
+  {
+   "id": "my-husband-possessed-the-protagonist",
+   "title": "زوجي مسّه بطل الرواية",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "my-husband-possessed-the-protagonist",
+   "declared_chapters": 54
+  },
+  {
+   "id": "fx-the-twin-swords-of-the-sima-clan",
+   "title": "سيفا عائلة سيما",
+   "section": "korean_manhwa",
+   "source": "fareeqx",
+   "slug": "the-twin-swords-of-the-sima-clan",
+   "declared_chapters": 54
+  },
+  {
+   "id": "on-the-way-to-meet-mom",
+   "title": "في الطريق للقاء أمي",
+   "section": "korean_manhwa",
+   "source": "mangatime",
+   "slug": "on-the-way-to-meet-my-mom",
+   "declared_chapters": 53
+  },
+  {
+   "id": "fx-the-immortal-in-me",
+   "title": "الخالد في داخلي",
+   "section": "chinese_manhua",
+   "source": "fareeqx",
+   "slug": "the-immortal-in-me",
+   "declared_chapters": 53
+  },
+  {
+   "id": "great-expectations",
+   "title": "آمال عظيمة",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 53
+  },
+  {
+   "id": "fx-between-yearning-and-obsession",
+   "title": "بين الشوق والهوس",
+   "section": "korean_manhwa",
+   "source": "fareeqx",
+   "slug": "between-yearning-and-obsession",
+   "declared_chapters": 50
+  },
+  {
+   "id": "unexpected-romance",
+   "title": "رومانسية غير متوقعة",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "unexpected-romance",
+   "declared_chapters": 49
+  },
+  {
+   "id": "the-horizon",
+   "title": "الأفق",
+   "section": "korean_manhwa",
+   "source": "mangarabi",
+   "slug": "the-horizon",
+   "declared_chapters": 48
+  },
+  {
+   "id": "a-tale-of-two-cities",
+   "title": "قصة مدينتين",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 45
+  },
+  {
+   "id": "huckleberry-finn",
+   "title": "مغامرات هكلبيري فن",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 43
+  },
+  {
+   "id": "the-oracle-of-the-villainous-baby",
+   "title": "عرافة الطفل الشرير",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "the-oracle-of-the-villainous-baby",
+   "declared_chapters": 42
+  },
+  {
+   "id": "little-women",
+   "title": "نساء صغيرات",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 42
+  },
+  {
+   "id": "fx-hunter-academys-battle-god",
+   "title": "إله معارك أكاديمية الصيادين",
+   "section": "korean_manhwa",
+   "source": "fareeqx",
+   "slug": "hunter-academys-battle-god",
+   "declared_chapters": 40
+  },
+  {
+   "id": "fx-monarch-of-death",
+   "title": "ملك الموت",
+   "section": "korean_manhwa",
+   "source": "fareeqx",
+   "slug": "monarch-of-death",
+   "declared_chapters": 40
+  },
+  {
+   "id": "al-bayan-wa-al-tabyin",
+   "title": "البيان والتبيين",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 40
+  },
+  {
+   "id": "my-f-rank-high-school-life",
+   "title": "حياتي في المدرسة الثانوية من رتبة F",
+   "section": "korean_manhwa",
+   "source": "mangatime",
+   "slug": "my-f-rank-high-school-life",
+   "declared_chapters": 39
+  },
+  {
+   "id": "anne-of-green-gables",
+   "title": "آن في المرتفعات الخضراء",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 38
+  },
+  {
+   "id": "sword-of-the-undying",
+   "title": "Sword of the Undying (سيف الخالد)",
+   "section": "korean_manhwa",
+   "source": "none",
+   "slug": null,
+   "declared_chapters": 37
+  },
+  {
+   "id": "jane-eyre",
+   "title": "جين إير",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 35
+  },
+  {
+   "id": "tom-sawyer",
+   "title": "مغامرات توم سوير",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 35
+  },
+  {
+   "id": "fx-my-status-window-is-on-strike",
+   "title": "نافذة حالي في إضراب",
+   "section": "korean_manhwa",
+   "source": "fareeqx",
+   "slug": "my-status-window-is-on-strike",
+   "declared_chapters": 34
+  },
+  {
+   "id": "treasure-island",
+   "title": "جزيرة الكنز",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 34
+  },
+  {
+   "id": "wuthering-heights",
+   "title": "مرتفعات وذرينغ",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 34
+  },
+  {
+   "id": "kill-the-villainess",
+   "title": "اقتل الشريرة",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "kill-the-villainess-manhwa",
+   "declared_chapters": 33
+  },
+  {
+   "id": "the-prince",
+   "title": "الأمير",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 33
+  },
+  {
+   "id": "genshin-impact",
+   "title": "تأثير جينشين",
+   "section": "chinese_manhua",
+   "source": "mangatime",
+   "slug": "genshin-impact",
+   "declared_chapters": 32
+  },
+  {
+   "id": "crime-and-punishment",
+   "title": "الجريمة والعقاب",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 32
+  },
+  {
+   "id": "fx-the-end-of-century-devil",
+   "title": "شيطان نهاية القرن",
+   "section": "korean_manhwa",
+   "source": "fareeqx",
+   "slug": "the-end-of-century-devil",
+   "declared_chapters": 31
+  },
+  {
+   "id": "fx-mortals-cultivation-journey-to-immortality",
+   "title": "زراعة الفاني: رحلة إلى الخلود",
+   "section": "chinese_manhua",
+   "source": "fareeqx",
+   "slug": "mortals-cultivation-journey-to-immortality",
+   "declared_chapters": 30
+  },
+  {
+   "id": "maqamat-al-hariri",
+   "title": "مقامات الحريري",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 30
+  },
+  {
+   "id": "sahih-al-bukhari",
+   "title": "صحيح البخاري",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 30
+  },
+  {
+   "id": "ihya-ulum-al-din",
+   "title": "إحياء علوم الدين",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 30
+  },
+  {
+   "id": "al-bidaya-wa-al-nihaya",
+   "title": "البداية والنهاية",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 30
+  },
+  {
+   "id": "sunan-abi-dawud",
+   "title": "سنن أبي داود",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 30
+  },
+  {
+   "id": "al-iqd-al-farid",
+   "title": "العقد الفريد",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 30
+  },
+  {
+   "id": "siyar-alam-al-nubala",
+   "title": "سير أعلام النبلاء",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 30
+  },
+  {
+   "id": "al-kamil-fi-al-tarikh",
+   "title": "الكامل في التاريخ",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 30
+  },
+  {
+   "id": "tawq-al-hamama",
+   "title": "طوق الحمامة في الألفة والألاف",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 29
+  },
+  {
+   "id": "sahih-muslim",
+   "title": "صحيح مسلم",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 29
+  },
+  {
+   "id": "starting-the-villainess-life-with-0-gold",
+   "title": "حياة الشريرة التي تبدأ بصفر ذهب",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "starting-the-villainess-life-with-0-gold",
+   "declared_chapters": 28
+  },
+  {
+   "id": "blades-of-the-guardians",
+   "title": "شفرات الأوصياء",
+   "section": "chinese_manhua",
+   "source": "mangatime",
+   "slug": "blades-of-the-guardians",
+   "declared_chapters": 28
+  },
+  {
+   "id": "dracula",
+   "title": "دراكولا",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 28
+  },
+  {
+   "id": "frankenstein",
+   "title": "فرانكنشتاين",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 28
+  },
+  {
+   "id": "btbv",
+   "title": "بوروتو: الدوامتان الزرقاوان",
+   "section": "korean_manhwa",
+   "source": "none",
+   "slug": null,
+   "declared_chapters": 27
+  },
+  {
+   "id": "war-of-the-worlds",
+   "title": "حرب العوالم",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 27
+  },
+  {
+   "id": "al-nazarat",
+   "title": "النظرات",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 27
+  },
+  {
+   "id": "sunan-al-tirmidhi",
+   "title": "سنن الترمذي",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 27
+  },
+  {
+   "id": "fx-the-cop-is-too",
+   "title": "الشرطي أقوى من اللازم",
+   "section": "korean_manhwa",
+   "source": "fareeqx",
+   "slug": "the-cop-is-too",
+   "declared_chapters": 26
+  },
+  {
+   "id": "the-odyssey",
+   "title": "الأوديسة",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 26
+  },
+  {
+   "id": "i-get-stronger-the-more-i-eat",
+   "title": "أصبح أقوى كلما أكلت أكثر",
+   "section": "korean_manhwa",
+   "source": "mangatime",
+   "slug": "i-get-stronger-the-more-i-eat",
+   "declared_chapters": 24
+  },
+  {
+   "id": "national-level-big-shots-flock-to-my-farm",
+   "title": "كبار المستوى الوطني يتدفقون إلى مزرعتي",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "national-level-big-shots-flock-to-my-farm",
+   "declared_chapters": 24
+  },
+  {
+   "id": "fx-eclipse",
+   "title": "الكسوف",
+   "section": "korean_manhwa",
+   "source": "fareeqx",
+   "slug": "eclipse",
+   "declared_chapters": 24
+  },
+  {
+   "id": "fx-mad-king",
+   "title": "الملك المجنون",
+   "section": "chinese_manhua",
+   "source": "fareeqx",
+   "slug": "mad-king",
+   "declared_chapters": 24
+  },
+  {
+   "id": "heaven-official-s-blessing",
+   "title": "بركة المسؤول السماوي",
+   "section": "chinese_manhua",
+   "source": "mangarabi",
+   "slug": "heaven-officials-blessing",
+   "declared_chapters": 22
+  },
+  {
+   "id": "fx-grand-general",
+   "title": "الجنرال الأعظم",
+   "section": "korean_manhwa",
+   "source": "fareeqx",
+   "slug": "grand-general",
+   "declared_chapters": 21
+  },
+  {
+   "id": "fx-evolution-frenzy",
+   "title": "هوس التطور",
+   "section": "chinese_manhua",
+   "source": "fareeqx",
+   "slug": "evolution-frenzy",
+   "declared_chapters": 21
+  },
+  {
+   "id": "the-art-of-war",
+   "title": "فن الحرب",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 21
+  },
+  {
+   "id": "the-picture-of-dorian-gray",
+   "title": "صورة دوريان غراي",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 21
+  },
+  {
+   "id": "please-repay-me-with-marriage",
+   "title": "سدد لي دَينك بالزواج",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "please-repay-me-with-marriage",
+   "declared_chapters": 20
+  },
+  {
+   "id": "fx-ore-wa-akutou-de-wa-arimasen",
+   "title": "لن أكون الشرير",
+   "section": "korean_manhwa",
+   "source": "fareeqx",
+   "slug": "ore-wa-akutou-de-wa-arimasen",
+   "declared_chapters": 19
+  },
+  {
+   "id": "walden",
+   "title": "والدين",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 19
+  },
+  {
+   "id": "fx-zeuseivw",
+   "title": "سيادة المهام",
+   "section": "korean_manhwa",
+   "source": "fareeqx",
+   "slug": "zeuseivw",
+   "declared_chapters": 18
+  },
+  {
+   "id": "fx-the-non-ability-fighter",
+   "title": "المقاتل بلا قدرات",
+   "section": "korean_manhwa",
+   "source": "fareeqx",
+   "slug": "the-non-ability-fighter",
+   "declared_chapters": 17
+  },
+  {
+   "id": "the-time-machine",
+   "title": "آلة الزمن",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 17
+  },
+  {
+   "id": "peter-pan",
+   "title": "بيتر بان",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 17
+  },
+  {
+   "id": "daytime-star",
+   "title": "نجمة في النهار",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "daytime-star",
+   "declared_chapters": 16
+  },
+  {
+   "id": "kalila-wa-dimna",
+   "title": "كليلة ودمنة",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 16
+  },
+  {
+   "id": "hayy-ibn-yaqzan",
+   "title": "حي بن يقظان",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 16
+  },
+  {
+   "id": "the-young-werthers-fraudulent-marriage",
+   "title": "زواج فيرتر الزائف",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "the-young-werthers-fraudulent-marriage",
+   "declared_chapters": 15
+  },
+  {
+   "id": "the-jungle-book",
+   "title": "كتاب الأدغال",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 14
+  },
+  {
+   "id": "the-prophet",
+   "title": "النبي",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 14
+  },
+  {
+   "id": "meditations",
+   "title": "التأملات",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 13
+  },
+  {
+   "id": "sunan-al-nasai",
+   "title": "سنن النسائي",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 13
+  },
+  {
+   "id": "fx-back-from-the-dead-to-build-the-strongest-guild-of-all-time",
+   "title": "عائد من الموت ليبني أقوى نقابة",
+   "section": "chinese_manhua",
+   "source": "fareeqx",
+   "slug": "back-from-the-dead-to-build-the-strongest-guild-of-all-time",
+   "declared_chapters": 12
+  },
+  {
+   "id": "sherlock-holmes-adventures",
+   "title": "مغامرات شيرلوك هولمز",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 12
+  },
+  {
+   "id": "alice-in-wonderland",
+   "title": "أليس في بلاد العجائب",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 12
+  },
+  {
+   "id": "fx-the-lord-of-the-wheel-of-destiny",
+   "title": "سيد عجلة القدر",
+   "section": "chinese_manhua",
+   "source": "fareeqx",
+   "slug": "the-lord-of-the-wheel-of-destiny",
+   "declared_chapters": 11
+  },
+  {
+   "id": "fx-algd-almharb-oalhfyd-alaalya",
+   "title": "الجد المحارب والحفيدة العليا",
+   "section": "korean_manhwa",
+   "source": "fareeqx",
+   "slug": "algd-almharb-oalhfyd-alaalya",
+   "declared_chapters": 10
+  },
+  {
+   "id": "dr-jekyll-and-mr-hyde",
+   "title": "د. جيكل ومستر هايد",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 10
+  },
+  {
+   "id": "al-bukhala",
+   "title": "البخلاء",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 10
+  },
+  {
+   "id": "fx-chrysalis",
+   "title": "الشرنقة",
+   "section": "korean_manhwa",
+   "source": "fareeqx",
+   "slug": "chrysalis",
+   "declared_chapters": 9
+  },
+  {
+   "id": "reincarnation-of-the-strongest-sword-god",
+   "title": "تجسد إله السيف الأقوى",
+   "section": "chinese_manhua",
+   "source": "manja9",
+   "slug": "reincarnation-of-the-strongest-sword-god-manhua",
+   "declared_chapters": 9
+  },
+  {
+   "id": "fx-this-account-is-ridiculous",
+   "title": "هذا الحساب سخيف",
+   "section": "chinese_manhua",
+   "source": "fareeqx",
+   "slug": "this-account-is-ridiculous",
+   "declared_chapters": 9
+  },
+  {
+   "id": "the-great-gatsby",
+   "title": "غاتسبي العظيم",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 9
+  },
+  {
+   "id": "fx-amelias-opalescent-marriage",
+   "title": "زواج أميليا المتلألئ",
+   "section": "korean_manhwa",
+   "source": "fareeqx",
+   "slug": "amelias-opalescent-marriage",
+   "declared_chapters": 8
+  },
+  {
+   "id": "fx-piece-maker-of-flame",
+   "title": "صانع قطع اللهب",
+   "section": "korean_manhwa",
+   "source": "fareeqx",
+   "slug": "piece-maker-of-flame",
+   "declared_chapters": 8
+  },
+  {
+   "id": "fx-asura-gate",
+   "title": "بوابة أسورا",
+   "section": "korean_manhwa",
+   "source": "fareeqx",
+   "slug": "asura-gate",
+   "declared_chapters": 8
+  },
+  {
+   "id": "riyad-al-salihin",
+   "title": "رياض الصالحين",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 8
+  },
+  {
+   "id": "al-tabaqat-al-kubra",
+   "title": "الطبقات الكبرى",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 8
+  },
+  {
+   "id": "the-spark-in-your-eyes",
+   "title": "الشرارة في عينيك",
+   "section": "korean_manhwa",
+   "source": "mangatime",
+   "slug": "the-spark-in-your-eyes",
+   "declared_chapters": 7
+  },
+  {
+   "id": "fx-black-death",
+   "title": "الموت الأسود",
+   "section": "korean_manhwa",
+   "source": "fareeqx",
+   "slug": "black-death",
+   "declared_chapters": 7
+  },
+  {
+   "id": "fx-voidman",
+   "title": "رجل الفراغ",
+   "section": "korean_manhwa",
+   "source": "fareeqx",
+   "slug": "voidman",
+   "declared_chapters": 7
+  },
+  {
+   "id": "wafayat-al-ayan",
+   "title": "وفيات الأعيان",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 7
+  },
+  {
+   "id": "the-devil-never-cries",
+   "title": "الشيطان لا يبكي أبدا",
+   "section": "chinese_manhua",
+   "source": "mangatime",
+   "slug": "the-devil-never-cries",
+   "declared_chapters": 6
+  },
+  {
+   "id": "the-divine-ring-descends-the-strongest-otherworld",
+   "title": "ينزل الخاتم الإلهي: أقوى عالم آخر",
+   "section": "chinese_manhua",
+   "source": "mangatime",
+   "slug": "divine-ring-descends-the-strongest-in-another-world",
+   "declared_chapters": 6
+  },
+  {
+   "id": "fx-im-the-big-shot-in-another-world",
+   "title": "أنا الزعيم في عالم آخر",
+   "section": "chinese_manhua",
+   "source": "fareeqx",
+   "slug": "im-the-big-shot-in-another-world",
+   "declared_chapters": 6
+  },
+  {
+   "id": "the-republic",
+   "title": "الجمهورية",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 6
+  },
+  {
+   "id": "tafsir-ibn-kathir",
+   "title": "تفسير ابن كثير",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 6
+  },
+  {
+   "id": "the-king-s-avatar",
+   "title": "أفاتار الملك",
+   "section": "chinese_manhua",
+   "source": "mangatime",
+   "slug": "the-kings-avatar",
+   "declared_chapters": 4
+  },
+  {
+   "id": "the-yellow-wallpaper",
+   "title": "ورق الحائط الأصفر",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 4
+  },
+  {
+   "id": "alf-layla-wa-layla",
+   "title": "ألف ليلة وليلة",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 4
+  },
+  {
+   "id": "i-was-reincarnated-as-the-villainesss-sister",
+   "title": "تجسدت من جديد كأخت الشريرة",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "i-was-reincarnated-as-the-villainesss-sister",
+   "declared_chapters": 3
+  },
+  {
+   "id": "fx-mangems-cash-magician",
+   "title": "المنفق الكبير في لعبة مكسورة",
+   "section": "korean_manhwa",
+   "source": "fareeqx",
+   "slug": "mangems-cash-magician",
+   "declared_chapters": 3
+  },
+  {
+   "id": "fx-zombie-funeral-services",
+   "title": "خدمات جنازات الزومبي",
+   "section": "korean_manhwa",
+   "source": "fareeqx",
+   "slug": "zombie-funeral-services",
+   "declared_chapters": 3
+  },
+  {
+   "id": "fx-divine-delivery",
+   "title": "التوصيل الإلهي",
+   "section": "korean_manhwa",
+   "source": "fareeqx",
+   "slug": "divine-delivery",
+   "declared_chapters": 3
+  },
+  {
+   "id": "fx-the-legend-of-the-twin-dragons",
+   "title": "أسطورة التنينين",
+   "section": "chinese_manhua",
+   "source": "fareeqx",
+   "slug": "the-legend-of-the-twin-dragons",
+   "declared_chapters": 3
+  },
+  {
+   "id": "heart-of-darkness",
+   "title": "قلب الظلمات",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 3
+  },
+  {
+   "id": "a-dolls-house",
+   "title": "بيت الدمية",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 3
+  },
+  {
+   "id": "risalat-al-ghufran",
+   "title": "رسالة الغفران",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 3
+  },
+  {
+   "id": "nahj-al-balagha",
+   "title": "نهج البلاغة",
+   "section": "books",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": 3
+  },
+  {
+   "id": "fx-a-blank-slate-regression-for-the-idol-that-lost-his-original-mindset",
+   "title": "عودة صفحة بيضاء لنجم فقد عقله",
+   "section": "korean_manhwa",
+   "source": "fareeqx",
+   "slug": "a-blank-slate-regression-for-the-idol-that-lost-his-original-mindset",
+   "declared_chapters": 2
+  },
+  {
+   "id": "fx-tale-of-the-snakes-cultivation",
+   "title": "حكاية تدريب الأفعى",
+   "section": "chinese_manhua",
+   "source": "fareeqx",
+   "slug": "tale-of-the-snakes-cultivation",
+   "declared_chapters": 2
+  },
+  {
+   "id": "fx-zhan-shen",
+   "title": "ژان شِن",
+   "section": "chinese_manhua",
+   "source": "fareeqx",
+   "slug": "zhan-shen",
+   "declared_chapters": 2
+  },
+  {
+   "id": "youngest-on-top",
+   "title": "الأصغر في القمة",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "youngest-on-top",
+   "declared_chapters": 1
+  },
+  {
+   "id": "fx-how-to-live-as-an-unlicensed-healer",
+   "title": "كيف تعيش كمعالج غير مرخّص",
+   "section": "korean_manhwa",
+   "source": "fareeqx",
+   "slug": "how-to-live-as-an-unlicensed-healer",
+   "declared_chapters": 1
+  },
+  {
+   "id": "i-have-999-types-of-supernatural-powers",
+   "title": "لدي 999 نوعا من القوى الخارقة للطبيعة",
+   "section": "chinese_manhua",
+   "source": "mangatime",
+   "slug": "999",
+   "declared_chapters": 1
+  },
+  {
+   "id": "fx-apex-gamer-returns",
+   "title": "عودة لاعب القمة",
+   "section": "chinese_manhua",
+   "source": "fareeqx",
+   "slug": "apex-gamer-returns",
+   "declared_chapters": 1
+  },
+  {
+   "id": "fx-dragonheart-the-last-sorcerer",
+   "title": "قلب التنين: آخر السحرة",
+   "section": "chinese_manhua",
+   "source": "fareeqx",
+   "slug": "dragonheart-the-last-sorcerer",
+   "declared_chapters": 1
+  },
+  {
+   "id": "reverend-insanity-novel",
+   "title": "القس المجنون",
+   "section": "novels",
+   "source": "novel-source",
+   "slug": null,
+   "declared_chapters": null
+  }
+ ],
+ "behind": [
+  {
+   "id": "apotheosis",
+   "title": "التمجيد",
+   "section": "chinese_manhua",
+   "source": "mangatime",
+   "slug": "apotheosis",
+   "declared_chapters": 1294,
+   "ours_latest": 1293,
+   "gap": 1
+  },
+  {
+   "id": "king-of-martial-arts",
+   "title": "ملك الفنون القتالية",
+   "section": "chinese_manhua",
+   "source": "mangatime",
+   "slug": "king-of-martial-arts",
+   "declared_chapters": 930,
+   "ours_latest": 394,
+   "gap": 536
+  },
+  {
+   "id": "against-the-gods",
+   "title": "ضد الآلهة",
+   "section": "chinese_manhua",
+   "source": "static",
+   "slug": null,
+   "declared_chapters": 697,
+   "ours_latest": 484,
+   "gap": 213
+  },
+  {
+   "id": "eternal-supreme",
+   "title": "الأسمى الأبدي",
+   "section": "chinese_manhua",
+   "source": "static",
+   "slug": null,
+   "declared_chapters": 592,
+   "ours_latest": 590,
+   "gap": 2
+  },
+  {
+   "id": "my-disciples-are-all-villains",
+   "title": "تلاميذي جميعهم أشرار",
+   "section": "chinese_manhua",
+   "source": "manja9",
+   "slug": "my-disciples-are-all-villains",
+   "declared_chapters": 581,
+   "ours_latest": 572,
+   "gap": 9
+  },
+  {
+   "id": "all-hail-the-sect-leader",
+   "title": "كل التحية لزعيم الطائفة",
+   "section": "chinese_manhua",
+   "source": "manja9",
+   "slug": "all-hail-the-sect-leader",
+   "declared_chapters": 577,
+   "ours_latest": 570,
+   "gap": 7
+  },
+  {
+   "id": "tales-of-demons-and-gods",
+   "title": "حكايات الشياطين والآلهة",
+   "section": "chinese_manhua",
+   "source": "mangarabi",
+   "slug": "tales-of-demons-and-gods",
+   "declared_chapters": 542,
+   "ours_latest": 540,
+   "gap": 2
+  },
+  {
+   "id": "eleceed",
+   "title": "إيليكيد",
+   "section": "korean_manhwa",
+   "source": "mangarabi",
+   "slug": "eleceed",
+   "declared_chapters": 432,
+   "ours_latest": 431,
+   "gap": 1
+  },
+  {
+   "id": "i-am-the-fated-villain",
+   "title": "أنا الشرير المقدر",
+   "section": "chinese_manhua",
+   "source": "manja9",
+   "slug": "i-am-the-fated-villain",
+   "declared_chapters": 378,
+   "ours_latest": 377,
+   "gap": 1
+  },
+  {
+   "id": "anime:overgeared",
+   "title": "أوفِرجيرد",
+   "section": "anime",
+   "source": "mangarabi",
+   "slug": "overgeared",
+   "declared_chapters": 353,
+   "ours_latest": 351,
+   "gap": 2
+  },
+  {
+   "id": "a-returner-s-magic-should-be-special",
+   "title": "يجب أن يكون سحر العائد خاصًا",
+   "section": "korean_manhwa",
+   "source": "mangatime",
+   "slug": "a-returners-magic-should-be-special",
+   "declared_chapters": 269,
+   "ours_latest": 268,
+   "gap": 1
+  },
+  {
+   "id": "soul-land-3-legend-of-the-dragon-king",
+   "title": "أرض الروح 3: أسطورة ملك التنين",
+   "section": "chinese_manhua",
+   "source": "manja9",
+   "slug": "douluo-dalu-3-the-legend-of-the-dragon-king",
+   "declared_chapters": 248,
+   "ours_latest": 244,
+   "gap": 4
+  },
+  {
+   "id": "absolute-sword-sense",
+   "title": "حس السيف المطلق",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "xqnzna",
+   "declared_chapters": 213,
+   "ours_latest": 212,
+   "gap": 1
+  },
+  {
+   "id": "she-may-not-be-cute",
+   "title": "قد لا تكون لطيفة",
+   "section": "chinese_manhua",
+   "source": "mangatime",
+   "slug": "ta",
+   "declared_chapters": 213,
+   "ours_latest": 212,
+   "gap": 1
+  },
+  {
+   "id": "the-return-of-the-disaster-class-hero",
+   "title": "عودة بطل فئة الكوارث",
+   "section": "korean_manhwa",
+   "source": "mangatime",
+   "slug": "return-of-the-disaster-class-hero",
+   "declared_chapters": 203,
+   "ours_latest": 201,
+   "gap": 2
+  },
+  {
+   "id": "chronicles-of-the-demon-faction",
+   "title": "سجلات فصيل الشيطان",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "chronicles-of-the-demon-faction",
+   "declared_chapters": 202,
+   "ours_latest": 201,
+   "gap": 1
+  },
+  {
+   "id": "solo-leveling",
+   "title": "الارتقاء الفردي",
+   "section": "korean_manhwa",
+   "source": "mangarabi",
+   "slug": "solo-leveling",
+   "declared_chapters": 201,
+   "ours_latest": 200,
+   "gap": 1
+  },
+  {
+   "id": "im-really-not-the-devils-lackey",
+   "title": "أنا حقًا لست خادمًا للشيطان",
+   "section": "chinese_manhua",
+   "source": "mangatime",
+   "slug": "im-really-not-the-devils-lackey",
+   "declared_chapters": 197,
+   "ours_latest": 195,
+   "gap": 2
+  },
+  {
+   "id": "fx-tang-yin-in-another-world",
+   "title": "تانغ ين في عالم آخر",
+   "section": "chinese_manhua",
+   "source": "fareeqx",
+   "slug": "tang-yin-in-another-world",
+   "declared_chapters": 185,
+   "ours_latest": 161,
+   "gap": 24
+  },
+  {
+   "id": "the-hero-returns",
+   "title": "عودة البطل",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "the-hero-returns",
+   "declared_chapters": 184,
+   "ours_latest": 168,
+   "gap": 16
+  },
+  {
+   "id": "descent-of-the-demon-master",
+   "title": "نزول سيد الشيطان",
+   "section": "korean_manhwa",
+   "source": "mangatime",
+   "slug": "the-descent-of-the-demonic-master",
+   "declared_chapters": 164,
+   "ours_latest": 163,
+   "gap": 1
+  },
+  {
+   "id": "i-am-the-real-one",
+   "title": "أنا الحقيقي",
+   "section": "korean_manhwa",
+   "source": "mangatime",
+   "slug": "i-am-the-real-one",
+   "declared_chapters": 162,
+   "ours_latest": 160,
+   "gap": 2
+  },
+  {
+   "id": "doctor-elise-the-royal-lady-with-the-lamp",
+   "title": "دكتور إليز: السيدة الملكية مع المصباح",
+   "section": "korean_manhwa",
+   "source": "mangatime",
+   "slug": "doctor-elise-the-royal-lady-with-the-lamp",
+   "declared_chapters": 158,
+   "ours_latest": 156,
+   "gap": 2
+  },
+  {
+   "id": "kill-the-hero",
+   "title": "اقتل البطل",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "kill-the-hero",
+   "declared_chapters": 152,
+   "ours_latest": 141,
+   "gap": 11
+  },
+  {
+   "id": "sweet-home",
+   "title": "بيتي الحلو",
+   "section": "korean_manhwa",
+   "source": "mangarabi",
+   "slug": "sweet-home",
+   "declared_chapters": 140,
+   "ours_latest": 122,
+   "gap": 18
+  },
+  {
+   "id": "the-extras-academy-survival-guide",
+   "title": "دليل البقاء لأكاديمية إكسترا",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "the-extra-s-academy-survival-guide",
+   "declared_chapters": 137,
+   "ours_latest": 136,
+   "gap": 1
+  },
+  {
+   "id": "absolute-regression",
+   "title": "الانحدار المطلق",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "absolute-regression",
+   "declared_chapters": 133,
+   "ours_latest": 131,
+   "gap": 2
+  },
+  {
+   "id": "myst-might-mayhem",
+   "title": "الغموض، القوة، الفوضى",
+   "section": "korean_manhwa",
+   "source": "manja9",
+   "slug": "myst-might-mayhem",
+   "declared_chapters": 130,
+   "ours_latest": 128,
+   "gap": 2
+  },
+  {
+   "id": "my-in-laws-are-obsessed-with-me",
+   "title": "أهل زوجي مهووسون بي",
+   "section": "korean_manhwa",
+   "source": "mangatime",
+   "slug": "my-in-laws-are-obsessed-with-me",
+   "declared_chapters": 130,
+   "ours_latest": 128,
+   "gap": 2
+  },
+  {
+   "id": "doom-breaker",
+   "title": "كاسر الهلاك",
+   "section": "korean_manhwa",
+   "source": "mangatime",
+   "slug": "doom-breaker",
+   "declared_chapters": 113,
+   "ours_latest": 112,
+   "gap": 1
+  },
+  {
+   "id": "fx-the-last-hero-i-am-picking-up-attributes-and-items-in-last-days",
+   "title": "البطل الأخير: أجمع السمات والأدوات في الأيام الأخيرة",
+   "section": "chinese_manhua",
+   "source": "fareeqx",
+   "slug": "the-last-hero-i-am-picking-up-attributes-and-items-in-last-days",
+   "declared_chapters": 52,
+   "ours_latest": 51,
+   "gap": 1
+  }
+ ]
+}
