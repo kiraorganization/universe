@@ -145,3 +145,22 @@ export const saveProgress = (row: { work_id: string; kind: string; chapter_no?: 
     headers: { 'x-visitor-id': visitorId(), 'content-type': 'application/json' },
     body: JSON.stringify({ position: 0, ...row }),
   });
+
+/**
+ * The artwork as a URL this app can actually fetch.
+ *
+ * A section file names some covers relative to the site ("covers/x.jpg"), and
+ * those only resolve on the site's own origin, so they are resolved against it
+ * here. The site's own placeholder is not artwork for a particular work, so it
+ * is dropped and the card falls back to the work's initial.
+ */
+const SITE_BASE = 'https://kiraorganization.github.io/universe/';
+
+export function coverUrl(cover: string | null | undefined): string | null {
+  const value = (cover ?? '').trim();
+  if (!value) return null;
+  if (/placeholder\.(png|jpe?g|webp)$/i.test(value)) return null;
+  if (/^https?:\/\//i.test(value)) return value;
+  if (value.startsWith('//')) return `https:${value}`;
+  return `${SITE_BASE}${value.replace(/^\/+/, '')}`;
+}
