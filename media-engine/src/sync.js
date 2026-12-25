@@ -179,8 +179,15 @@ async function jobEpisodes(env, jobId, net) {
         body = await kitsuGet(net, body.links.next);
         list.push(...(body.data || []));
       }
-      episodes += await writeEpisodes(env, work, list, work.episodes_count);
+      const added = await writeEpisodes(env, work, list, work.episodes_count);
+      episodes += added;
       await env.DB.prepare("UPDATE works SET episodes_source = 'kitsu' WHERE id = ?").bind(work.id).run();
+      if (added === 0) {
+        // The source has no more episodes than we already hold; stop revisiting it.
+        await env.DB.prepare(
+          'UPDATE works SET episodes_count = (SELECT COUNT(*) FROM episodes e WHERE e.work_id = ?) WHERE id = ?'
+        ).bind(work.id, work.id).run();
+      }
       processed++;
     } catch (e) {
       failed++;
