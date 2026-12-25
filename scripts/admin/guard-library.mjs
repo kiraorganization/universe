@@ -89,8 +89,32 @@ const count = (value) => {
   return Number.isFinite(n) ? n : 0;
 };
 
+/** Works whose chapter count a verified command may lower (`count_verified: true`). */
+function excusedCounts() {
+  const excused = new Set();
+  const raw = process.env.ADMIN_COMMAND || '';
+  if (!raw) return excused;
+  let command;
+  try {
+    command = JSON.parse(raw);
+  } catch {
+    return excused;
+  }
+  const walk = (node) => {
+    if (!node || typeof node !== 'object') return;
+    if (Array.isArray(node)) return node.forEach(walk);
+    const payload = node.payload || node.data || {};
+    if (payload.count_verified === true && payload.id) excused.add(String(payload.id));
+    if (Array.isArray(payload.commands)) payload.commands.forEach(walk);
+    if (Array.isArray(node.commands)) node.commands.forEach(walk);
+  };
+  walk(command);
+  return excused;
+}
+
 const problems = [];
 const excused = excusedKeys();
+const countExcused = excusedCounts();
 const report = (file, key, field, from, to) => problems.push({ file, key, field, from, to });
 
 /* ---------------------------------------------------------------- library rows */
@@ -125,7 +149,7 @@ for (const section of SECTIONS) {
 
     const oldChapters = count(oldRow?.chapters);
     const newChapters = count(newRow?.chapters);
-    if (newChapters < oldChapters) report(path, id, 'chapters', oldChapters, newChapters);
+    if (newChapters < oldChapters && !countExcused.has(id)) report(path, id, 'chapters', oldChapters, newChapters);
 
     const oldDescription = oldRow?.description_arabic;
     const newDescription = newRow?.description_arabic;
