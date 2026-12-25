@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T17:52:45+02:00",
+ "generated_at": "2026-12-25T17:53:31+02:00",
  "what": "Works whose page or chapter failed to open, so the source team can re-link them.",
  "fields": [
   "work_id",
@@ -10,9 +10,21 @@
  "items": [
   {
    "work_id": "honey-why-cant-we-get-a-divorce",
-   "source": "manja9",
-   "error": "HTTP 308 on /manhua/<slug> and /manhwa/<slug> and /read/<slug>/1 - source page redirects, no chapter served",
-   "at": "2026-12-25T17:52:45+02:00"
+   "source": "m9",
+   "error": "HTTP 308 on /manhua/<slug>, /manhwa/<slug> and /read/<slug>/1 - the source page redirects and serves no chapter",
+   "at": "2026-12-25T17:53:31+02:00"
+  },
+  {
+   "work_id": "return-of-the-mount-hua-sect",
+   "source": "st",
+   "error": "hosted page 404: https://kiraorganization.github.io/... first page of chapter 188 (pages map in chapters.json points at missing files)",
+   "at": "2026-12-25T17:53:31+02:00"
+  },
+  {
+   "work_id": "the-beginning-after-the-end",
+   "source": "st",
+   "error": "hosted page 404: first page of chapter 255 (pages map in chapters.json points at missing files)",
+   "at": "2026-12-25T17:53:31+02:00"
   }
  ]
 }
