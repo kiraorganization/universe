@@ -231,6 +231,14 @@ const COMMANDS = {
     }
     const warning = nextSlug === id ? 'slug equals the work id: the source answers 404 unless the work really is keyed by its id' : null;
     const base = { mr: 'https://mangarabi.com', m9: 'https://man9a.net', mt: 'https://mangatime.org', rq: 'https://riwaqmanhwa.com', fx: 'https://fareeqx.com' }[kind] || '';
+    // Optional explicit base for the chapters.json entry (mangatime series urls, for example).
+    // Anything that is not a plain http(s) url is refused instead of written.
+    const requestedBase = payload.base === undefined || payload.base === null || payload.base === ''
+      ? ''
+      : String(payload.base).trim();
+    if (requestedBase && !/^https?:\/\/[^\s]+$/i.test(requestedBase)) {
+      throw new Error(`base "${requestedBase}" is not an http(s) url`);
+    }
     const read_source = { kind, slug: nextSlug, chapter: Number(chapter || previous.chapter || 1) };
     const nextRow = { ...row, read_source };
     if (payload.source_url) nextRow.source_url = String(payload.source_url);
@@ -258,7 +266,7 @@ const COMMANDS = {
         ...entry,
         source: kind,
         slug: nextSlug,
-        base: entry.base || base,
+        base: requestedBase || entry.base || base,
         chapters: numbers.length ? numbers : entry.chapters || [],
         slugs: { ...(entry.slugs || {}), [kind]: nextSlug },
       };
@@ -272,7 +280,7 @@ const COMMANDS = {
         source: kind,
         slug: nextSlug,
         kind: section.includes('manhua') ? 'manhua' : 'manhwa',
-        base,
+        base: requestedBase || base,
         chapters: [],
         slugs: { [kind]: nextSlug },
       };
