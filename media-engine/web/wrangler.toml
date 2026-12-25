@@ -1,0 +1,11 @@
+# The preview site: the engine area, served as static assets from its own Worker.
+# Nothing here touches the site's own host, its repository branch, or the API worker.
+name = "kira-media-web"
+compatibility_date = "2025-12-01"
+
+workers_dev = true
+
+[assets]
+directory = "./.build/dist"
+# The app is hash-routed, so every deep link is the same index.html.
+not_found_handling = "single-page-application"
