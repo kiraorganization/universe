@@ -2,6 +2,8 @@
 // Read-only public endpoints over D1, plus progress/favorites and an admin surface.
 // Nothing here writes to the site's JSON files; D1 is the only store.
 
+import { runDueJobs } from './sync.js';
+
 const JSON_HEADERS = { 'content-type': 'application/json; charset=utf-8' };
 const CORS = {
   'access-control-allow-origin': '*',
@@ -313,7 +315,47 @@ async function adminOverview(env, req) {
 
 // ---- router ---------------------------------------------------------------
 
+async function adminSync(env, req, url) {
+  const s = await requireAdmin(env, req);
+  if (!s) return err(401, 'unauthorized', 'admin session required');
+  const action = url.pathname.split('/').pop();
+
+  if (action === 'run' && req.method === 'POST') {
+    const body = await req.json().catch(() => ({}));
+    const allowed = ['metadata', 'episodes', 'covers', 'availability', 'series'];
+    const kind = body?.kind;
+    if (kind && !allowed.includes(kind)) return err(400, 'bad_request', `kind must be one of ${allowed.join(', ')}`);
+    const result = await runDueJobs(env, kind || null, true);
+    return json({ ok: true, ...result });
+  }
+  if (action === 'pause' && req.method === 'POST') {
+    await env.DB.prepare("INSERT INTO sync_jobs (id, kind, status) VALUES (?, 'manual', 'paused')").bind(crypto.randomUUID()).run();
+    return json({ ok: true, paused: true });
+  }
+  if (action === 'resume' && req.method === 'POST') {
+    await env.DB.prepare("DELETE FROM sync_jobs WHERE status = 'paused'").run();
+    return json({ ok: true, paused: false });
+  }
+  if (action === 'jobs') {
+    const { results } = await env.DB.prepare(
+      'SELECT id, kind, status, started_at, finished_at, processed, failed, error FROM sync_jobs ORDER BY created_at DESC LIMIT 30'
+    ).all();
+    return json({ ok: true, jobs: results });
+  }
+  if (action === 'logs') {
+    const { results } = await env.DB.prepare(
+      'SELECT ts, level, source_id, work_id, message FROM sync_logs ORDER BY id DESC LIMIT 100'
+    ).all();
+    return json({ ok: true, logs: results });
+  }
+  return err(404, 'not_found', 'unknown sync action');
+}
+
 export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(runDueJobs(env));
+  },
+
   async fetch(req, env) {
     const url = new URL(req.url);
     const p = url.pathname.replace(/\/+$/, '') || '/';
@@ -330,6 +372,7 @@ export default {
       if (p === '/v1/favorites') return favorites(env, req);
       if (p === '/v1/admin/login' && req.method === 'POST') return adminLogin(env, req);
       if (p === '/v1/admin/overview') return adminOverview(env, req);
+      if (p.startsWith('/v1/admin/sync/')) return adminSync(env, req, url);
       if (p === '/v1/identity/resolve' && req.method === 'POST') {
         return identityResolve(env, await req.json().catch(() => null));
       }

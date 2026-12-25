@@ -70,6 +70,20 @@ linked in `work_relations` (`adaptation` / `edition`).
 
 CORS is open to any origin; there are no secrets in the client.
 
+## Sync (phase 2)
+
+One cron every 6 hours (`0 */6 * * *`) decides which job kinds are due: episodes every 6h,
+metadata/covers/availability every 24h. Each run has a hard request budget (14 for cron,
+60 for a manual run), jobs are locked in `sync_jobs`, stale locks clear after 10 minutes,
+and every failure is written to `sync_logs`. A failing source never stops the other jobs.
+
+- Episodes come from Kitsu (`/mappings?include=item` maps the MAL id, then
+  `/anime/{id}/episodes`). AniList answers outside Cloudflare but returns 403 to a Worker,
+  so the AniList id -> MAL id map is filled once by `scripts/fill-mal-ids.mjs`.
+- Episodes are written incrementally: a work short of its episode count is revisited and
+  continues from the last page it reached.
+- TV series use TVMaze; the job is dormant until the `series` section has rows.
+
 ## Video
 
 No video is hosted or scraped. `media_sources_video` holds only URLs an admin registers and

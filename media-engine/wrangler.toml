@@ -12,3 +12,6 @@ database_id = "88521283-6961-42c3-96af-7bcd5d76bfbc"
 [vars]
 ENVIRONMENT = "production"
 CACHE_TTL = "300"
+
+[triggers]
+crons = ["0 */6 * * *"]

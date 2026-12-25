@@ -1,0 +1,318 @@
+// Phase 2 — synchronisation. One cron every 6 hours decides which job kinds are due.
+// Request budget is hard-capped per run; every job is locked in D1 and logged, and a
+// failing source never stops the others.
+//
+// Source note: AniList answers my machine but returns 403 to a Cloudflare Worker, so the
+// Worker uses Kitsu (free, no key) for episodes and metadata, and the AniList id -> MAL id
+// mapping is filled once from outside the Worker (scripts/fill-mal-ids.mjs).
+
+const KITSU = 'https://kitsu.io/api/edge';
+const TVMAZE = 'https://api.tvmaze.com';
+
+const CADENCE_HOURS = { metadata: 24, episodes: 6, covers: 24, availability: 24 };
+const BATCH = { metadata: 10, episodes: 15, covers: 20, availability: 20 };
+
+const REQUEST_BUDGET = 14;
+const MANUAL_BUDGET = 60;
+
+const nowIso = () => new Date().toISOString();
+const hoursAgo = (h) => new Date(Date.now() - h * 3600 * 1000).toISOString();
+
+export async function log(env, level, message, extra = {}) {
+  await env.DB.prepare(
+    'INSERT INTO sync_logs (job_id, level, source_id, work_id, message) VALUES (?,?,?,?,?)'
+  ).bind(extra.job_id ?? null, level, extra.source_id ?? null, extra.work_id ?? null, String(message).slice(0, 900)).run();
+}
+
+function budget(limit = REQUEST_BUDGET) {
+  let used = 0;
+  return {
+    async fetch(url, init) {
+      if (used >= limit) throw new Error('request budget reached');
+      used++;
+      return fetch(url, init);
+    },
+    get used() { return used; },
+  };
+}
+
+async function dueKinds(env) {
+  const due = [];
+  for (const [kind, hours] of Object.entries(CADENCE_HOURS)) {
+    const last = await env.DB.prepare(
+      "SELECT finished_at FROM sync_jobs WHERE kind = ? AND status = 'done' ORDER BY finished_at DESC LIMIT 1"
+    ).bind(kind).first();
+    if (!last?.finished_at || last.finished_at < hoursAgo(hours)) due.push(kind);
+  }
+  return due;
+}
+
+async function releaseStaleLocks(env) {
+  await env.DB.prepare(
+    "UPDATE sync_jobs SET status = 'failed', error = 'stale lock released' WHERE status = 'running' AND started_at < ?"
+  ).bind(hoursAgo(1 / 6)).run();
+}
+
+async function acquire(env, kind) {
+  const running = await env.DB.prepare("SELECT id FROM sync_jobs WHERE status = 'running' LIMIT 1").first();
+  if (running) return null;
+  const id = crypto.randomUUID();
+  await env.DB.prepare("INSERT INTO sync_jobs (id, kind, status, started_at) VALUES (?, ?, 'running', ?)")
+    .bind(id, kind, nowIso()).run();
+  return id;
+}
+
+async function finish(env, id, processed, failed, error = null) {
+  await env.DB.prepare(
+    'UPDATE sync_jobs SET status = ?, finished_at = ?, processed = ?, failed = ?, error = ? WHERE id = ?'
+  ).bind(error ? 'failed' : 'done', nowIso(), processed, failed, error, id).run();
+}
+
+async function kitsuGet(net, path) {
+  const res = await net.fetch(path.startsWith('http') ? path : `${KITSU}${path}`, {
+    headers: { accept: 'application/vnd.api+json' },
+  });
+  if (res.status === 429) throw new Error('kitsu rate limited');
+  if (!res.ok) throw new Error(`kitsu ${res.status}`);
+  return res.json();
+}
+
+async function kitsuIdFor(net, malId) {
+  const body = await kitsuGet(
+    net,
+    `/mappings?filter[externalSite]=myanimelist%2Fanime&filter[externalId]=${malId}&include=item&page[limit]=1`
+  );
+  const item = body.included?.find((i) => i.type === 'anime');
+  return item?.id ?? null;
+}
+
+const normTitle = (v) =>
+  String(v || '')
+    .toLowerCase()
+    .normalize('NFKC')
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+
+// Only an exact title match (after normalisation) is accepted; anything looser is logged and skipped.
+async function kitsuIdByTitle(net, title) {
+  const want = normTitle(title);
+  if (want.length < 4) return null;
+  const body = await kitsuGet(net, `/anime?filter[text]=${encodeURIComponent(title)}&page[limit]=5`);
+  for (const item of body.data || []) {
+    const a = item.attributes || {};
+    const cands = [a.canonicalTitle, a.titles?.en, a.titles?.en_jp, a.titles?.ja_jp].filter(Boolean).map(normTitle);
+    if (cands.includes(want)) return { id: item.id, matched: a.canonicalTitle };
+  }
+  return null;
+}
+
+async function writeEpisodes(env, work, list, totalCount) {
+  const seasonId = `${work.id}:s1`;
+  const byNumber = new Map();
+  for (const ep of list) {
+    const attrs = ep.attributes || {};
+    const n = Number(attrs.number);
+    if (!Number.isFinite(n) || n <= 0) continue;
+    byNumber.set(n, {
+      title: attrs.canonicalTitle || null,
+      air: attrs.airdate || null,
+      length: attrs.length || null,
+      thumb: attrs.thumbnail?.original || null,
+    });
+  }
+  const total = Math.max(totalCount || 0, ...[...byNumber.keys()], 0);
+  if (!total) return 0;
+
+  await env.DB.prepare('INSERT OR REPLACE INTO seasons (id, work_id, number, title, episodes_count) VALUES (?,?,?,?,?)')
+    .bind(seasonId, work.id, 1, null, total).run();
+
+  let written = 0;
+  for (const [n, ep] of byNumber) {
+    await env.DB.prepare(
+      'INSERT OR REPLACE INTO episodes (id, work_id, season_id, number, title, air_date, duration, thumb_url) VALUES (?,?,?,?,?,?,?,?)'
+    ).bind(`${work.id}:${n}`, work.id, seasonId, n, ep.title ?? null, ep.air ?? null, ep.length ?? null, ep.thumb ?? null).run();
+    written++;
+  }
+  await env.DB.prepare('UPDATE works SET episodes_count = ?, updated_at = ? WHERE id = ?').bind(total, nowIso(), work.id).run();
+  return written;
+}
+
+async function jobEpisodes(env, jobId, net) {
+  const { results } = await env.DB.prepare(
+    `SELECT w.id, w.mal_id, w.kitsu_id, w.episodes_count, w.title_en, w.title_ar,
+            (SELECT COUNT(*) FROM episodes e WHERE e.work_id = w.id) AS have,
+            (SELECT COALESCE(MAX(number), 0) FROM episodes e WHERE e.work_id = w.id) AS max_no
+     FROM works w
+     WHERE w.section = 'anime' AND w.mal_id IS NOT NULL
+       AND (SELECT COUNT(*) FROM episodes e WHERE e.work_id = w.id) < COALESCE(w.episodes_count, 0)
+     ORDER BY have ASC, w.updated_at ASC LIMIT ?`
+  ).bind(BATCH.episodes).all();
+  if (!results.length) return { processed: 0, failed: 0, episodes: 0 };
+
+  let processed = 0;
+  let failed = 0;
+  let episodes = 0;
+  for (const work of results) {
+    try {
+      let kitsu = work.kitsu_id;
+      if (!kitsu) {
+        kitsu = await kitsuIdFor(net, work.mal_id);
+        if (kitsu) {
+          await env.DB.prepare('UPDATE works SET kitsu_id = ? WHERE id = ?').bind(String(kitsu), work.id).run();
+        } else {
+          const byTitle = await kitsuIdByTitle(net, work.title_en || work.title_ar);
+          if (!byTitle) throw new Error('no kitsu mapping');
+          kitsu = byTitle.id;
+          await env.DB.prepare('UPDATE works SET kitsu_id = ? WHERE id = ?').bind(String(kitsu), work.id).run();
+          await log(env, 'warn', `title match: ${work.id} = kitsu ${kitsu} (${byTitle.matched})`, { job_id: jobId, work_id: work.id, source_id: 'kitsu' });
+        }
+      }
+      const offset = Math.floor((work.max_no || 0) / 20) * 20;
+      let body = await kitsuGet(net, `/anime/${kitsu}/episodes?page[limit]=20&page[offset]=${offset}`);
+      const list = [...(body.data || [])];
+      for (let page = 0; page < 2 && body.links?.next; page++) {
+        body = await kitsuGet(net, body.links.next);
+        list.push(...(body.data || []));
+      }
+      episodes += await writeEpisodes(env, work, list, work.episodes_count);
+      processed++;
+    } catch (e) {
+      failed++;
+      await log(env, 'error', `episodes for ${work.id}: ${String(e.message).slice(0, 120)}`, { job_id: jobId, work_id: work.id, source_id: 'kitsu' });
+    }
+  }
+  await log(env, 'info', `episodes: ${processed} works, ${episodes} episodes, ${failed} failed`, { job_id: jobId, source_id: 'kitsu' });
+  return { processed, failed, episodes };
+}
+
+async function jobMetadata(env, jobId, net) {
+  const { results } = await env.DB.prepare(
+    "SELECT id, kitsu_id FROM works WHERE section = 'anime' AND kitsu_id IS NOT NULL ORDER BY updated_at ASC LIMIT ?"
+  ).bind(BATCH.metadata).all();
+  let processed = 0;
+  let failed = 0;
+  for (const work of results) {
+    try {
+      const body = await kitsuGet(net, `/anime/${work.kitsu_id}`);
+      const a = body.data?.attributes || {};
+      const poster = a.posterImage?.large || a.posterImage?.original || null;
+      const rating = a.averageRating ? Number(a.averageRating) / 10 : null;
+      await env.DB.prepare(
+        `UPDATE works SET rating = COALESCE(?, rating), cover_url = COALESCE(?, cover_url),
+          status = COALESCE(?, status), updated_at = ? WHERE id = ?`
+      ).bind(rating, poster, a.status || null, nowIso(), work.id).run();
+      processed++;
+    } catch (e) {
+      failed++;
+      await log(env, 'error', `metadata for ${work.id}: ${String(e.message).slice(0, 120)}`, { job_id: jobId, work_id: work.id, source_id: 'kitsu' });
+    }
+  }
+  await log(env, 'info', `metadata: ${processed} works, ${failed} failed`, { job_id: jobId, source_id: 'kitsu' });
+  return { processed, failed };
+}
+
+async function jobCovers(env, jobId, net) {
+  const { results } = await env.DB.prepare(
+    `SELECT id, cover_url FROM works
+     WHERE cover_url IS NOT NULL AND cover_url <> '' AND (cover_checked_at IS NULL OR cover_checked_at < ?)
+     ORDER BY cover_checked_at IS NOT NULL, cover_checked_at LIMIT ?`
+  ).bind(hoursAgo(24 * 7), BATCH.covers).all();
+  let processed = 0;
+  let failed = 0;
+  for (const row of results) {
+    try {
+      const head = await net.fetch(row.cover_url, { method: 'HEAD' });
+      if (!head.ok) throw new Error(String(head.status));
+      processed++;
+    } catch (e) {
+      failed++;
+      await log(env, 'warn', `cover ${String(e.message).slice(0, 60)}`, { job_id: jobId, work_id: row.id });
+    }
+    await env.DB.prepare('UPDATE works SET cover_checked_at = ? WHERE id = ?').bind(nowIso(), row.id).run();
+  }
+  return { processed, failed };
+}
+
+async function jobAvailability(env, jobId, net) {
+  const { results } = await env.DB.prepare(
+    "SELECT id, url FROM media_sources_video WHERE status <> 'broken' AND (verified_at IS NULL OR verified_at < ?) LIMIT ?"
+  ).bind(hoursAgo(24), BATCH.availability).all();
+  let processed = 0;
+  let failed = 0;
+  for (const row of results) {
+    try {
+      const head = await net.fetch(row.url, { method: 'HEAD' });
+      if (!head.ok) failed++;
+      await env.DB.prepare('UPDATE media_sources_video SET status = ?, verified_at = ? WHERE id = ?')
+        .bind(head.ok ? 'ok' : 'broken', nowIso(), row.id).run();
+      processed++;
+    } catch {
+      failed++;
+      await env.DB.prepare("UPDATE media_sources_video SET status = 'unknown', verified_at = ? WHERE id = ?")
+        .bind(nowIso(), row.id).run();
+    }
+  }
+  return { processed, failed };
+}
+
+// TV series are not in the library yet; this stays dormant until the section has rows.
+async function jobSeries(env, jobId, net) {
+  const { results } = await env.DB.prepare(
+    "SELECT id, title_en FROM works WHERE section = 'series' ORDER BY updated_at ASC LIMIT 5"
+  ).all();
+  let processed = 0;
+  let failed = 0;
+  for (const row of results) {
+    try {
+      const search = await net.fetch(`${TVMAZE}/singlesearch/shows?q=${encodeURIComponent(row.title_en || '')}`);
+      if (!search.ok) throw new Error(`tvmaze ${search.status}`);
+      const show = await search.json();
+      const eps = await net.fetch(`${TVMAZE}/shows/${show.id}/episodes`);
+      const list = await eps.json();
+      const seasonId = `${row.id}:s1`;
+      await env.DB.prepare('INSERT OR REPLACE INTO seasons (id, work_id, number, title, episodes_count) VALUES (?,?,?,?,?)')
+        .bind(seasonId, row.id, 1, show.name, list.length).run();
+      for (const ep of list) {
+        await env.DB.prepare(
+          'INSERT OR REPLACE INTO episodes (id, work_id, season_id, number, title, description, air_date, duration, thumb_url) VALUES (?,?,?,?,?,?,?,?,?)'
+        ).bind(`${row.id}:${ep.number}`, row.id, seasonId, ep.number, ep.name, ep.summary || null, ep.airdate || null, ep.runtime || null, ep.image?.medium || null).run();
+      }
+      processed++;
+    } catch (e) {
+      failed++;
+      await log(env, 'error', `series ${row.id}: ${String(e.message).slice(0, 120)}`, { job_id: jobId, source_id: 'tvmaze', work_id: row.id });
+    }
+  }
+  return { processed, failed };
+}
+
+const JOBS = { metadata: jobMetadata, episodes: jobEpisodes, covers: jobCovers, availability: jobAvailability, series: jobSeries };
+
+export async function runDueJobs(env, forced = null, manual = false) {
+  await releaseStaleLocks(env);
+  const paused = await env.DB.prepare("SELECT id FROM sync_jobs WHERE status = 'paused' LIMIT 1").first();
+  if (paused) return { skipped: 'paused' };
+
+  const kinds = forced ? [forced] : await dueKinds(env);
+  const net = budget(manual ? MANUAL_BUDGET : REQUEST_BUDGET);
+  const report = [];
+  for (const kind of kinds) {
+    const fn = JOBS[kind];
+    if (!fn) continue;
+    const jobId = await acquire(env, kind);
+    if (!jobId) { report.push({ kind, skipped: 'locked' }); continue; }
+    const t0 = Date.now();
+    try {
+      const r = await fn(env, jobId, net);
+      await finish(env, jobId, r.processed ?? 0, r.failed ?? 0);
+      report.push({ kind, ...r, ms: Date.now() - t0 });
+    } catch (e) {
+      const msg = String(e.message).slice(0, 300);
+      await finish(env, jobId, 0, 0, msg);
+      await log(env, 'error', `${kind} failed: ${msg.slice(0, 200)}`, { job_id: jobId });
+      report.push({ kind, error: msg, ms: Date.now() - t0 });
+    }
+  }
+  return { ran: report, requests: net.used };
+}
