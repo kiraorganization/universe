@@ -102,6 +102,8 @@ jobs:
           node scripts/admin/apply-command.mjs --write
       - name: Commit
         if: always()
+        env:
+          ADMIN_COMMAND: ${{ inputs.command }}
         run: |
           mkdir -p admin
           git config user.name "kira-bot"
