@@ -171,8 +171,22 @@ const COMMANDS = {
       'language', 'source_url', 'sources', 'latest_chapter', 'chapter1_pages', 'read_source', 'source_label', 'section',
       'unavailable', 'unavailable_reason', 'chapters_original', 'read_status', 'read_status_note', 'watch_links',
     ];
-    const rejected = Object.keys(fields).filter((k) => !allowed.includes(k) && k !== 'id');
+    const rejected = Object.keys(fields).filter((k) => !allowed.includes(k) && k !== 'id' && k !== 'title');
     if (rejected.length) throw new Error(`fields not allowed: ${rejected.join(', ')}`);
+    // 'title' is not a library field: it is the heading of the chapters.json entry, so the
+    // reader and the catalogue show the same name.
+    const chapterTitle = fields.title === undefined ? null : String(fields.title).trim();
+    delete fields.title;
+    if (chapterTitle !== null) {
+      const entry = findEntry({ id });
+      if (entry) {
+        entry.entry.title = chapterTitle;
+        touched.files.add('chapters.json');
+        note(`chapters.json: ${entry.key} title = ${chapterTitle}`);
+      } else {
+        note(`chapters.json: no entry for ${id}, title left alone`);
+      }
+    }
     if (fields.section && fields.section !== section) {
       if (!SECTIONS.includes(fields.section)) throw new Error(`unknown section: ${fields.section}`);
       const moved = { ...work, ...fields };
@@ -230,7 +244,7 @@ const COMMANDS = {
       else throw new Error(`slug is required: ${id} has no ${kind} slug yet — pass the ${kind} slug`);
     }
     const warning = nextSlug === id ? 'slug equals the work id: the source answers 404 unless the work really is keyed by its id' : null;
-    const base = { mr: 'https://mangarabi.com', m9: 'https://man9a.net', mt: 'https://mangatime.org', rq: 'https://riwaqmanhwa.com', fx: 'https://fareeqx.com' }[kind] || '';
+    const base = { mr: 'https://mangarabi.com', m9: 'https://man9a.net', mt: 'https://mangatime.org', rq: 'https://riwaqmanhwa.com', fx: 'https://fareeqx.com', az: 'https://azorafly.com' }[kind] || '';
     // Optional explicit base for the chapters.json entry (mangatime series urls, for example).
     // Anything that is not a plain http(s) url is refused instead of written.
     const requestedBase = payload.base === undefined || payload.base === null || payload.base === ''
