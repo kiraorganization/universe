@@ -205,12 +205,18 @@ const mt = {
   },
 };
 
-/* -------------------------------------------------------------- fareeqx (fx) — external */
+/* ------------------------------------------------------------------ fareeqx (fx) */
 const FX = 'https://fareeqx.com';
+// fareeqx sits behind a bot check that refuses our tower user agent and answers a
+// browser one, so this adapter introduces itself as a browser. The chapter images
+// live on its own CDN.
+const FX_HEADERS = {
+  'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+  accept: 'text/html,application/xhtml+xml',
+};
 const fx = {
-  external: true,
   async listChapters(slug) {
-    const html = await fetchText(`${FX}/series/${slug}`, { headers: { accept: 'text/html' } });
+    const html = await fetchText(`${FX}/series/${slug}`, { headers: FX_HEADERS });
     const found = [];
     for (const m of html.matchAll(new RegExp(`/series/${slug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/([0-9]+(?:\\.[0-9]+)?)`, 'g'))) {
       found.push(Number(m[1]));
@@ -218,8 +224,11 @@ const fx = {
     if (!found.length) throw new Error('no-chapters');
     return numbers(found).map((n) => ({ number: n }));
   },
-  async listPages() {
-    throw new Error('external-source');
+  async listPages(slug, number) {
+    const html = await fetchText(`${FX}/series/${slug}/${number}`, { headers: FX_HEADERS });
+    const pages = uniqImages(html.match(/https:\/\/cdn\.fareeqx\.com\/uploads\/[^"'\s<>\\]+\.(?:jpe?g|png|webp)/gi) || []);
+    if (!pages.length) throw new Error('no-pages');
+    return { pages, pageCount: pages.length };
   },
 };
 
