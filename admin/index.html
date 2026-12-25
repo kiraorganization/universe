@@ -56,6 +56,9 @@
       <button data-tab="log">سجل المستورد</button>
       <button data-tab="stats">الحالة</button>
       <button data-tab="add">إضافة عمل</button>
+      <button data-tab="chapter">فصل</button>
+      <button data-tab="cover">غلاف</button>
+      <button data-tab="source">مصدر</button>
       <button data-tab="command">أمر</button>
     </div>
 
@@ -103,6 +106,45 @@
           </div>
           <div class="row" style="margin-top:10px"><button class="primary" type="submit">إضافة</button><span id="addOut" class="muted"></span></div>
         </form>
+      </div>
+    </div>
+
+    <div id="tab-chapter" class="hidden">
+      <p class="muted">فصل واحد أو مدى: <code dir="ltr">12</code> أو <code dir="ltr">1-20</code> أو <code dir="ltr">1,3,7</code>. الإضافة بتسجّل الأرقام في chapters.json، والاستيراد بيجيب الصور بعدها.</p>
+      <div class="row" style="align-items:flex-start">
+        <label style="flex:1;min-width:220px">id العمل أو الـslug<input id="chWork" style="width:100%;margin-top:4px" dir="ltr" placeholder="magic-emperor" /></label>
+        <label style="min-width:160px">الفصل<input id="chNumber" style="width:100%;margin-top:4px" dir="ltr" placeholder="1-20" /></label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="primary" id="chAdd">إضافة</button>
+        <button class="danger" id="chDel">حذف</button>
+        <span id="chOut" class="muted"></span>
+      </div>
+      <p class="muted" id="chInfo"></p>
+    </div>
+
+    <div id="tab-cover" class="hidden">
+      <div class="row" style="align-items:flex-start">
+        <label style="flex:1;min-width:220px">id العمل<input id="cvWork" style="width:100%;margin-top:4px" dir="ltr" /></label>
+        <label style="flex:2;min-width:280px">رابط الغلاف<input id="cvUrl" style="width:100%;margin-top:4px" dir="ltr" placeholder="https://…" /></label>
+        <img id="cvPreview" alt="" style="width:80px;height:115px;object-fit:cover;border:1px solid var(--line);border-radius:8px;visibility:hidden" />
+      </div>
+      <p class="muted" id="cvNow"></p>
+      <div class="row" style="margin-top:10px"><button class="primary" id="cvSave">حفظ الغلاف</button><span id="cvOut" class="muted"></span></div>
+    </div>
+
+    <div id="tab-source" class="hidden">
+      <p class="muted">الفحص بيشوف المصدر بيرد ولا لأ قبل الحفظ — بيتبعت كأمر وبيتنفّذ في الـworkflow.</p>
+      <div class="row" style="align-items:flex-start">
+        <label style="flex:1;min-width:200px">id العمل<input id="srcWork" style="width:100%;margin-top:4px" dir="ltr" /></label>
+        <label style="min-width:120px">المصدر<select id="srcKind" style="width:100%;margin-top:4px"></select></label>
+        <label style="flex:1;min-width:220px">slug عند المصدر<input id="srcSlug" style="width:100%;margin-top:4px" dir="ltr" /></label>
+      </div>
+      <p class="muted" id="srcNow"></p>
+      <div class="row" style="margin-top:10px">
+        <button id="srcProbe">فحص المصدر</button>
+        <button class="primary" id="srcSave" disabled>حفظ الربط</button>
+        <span id="srcOut" class="muted"></span>
       </div>
     </div>
 
@@ -167,7 +209,7 @@ $('tabs').addEventListener('click', (event) => {
   const button = event.target.closest('button[data-tab]');
   if (!button) return;
   for (const b of $('tabs').children) b.classList.toggle('active', b === button);
-  for (const name of ['works', 'quality', 'log', 'stats', 'add', 'command']) $(`tab-${name}`).classList.toggle('hidden', name !== button.dataset.tab);
+  for (const name of ['works', 'quality', 'log', 'stats', 'add', 'chapter', 'cover', 'source', 'command']) $(`tab-${name}`).classList.toggle('hidden', name !== button.dataset.tab);
 });
 
 /* works */
@@ -366,6 +408,160 @@ $('addForm').addEventListener('submit', async (event) => {
     $('addCoverPreview').style.visibility = 'hidden';
   } catch (error) { out.className = 'bad'; out.textContent = error.message; }
 });
+
+/* chapter */
+const parseNumbers = (text) => {
+  const out = new Set();
+  for (const part of String(text || '').split(/[,\s]+/).filter(Boolean)) {
+    const range = part.match(/^([0-9]+(?:\.[0-9]+)?)\s*[-–]\s*([0-9]+(?:\.[0-9]+)?)$/);
+    if (range) {
+      const from = Number(range[1]);
+      const to = Number(range[2]);
+      if (!Number.isFinite(from) || !Number.isFinite(to) || to < from) continue;
+      if (to - from > 1000) continue;
+      for (let n = from; n <= to; n += 1) out.add(n);
+      continue;
+    }
+    const one = Number(part);
+    if (Number.isFinite(one) && one > 0) out.add(one);
+  }
+  return [...out].sort((a, b) => a - b);
+};
+async function chapterInfo() {
+  const id = $('chWork').value.trim();
+  if (!id) { $('chInfo').textContent = ''; return; }
+  $('chInfo').textContent = '…';
+  try {
+    const data = await api(`/api/works/${encodeURIComponent(id)}`);
+    const c = data.chapters;
+    $('chInfo').textContent = c
+      ? `${data.work.title_arabic || data.work.id}: ${(c.chapters || []).length} فصل في chapters.json · آخر ${Math.max(0, ...(c.chapters || [0]))} · ${Object.keys(c.pages || {}).length} فصل بصور · المصدر ${data.work.read_source?.kind || '—'}`
+      : `${data.work.title_arabic || data.work.id}: مفيش مدخل في chapters.json`;
+  } catch (error) { $('chInfo').innerHTML = `<span class="bad">${esc(error.message)}</span>`; }
+}
+$('chWork').addEventListener('change', chapterInfo);
+async function chapterCommand(command, label) {
+  const id = $('chWork').value.trim();
+  const numbers = parseNumbers($('chNumber').value);
+  const out = $('chOut');
+  if (!id) { out.className = 'bad'; out.textContent = 'اكتب id العمل'; return; }
+  if (!numbers.length) { out.className = 'bad'; out.textContent = 'اكتب رقم فصل أو مدى صحيح'; return; }
+  if (command === 'chapter.delete' && !confirm(`حذف ${numbers.length} فصل (${numbers.slice(0, 5).join(', ')}${numbers.length > 5 ? '…' : ''}) من ${id}؟`)) return;
+  out.className = 'muted'; out.textContent = '…';
+  try {
+    const res = await api('/api/command', { method: 'POST', body: JSON.stringify({ command, payload: { id, numbers } }) });
+    out.className = 'ok';
+    out.innerHTML = `${esc(label)} ${numbers.length} فصل — <a href="${esc(res.run)}" target="_blank" rel="noopener">الـrun</a>`;
+    setTimeout(chapterInfo, 1500);
+  } catch (error) { out.className = 'bad'; out.textContent = error.message; }
+}
+$('chAdd').onclick = () => chapterCommand('chapter.add', 'اتبعت إضافة');
+$('chDel').onclick = () => chapterCommand('chapter.delete', 'اتبعت حذف');
+
+/* cover */
+function coverPreview() {
+  const url = $('cvUrl').value.trim();
+  const img = $('cvPreview');
+  img.style.visibility = url ? 'visible' : 'hidden';
+  if (url) img.src = url;
+}
+$('cvUrl').addEventListener('input', coverPreview);
+$('cvWork').addEventListener('change', async () => {
+  const id = $('cvWork').value.trim();
+  $('cvNow').textContent = '';
+  if (!id) return;
+  try {
+    const data = await api(`/api/works/${encodeURIComponent(id)}`);
+    const current = data.work.cover_url || '';
+    $('cvNow').innerHTML = `الغلاف الحالي: <span dir="ltr">${esc(current || '—')}</span>`;
+    if (current && !$('cvUrl').value.trim()) { $('cvUrl').value = current; coverPreview(); }
+  } catch (error) { $('cvNow').innerHTML = `<span class="bad">${esc(error.message)}</span>`; }
+});
+$('cvSave').onclick = async () => {
+  const id = $('cvWork').value.trim();
+  const url = $('cvUrl').value.trim();
+  const out = $('cvOut');
+  if (!id || !url) { out.className = 'bad'; out.textContent = 'اكتب id العمل ورابط الغلاف'; return; }
+  out.className = 'muted'; out.textContent = '…';
+  try {
+    const res = await api('/api/command', { method: 'POST', body: JSON.stringify({ command: 'work.cover', payload: { id, cover_url: url } }) });
+    out.className = 'ok';
+    out.innerHTML = `اتبعت — <a href="${esc(res.run)}" target="_blank" rel="noopener">الـrun</a>`;
+  } catch (error) { out.className = 'bad'; out.textContent = error.message; }
+};
+
+/* source */
+const SOURCE_KINDS = [['mt', 'مانجا تايم'], ['m9', 'مانجا 9'], ['rq', 'رواق مانهوا'], ['mr', 'مانجارابي'], ['fx', 'فارق (تيم اكس)'], ['az', 'أزورا فلای'], ['novel', 'رواية (نص)']];
+for (const [value, label] of SOURCE_KINDS) {
+  const option = document.createElement('option');
+  option.value = value; option.textContent = `${label} (${value})`;
+  $('srcKind').appendChild(option);
+}
+let probeOk = false;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function readProbe(since) {
+  for (let i = 0; i < 30; i += 1) {
+    await sleep(2500);
+    try {
+      const res = await fetch(`https://raw.githubusercontent.com/kiraorganization/universe/main/admin/source-probe.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) continue;
+      const body = await res.json();
+      if (Date.parse(body.at) >= since) return body;
+    } catch { /* keep waiting */ }
+  }
+  return null;
+}
+$('srcWork').addEventListener('change', async () => {
+  const id = $('srcWork').value.trim();
+  $('srcNow').textContent = '';
+  probeOk = false; $('srcSave').disabled = true;
+  if (!id) return;
+  try {
+    const data = await api(`/api/works/${encodeURIComponent(id)}`);
+    const rs = data.work.read_source || {};
+    $('srcNow').innerHTML = `الحالي: <strong dir="ltr">${esc(rs.kind || '—')}${rs.slug ? `:${esc(rs.slug)}` : ''}</strong>`;
+    if (rs.kind) $('srcKind').value = rs.kind;
+    if (rs.slug) $('srcSlug').value = rs.slug;
+  } catch (error) { $('srcNow').innerHTML = `<span class="bad">${esc(error.message)}</span>`; }
+});
+$('srcProbe').onclick = async () => {
+  const kind = $('srcKind').value;
+  const slug = $('srcSlug').value.trim();
+  const out = $('srcOut');
+  probeOk = false; $('srcSave').disabled = true;
+  if (!slug) { out.className = 'bad'; out.textContent = 'اكتب الـslug بتاع المصدر'; return; }
+  out.className = 'muted'; out.textContent = 'بيفحص…';
+  const since = Date.now();
+  try {
+    await api('/api/command', { method: 'POST', body: JSON.stringify({ command: 'source.probe', payload: { kind, slug } }) });
+  } catch (error) { out.className = 'bad'; out.textContent = error.message; return; }
+  const result = await readProbe(since);
+  if (!result) { out.className = 'bad'; out.textContent = 'الفحص ما رجعش نتيجة — جرّب تاني'; return; }
+  if (result.ok) {
+    probeOk = true; $('srcSave').disabled = false;
+    out.className = 'ok';
+    out.textContent = `المصدر بيرد: ${result.chapters} فصل (${result.first ?? '?'}..${result.last ?? '?'})${result.external ? ' · مصدر خارجي' : ''}`;
+  } else {
+    out.className = 'bad';
+    out.textContent = `المصدر مش راد: ${result.error}`;
+    $('srcSave').disabled = false;
+    $('srcSave').dataset.warn = '1';
+  }
+};
+$('srcSave').onclick = async () => {
+  const id = $('srcWork').value.trim();
+  const kind = $('srcKind').value;
+  const slug = $('srcSlug').value.trim();
+  const out = $('srcOut');
+  if (!id || !slug) { out.className = 'bad'; out.textContent = 'اكتب id العمل والـslug'; return; }
+  if (!probeOk && !confirm('الفحص مش ناجح — تحفظ الربط على أي حال؟')) return;
+  out.className = 'muted'; out.textContent = '…';
+  try {
+    const res = await api('/api/command', { method: 'POST', body: JSON.stringify({ command: 'work.source', payload: { id, source: kind, slug } }) });
+    out.className = 'ok';
+    out.innerHTML = `اتبعت — <a href="${esc(res.run)}" target="_blank" rel="noopener">الـrun</a>`;
+  } catch (error) { out.className = 'bad'; out.textContent = error.message; }
+};
 
 /* command */
 $('runCmd').onclick = async () => {
