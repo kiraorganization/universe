@@ -64,9 +64,10 @@ jobs:
       - name: Commit what changed
         if: always()
         run: |
+          mkdir -p admin
           git config user.name "kira-bot"
           git config user.email "kira-bot@users.noreply.github.com"
-          git add chapters.json library admin/import-log.json admin/import-state.json
+          git add -A -- chapters.json library admin
           if git diff --staged --quiet; then
             echo "nothing new"
           else
@@ -90,9 +91,10 @@ jobs:
       - name: Commit
         if: always()
         run: |
+          mkdir -p admin
           git config user.name "kira-bot"
           git config user.email "kira-bot@users.noreply.github.com"
-          git add chapters.json library admin
+          git add -A -- chapters.json library admin
           if git diff --staged --quiet; then
             echo "command changed nothing"
           else
