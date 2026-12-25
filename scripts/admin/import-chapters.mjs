@@ -361,13 +361,16 @@ if (WRITE) {
     const entry = chapters[item.key] ?? chapters[item.slug];
     if (!found || !entry) continue;
     const max = Math.max(0, ...(entry.chapters || []).map(Number));
-    if (max && found.work.latest_chapter !== max) {
-      const count = (entry.chapters || []).length;
-      found.work.latest_chapter = max;
+    // A counter only goes up. A source that lists fewer chapters for a moment must
+    // not make a work of 172 chapters claim three, so the larger value wins.
+    const count = Math.max(Number(found.work.chapters) || 0, (entry.chapters || []).length);
+    const latest = Math.max(Number(found.work.latest_chapter) || 0, max);
+    if (max && (found.work.latest_chapter !== latest || found.work.chapters !== count)) {
+      found.work.latest_chapter = latest;
       found.work.chapters = count;
       run.libraryCountsUpdated += 1;
       const bucket = countUpdates.get(found.section) || new Map();
-      bucket.set(String(found.work.id), { latest_chapter: max, chapters: count });
+      bucket.set(String(found.work.id), { latest_chapter: latest, chapters: count });
       countUpdates.set(found.section, bucket);
     }
   }
@@ -419,9 +422,11 @@ if (WRITE) {
     const rows = fresh.map((row) => {
       const next = updates.get(String(row.id));
       if (!next) return row;
-      if (row.latest_chapter === next.latest_chapter && row.chapters === next.chapters) return row;
+      const latest = Math.max(Number(row.latest_chapter) || 0, Number(next.latest_chapter) || 0);
+      const count = Math.max(Number(row.chapters) || 0, Number(next.chapters) || 0);
+      if (row.latest_chapter === latest && row.chapters === count) return row;
       changed = true;
-      return { ...row, latest_chapter: next.latest_chapter, chapters: next.chapters };
+      return { ...row, latest_chapter: latest, chapters: count };
     });
     if (changed) writeJson(`library/${section}.json`, rows);
   }
