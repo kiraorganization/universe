@@ -16,11 +16,11 @@ on:
       limit:
         description: 'maximum works this run (keep it small: sources rate-limit)'
         required: false
-        default: '10'
+        default: '30'
       budget:
         description: 'minutes of wall clock'
         required: false
-        default: '10'
+        default: '12'
       probe_all:
         description: 'true = try each work on every source and remember the slugs that answer'
         required: false
@@ -51,8 +51,8 @@ jobs:
         env:
           IMPORT_HOST_GAP_MS: '900'
           ONLY: ${{ inputs.only }}
-          LIMIT: ${{ inputs.limit || '10' }}
-          BUDGET: ${{ inputs.budget || '10' }}
+          LIMIT: ${{ inputs.limit || '30' }}
+          BUDGET: ${{ inputs.budget || '12' }}
           PROBE: ${{ inputs.probe_all || 'false' }}
         run: |
           mkdir -p admin
