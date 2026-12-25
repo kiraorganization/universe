@@ -30,6 +30,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { inflateRawSync } from 'node:zlib';
 import { dirname, join } from 'node:path';
+import { adapterFor } from './sources.mjs';
 
 const argv = process.argv.slice(2);
 const arg = (name, fallback) => {
@@ -236,7 +237,7 @@ const COMMANDS = {
    * on any source, so it is never used as one (that is how nine fx -> rq works
    * ended up asking riwaq for a work id and getting 404).
    */
-  'work.source'(payload) {
+  async 'work.source'(payload) {
     const { id, source, slug, chapter } = payload || {};
     const { section, rows, index } = requireWork({ id });
     const row = rows[index];
@@ -263,6 +264,24 @@ const COMMANDS = {
     if (requestedBase && !/^https?:\/\/[^\s]+$/i.test(requestedBase)) {
       throw new Error(`base "${requestedBase}" is not an http(s) url`);
     }
+    // A work pointed at a source that answers no chapters is a work the reader cannot open.
+    // The list is fetched first, so a source that returns nothing refuses the whole command
+    // and the row keeps its previous source.
+    let listedNumbers = null;
+    if (payload.fill !== false) {
+      const adapter = adapterFor(kind);
+      if (!adapter) throw new Error(`no adapter for source ${kind}`);
+      let listed = [];
+      try {
+        listed = await adapter.listChapters(nextSlug);
+      } catch (error) {
+        throw new Error(`source ${kind}:${nextSlug} listed no chapters (${error.message}) — source change refused`);
+      }
+      const numbers = listed.map((c) => Number(c.number)).filter((n) => Number.isFinite(n) && n >= 0);
+      if (!numbers.length) throw new Error(`source ${kind}:${nextSlug} returned zero chapters — source change refused`);
+      listedNumbers = [...new Set(numbers)].sort((a, b) => a - b);
+    }
+
     const read_source = { kind, slug: nextSlug, chapter: Number(chapter || previous.chapter || 1) };
     const nextRow = { ...row, read_source };
     if (payload.source_url) nextRow.source_url = String(payload.source_url);
@@ -311,9 +330,25 @@ const COMMANDS = {
       touched.files.add('chapters.json');
       note(`chapters.json: created entry for ${nextSlug} (${kind})`);
     }
+    if (listedNumbers) {
+      const entry = chapters[nextSlug] || (chapters[nextSlug] = {
+        title: nextRow.title_arabic || nextRow.title_english || nextRow.id,
+        source: kind,
+        slug: nextSlug,
+        kind: section.includes('manhua') ? 'manhua' : 'manhwa',
+        base: requestedBase || base,
+      });
+      entry.chapters = listedNumbers.slice();
+      entry.source = kind;
+      entry.slug = nextSlug;
+      if (!entry.base) entry.base = requestedBase || base;
+      touched.files.add('chapters.json');
+      syncLibraryCounts(nextSlug);
+      note(`chapters.json: ${nextSlug} holds ${listedNumbers.length} chapters from ${kind}`);
+    }
     note(`linked ${id} -> ${kind}:${nextSlug} (chapter ${read_source.chapter})`);
     if (warning) note(`warning: ${id} ${warning}`);
-    return { id, read_source, chaptersKey: nextSlug, migratedFrom: moved && !existing ? oldKey : null, warning };
+    return { id, read_source, chaptersKey: nextSlug, chapters: listedNumbers ? listedNumbers.length : null, migratedFrom: moved && !existing ? oldKey : null, warning };
   },
 
   /**
