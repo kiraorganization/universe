@@ -211,7 +211,28 @@ const fx = {
   },
 };
 
-export const ADAPTERS = { mr, m9, mt, rq, fx };
+/* ------------------------------------------------------------- azorafly (az) */
+const AZ = 'https://azorafly.com';
+const az = {
+  async listChapters(slug) {
+    const html = await fetchText(`${AZ}/series/${encodeURIComponent(slug)}`, { headers: { accept: 'text/html' } });
+    const safe = slug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const found = [];
+    for (const m of html.matchAll(new RegExp(`/series/${safe}/chapter-([0-9]+(?:\\.[0-9]+)?)`, 'g'))) found.push(Number(m[1]));
+    if (!found.length) throw new Error('no-chapters');
+    return numbers(found).map((n) => ({ number: n }));
+  },
+  async listPages(slug, number) {
+    const html = await fetchText(`${AZ}/series/${encodeURIComponent(slug)}/chapter-${number}`, { headers: { accept: 'text/html' } });
+    const found = [...html.matchAll(/https:\/\/storage\.azorafly\.com\/WP-manga\/data\/[^"'\\ ]+/g)].map((m) => m[0]);
+    const rank = (url) => Number((url.match(/\/([0-9]+)\.[a-z]+$/i) || [])[1] || 0);
+    const pages = uniqImages(found).sort((a, b) => rank(a) - rank(b));
+    if (pages.length < 2) throw new Error('no-pages');
+    return { pages, pageCount: pages.length };
+  },
+};
+
+export const ADAPTERS = { mr, m9, mt, rq, fx, az };
 
 export function adapterFor(source) {
   return ADAPTERS[source] || null;
