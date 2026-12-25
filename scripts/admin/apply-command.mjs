@@ -247,9 +247,9 @@ const COMMANDS = {
     touched.files.add(`library/${survivor.section}.json`);
     if (absorbed.section !== survivor.section) touched.files.add(`library/${absorbed.section}.json`);
 
-    const mergeLog = readJson('admin/merge-log.json', { entries: [] });
-    mergeLog.entries = [{ at: now(), keep, merge, copied, chapters: merged.chapters, latest_chapter: merged.latest_chapter, aliases: merged.aliases }, ...(mergeLog.entries || [])].slice(0, 200);
-    mergeLogWrite = mergeLog;
+    // accumulate in memory: several merges in one batch must all reach the log
+    mergeLogWrite = mergeLogWrite || readJson('admin/merge-log.json', { entries: [] });
+    mergeLogWrite.entries = [{ at: now(), keep, merge, copied, chapters: merged.chapters, latest_chapter: merged.latest_chapter, aliases: merged.aliases }, ...(mergeLogWrite.entries || [])].slice(0, 200);
     touched.files.add('admin/merge-log.json');
     note(`merged ${merge} into ${keep} (copied ${copied.length} fields, ${merged.chapters} chapters)`);
     return { keep, merge, copied, chapters: merged.chapters, latest_chapter: merged.latest_chapter, aliases: merged.aliases };
