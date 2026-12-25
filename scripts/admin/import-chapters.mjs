@@ -55,7 +55,7 @@ const PROBE_ALL = flag('probe-all'); // try the work's own slug on every source 
 
 const SECTIONS = ['korean_manhwa', 'chinese_manhua', 'web_novels', 'light_novels', 'novels', 'books', 'comics', 'anime'];
 const SECTION_KIND = { korean_manhwa: 'manhwa', chinese_manhua: 'manhua', comics: 'manhwa', anime: 'manhwa' };
-const SOURCE_BASE = { mr: 'https://mangarabi.com', m9: 'https://man9a.net', mt: 'https://mangatime.org', rq: 'https://riwaqmanhwa.com', fx: 'https://fareeqx.com' };
+const SOURCE_BASE = { mr: 'https://mangarabi.com', m9: 'https://man9a.net', mt: 'https://mangatime.org', rq: 'https://riwaqmanhwa.com', fx: 'https://fareeqx.com', az: 'https://azorafly.com' };
 
 const started = Date.now();
 const deadline = started + BUDGET_MIN * 60 * 1000;
