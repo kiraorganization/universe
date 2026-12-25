@@ -405,6 +405,18 @@ const COMMANDS = {
     return { keep, merge, copied, pagesMoved, coverMoved, chapters: merged.chapters, latest_chapter: merged.latest_chapter, aliases: merged.aliases };
   },
 
+  /** Remove one whole chapters.json entry. Explicit only: nothing else ever drops an entry. */
+  'entry.delete'({ key, slug }) {
+    const target = String(key || slug || '').trim();
+    if (!target) throw new Error('key is required');
+    if (!chapters[target]) throw new Error(`no chapters.json entry for ${target}`);
+    const had = (chapters[target].chapters || []).length;
+    delete chapters[target];
+    touched.files.add('chapters.json');
+    note(`entry.delete: ${target} removed (${had} chapters)`);
+    return { key: target, removed: true, chapters: had };
+  },
+
   'chapter.add'({ id, slug, numbers }) {
     const found = findEntry({ id, slug });
     if (!found) throw new Error(`no chapters.json entry for ${id || slug}`);
@@ -450,10 +462,12 @@ const COMMANDS = {
     return { key: found.key, unavailable: found.entry.unavailable };
   },
 
-  'chapter.pages'({ id, slug, number, pages }) {
-    const found = findEntry({ id, slug });
+  'chapter.pages'({ id, slug, key, number, pages }) {
+    // `key` names the chapters.json entry itself: a work whose read_source.slug points at
+    // another source still keeps its chapter list under its own entry.
+    const found = key && chapters[String(key)] ? { key: String(key), entry: chapters[String(key)] } : findEntry({ id, slug });
     if (!found) throw new Error(`no chapters.json entry for ${id || slug}`);
-    if (!Array.isArray(pages) || pages.length < 2) throw new Error('pages must hold at least two urls');
+    if (!Array.isArray(pages) || pages.length < 1) throw new Error('pages must hold at least one url');
     found.entry.pages = { ...(found.entry.pages || {}), [String(number)]: pages };
     found.entry.chapter_meta = { ...(found.entry.chapter_meta || {}), [String(number)]: { source: 'manual', pages: pages.length, at: now() } };
     found.entry.chapters = [...new Set([...(found.entry.chapters || []).map(Number), Number(number)])].sort((a, b) => a - b);
@@ -464,22 +478,26 @@ const COMMANDS = {
   },
 
 
-  /** Several commands in one run, applied in order. Stops at the first failure. */
+  /**
+   * Several commands in one run, applied in order. A bad item is skipped and reported
+   * instead of killing the whole batch: one malformed chapter must not cost the other 900.
+   */
   'batch'({ commands }) {
     if (!Array.isArray(commands) || !commands.length) throw new Error('commands must be a non-empty array');
     const results = [];
+    const skipped = [];
     for (const [i, item] of commands.entries()) {
       const handler = COMMANDS[String(item?.command || '')];
-      if (!handler) throw new Error(`batch[${i}]: unknown command ${item?.command}`);
-      if (item.command === 'batch') throw new Error(`batch[${i}]: nested batch`);
+      if (!handler) { skipped.push({ index: i, command: item?.command || '(none)', reason: 'unknown command' }); continue; }
+      if (item.command === 'batch') { skipped.push({ index: i, command: 'batch', reason: 'nested batch' }); continue; }
       try {
         results.push({ index: i, command: item.command, result: handler(item.payload || {}) });
       } catch (error) {
-        throw new Error(`batch[${i}] ${item.command} failed: ${error.message}`);
+        skipped.push({ index: i, command: item.command, id: item?.payload?.id || item?.payload?.key || null, reason: error.message });
       }
     }
-    note(`batch: ${results.length} commands applied`);
-    return results;
+    note(`batch: ${results.length} applied, ${skipped.length} skipped`);
+    return { applied: results.length, skippedCount: skipped.length, skipped: skipped.slice(0, 60), results };
   },
 
 
