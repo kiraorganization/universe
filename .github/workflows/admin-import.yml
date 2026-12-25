@@ -86,7 +86,9 @@ jobs:
   command:
     if: github.event_name == 'workflow_dispatch' && inputs.command != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # a novel.import run fetches one chapter at a time with a gap between fetches, so a
+    # whole novel needs more than ten minutes
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
