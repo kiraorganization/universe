@@ -8,6 +8,7 @@ import { EmptyState } from '../../components/ui/EmptyState';
 import { Skeleton } from '../../components/ui/Skeleton';
 import { Tabs } from '../../components/ui/Tabs';
 import { sectionLabel } from '../../services/library/sections';
+import { chapterTargets, type ChapterTarget } from './libraryRead';
 import {
   fetchChapters,
   fetchEpisodes,
@@ -32,12 +33,14 @@ export function EngineWork() {
   const [tab, setTab] = useState<TabId>('chapters');
   const [error, setError] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
+  const [targets, setTargets] = useState<ChapterTarget[] | null>(null);
 
   useEffect(() => {
     let alive = true;
     setDetail(null);
     setChapters(null);
     setEpisodes(null);
+    setTargets(null);
     setError(null);
     Promise.all([
       fetchWork(id),
@@ -50,6 +53,14 @@ export function EngineWork() {
         setChapters(chapterPayload.chapters);
         setEpisodes(episodePayload.episodes);
         setTab(work.episode_stats.n > 0 && work.chapter_stats.n === 0 ? 'episodes' : 'chapters');
+        if (chapterPayload.chapters.length === 0) {
+          // The engine holds the numbers only, so the library says where they are read.
+          chapterTargets(id, work.work.chapters ?? null)
+            .then((rows) => alive && setTargets(rows))
+            .catch(() => alive && setTargets([]));
+        } else {
+          setTargets([]);
+        }
       })
       .catch((err: unknown) => alive && setError(err instanceof Error ? err.message : String(err)));
     return () => {
@@ -134,6 +145,14 @@ export function EngineWork() {
                 <BookOpen size={12} />
                 ابدأ من الفصل {chapters[chapters.length - 1].number}
               </button>
+            ) : targets && targets.length ? (
+              <Link
+                to={(targets.find((row) => row.href) ?? targets[0]).href ?? '#'}
+                className="inline-flex items-center gap-1 rounded-xl2 border border-primary/40 bg-primary/15 px-3 py-1.5 text-[11px] text-primaryLight"
+              >
+                <BookOpen size={12} />
+                اقرأ من المصدر ({targets.filter((row) => row.href).length} فصل)
+              </Link>
             ) : null}
             {siteHref ? (
               <Link to={siteHref} className="inline-flex items-center gap-1 text-[11px] text-primaryLight hover:underline">
@@ -176,8 +195,41 @@ export function EngineWork() {
                 </li>
               ))}
             </ol>
+          ) : targets && targets.length ? (
+            <div className="space-y-2">
+              <p className="text-[11px] text-muted">
+                الأرقام دي من المكتبة اللي الموقع بينشرها، وكل فصل بيفتح من مصدره وقت القراءة
+                زي ما الموقع بيعمل — مفيش صور محفوظة عندنا.
+              </p>
+              <ol className="divide-y divide-line">
+                {targets.slice(0, 300).map((row) => (
+                  <li key={row.n} className="flex items-center justify-between gap-3 py-2">
+                    {row.href ? (
+                      row.external ? (
+                        <a href={row.href} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-xs text-ink hover:text-primaryLight">
+                          الفصل {row.n}
+                          <ExternalLink size={11} className="text-muted" />
+                        </a>
+                      ) : (
+                        <Link to={row.href} className="text-xs text-ink hover:text-primaryLight">
+                          الفصل {row.n}
+                        </Link>
+                      )
+                    ) : (
+                      <span className="text-xs text-muted">الفصل {row.n}</span>
+                    )}
+                    <span className="shrink-0 text-[11px] text-muted">
+                      {row.href ? (row.external ? 'على المصدر' : 'يقرأ من المصدر') : row.reason ?? 'غير متاح'}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              {targets.length > 300 ? (
+                <p className="text-[11px] text-muted">أول ٣٠٠ فصل بس معروضين هنا.</p>
+              ) : null}
+            </div>
           ) : (
-            <EmptyState title="مفيش فصول" body="العمل ده مسجّل في المحرك من غير فصول لحد الآن." />
+            <EmptyState title="مفيش فصول" body="العمل ده مسجّل في المحرك من غير فصول، والمكتبة مالهاش مصدر قراءة ليه." />
           )
         ) : episodes && episodes.length ? (
           <div className="space-y-2">
