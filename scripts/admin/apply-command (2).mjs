@@ -1,0 +1,1031 @@
+#!/usr/bin/env node
+/**
+ * The admin command layer for KIRA Universe (مانجا فلاش).
+ *
+ * One command in, one change out. Everything runs inside the GitHub workflow,
+ * so the only credential involved is the workflow's own GITHUB_TOKEN — there is
+ * no personal token anywhere. The command arrives as JSON in ADMIN_COMMAND:
+ *
+ *   {"command":"work.update","payload":{"id":"fx-...","fields":{"title_arabic":"..."}}}
+ *
+ * Commands (see admin/README.md for the full reference):
+ *   work.add            {section, work}
+ *   work.update         {id, fields}
+ *   work.delete         {id}                      explicit only, never automatic
+ *   work.cover          {id, cover_url}
+ *   work.source         {id, source, slug, chapter}
+ *   chapter.add         {id | slug, numbers:[..]}
+ *   chapter.delete      {id | slug, numbers:[..]}
+ *   chapter.unavailable {id | slug, numbers:[..]}   (available:false parks them, true frees them)
+ *   chapter.pages       {id | slug, number, pages:[url]}   (manual page list)
+ *   quality.report      {}                        writes admin/quality.json
+ *   export              {}                        writes admin/export.json
+ *   import.apply        {data, dryRun?}           validates, diffs, then writes
+ *   patch.batch         {file, overwrite?}        applies admin/batches/<name>.json updates
+ *
+ *   node scripts/admin/apply-command.mjs --command '{"command":"..."}'      # dry run
+ *   node scripts/admin/apply-command.mjs --command '...' --write            # applies
+ *   ADMIN_COMMAND='...' node scripts/admin/apply-command.mjs --write        # workflow path
+ */
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { inflateRawSync } from 'node:zlib';
+import { dirname, join } from 'node:path';
+
+const argv = process.argv.slice(2);
+const arg = (name, fallback) => {
+  const i = argv.indexOf(`--${name}`);
+  return i === -1 ? fallback : argv[i + 1] === undefined || argv[i + 1].startsWith('--') ? true : argv[i + 1];
+};
+const flag = (name) => argv.includes(`--${name}`);
+
+const ROOT = String(arg('repo-root', '.'));
+const WRITE = flag('write');
+const raw = arg('command', process.env.ADMIN_COMMAND || '');
+if (!raw || raw === true) {
+  console.error('no command: pass --command JSON or set ADMIN_COMMAND');
+  process.exit(2);
+}
+
+let command;
+try {
+  command = typeof raw === 'string' ? JSON.parse(raw) : raw;
+} catch (error) {
+  console.error(`command is not valid JSON: ${error.message}`);
+  process.exit(2);
+}
+
+const SECTIONS = ['korean_manhwa', 'chinese_manhua', 'web_novels', 'light_novels', 'novels', 'books', 'comics', 'anime'];
+const readJson = (path, fallback) => {
+  try {
+    return JSON.parse(readFileSync(join(ROOT, path), 'utf8'));
+  } catch {
+    return fallback;
+  }
+};
+/**
+ * Nothing that looks like a credential may ever reach a committed file.
+ * Checked on every write, not just on the validate command.
+ */
+const SECRET_MARKERS = [/ghp_[A-Za-z0-9]{20,}/, /github_pat_[A-Za-z0-9_]{20,}/, /\bBearer\s+[A-Za-z0-9._-]{20,}/, /cfut[A-Za-z0-9_-]{10,}/, /CLOUDFLARE_API_TOKEN/, /-----BEGIN [A-Z ]*PRIVATE KEY-----/];
+
+function assertNoSecrets(path, text) {
+  for (const marker of SECRET_MARKERS) {
+    if (marker.test(text)) throw new Error(`refusing to write ${path}: it contains what looks like a credential (${marker.source})`);
+  }
+}
+
+const writeJson = (path, value) => {
+  const text = JSON.stringify(value);
+  assertNoSecrets(path, text);
+  writeFileSync(join(ROOT, path), text);
+};
+const now = () => new Date().toISOString();
+
+const chapters = readJson('chapters.json', {});
+const library = {};
+for (const section of SECTIONS) {
+  const rows = readJson(`library/${section}.json`, null);
+  if (Array.isArray(rows)) library[section] = rows;
+}
+
+
+/** A record that arrived wrapped in {set:{...}} is flattened once, inner fields winning. */
+function unwrapRecord(record) {
+  if (!record || typeof record !== 'object') return record;
+  if (!record.set || typeof record.set !== 'object') return record;
+  const { set, ...rest } = record;
+  return { ...rest, ...set };
+}
+
+const isWrapped = (record) => Boolean(record && typeof record === 'object' && record.set && typeof record.set === 'object');
+
+const touched = { files: new Set(), notes: [] };
+const note = (text) => {
+  touched.notes.push(text);
+  console.log(text);
+};
+
+function findWork(id, onlySection) {
+  for (const [section, rows] of Object.entries(library)) {
+    if (onlySection && section !== onlySection) continue;
+    const index = rows.findIndex((w) => String(w.id) === String(id));
+    if (index !== -1) return { section, rows, index, work: rows[index] };
+  }
+  return null;
+}
+
+function findEntry({ id, slug }) {
+  if (slug && chapters[slug]) return { key: slug, entry: chapters[slug] };
+  if (id) {
+    const found = findWork(id);
+    const sourceSlug = found?.work?.read_source?.slug;
+    if (sourceSlug && chapters[sourceSlug]) return { key: sourceSlug, entry: chapters[sourceSlug] };
+    const key = Object.keys(chapters).find((k) => k === id || chapters[k]?.slug === id || chapters[k]?.slug === sourceSlug);
+    if (key) return { key, entry: chapters[key] };
+  }
+  return null;
+}
+
+/** After a chapter change, bring the work's own counters in line with chapters.json. */
+function syncLibraryCounts(key) {
+  const entry = chapters[key];
+  if (!entry) return;
+  const numbers = (entry.chapters || []).map(Number);
+  const max = numbers.length ? Math.max(...numbers) : 0;
+  for (const [section, rows] of Object.entries(library)) {
+    const index = rows.findIndex((w) => String(w.read_source?.slug || '') === String(key));
+    if (index === -1) continue;
+    rows[index] = { ...rows[index], latest_chapter: max, chapters: numbers.length };
+    touched.files.add(`library/${section}.json`);
+    return;
+  }
+}
+
+const requireWork = (payload) => {
+  const found = findWork(payload?.id, payload?.section);
+  if (!found) throw new Error(`work not found: ${payload?.id}${payload?.section ? ` in ${payload.section}` : ''}`);
+  return found;
+};
+
+/* ---------------------------------------------------------------- the commands */
+const COMMANDS = {
+  'work.add'({ section, work }) {
+    if (!SECTIONS.includes(section)) throw new Error(`unknown section: ${section}`);
+    work = unwrapRecord(work);
+    if (isWrapped(work)) throw new Error('work still carries a set wrapper after unwrapping');
+    if (!work?.id) throw new Error('work.id is required');
+    if (findWork(work.id)) throw new Error(`work already exists: ${work.id}`);
+    const row = { section, ...work };
+    library[section] = [...library[section], row];
+    touched.files.add(`library/${section}.json`);
+    note(`added ${work.id} to ${section}`);
+    return { id: work.id, section };
+  },
+
+  'work.update'({ id, fields }) {
+    if (!fields || typeof fields !== 'object') throw new Error('fields is required');
+    if (fields.set && typeof fields.set === 'object') fields = { ...fields, ...fields.set, set: undefined };
+    delete fields.set;
+    const { section, rows, index, work } = requireWork({ id });
+    const allowed = [
+      'title_arabic', 'title_english', 'title_original', 'description_arabic', 'cover_url', 'author', 'artist',
+      'genres', 'country', 'year', 'status', 'chapters', 'volumes', 'rating', 'rating_source', 'rating_count',
+      'language', 'source_url', 'sources', 'latest_chapter', 'chapter1_pages', 'read_source', 'source_label', 'section',
+      'unavailable', 'unavailable_reason', 'chapters_original', 'read_status', 'read_status_note', 'watch_links',
+    ];
+    const rejected = Object.keys(fields).filter((k) => !allowed.includes(k) && k !== 'id' && k !== 'title');
+    if (rejected.length) throw new Error(`fields not allowed: ${rejected.join(', ')}`);
+    // 'title' is not a library field: it is the heading of the chapters.json entry, so the
+    // reader and the catalogue show the same name.
+    const chapterTitle = fields.title === undefined ? null : String(fields.title).trim();
+    delete fields.title;
+    if (chapterTitle !== null) {
+      const entry = findEntry({ id });
+      if (entry) {
+        entry.entry.title = chapterTitle;
+        touched.files.add('chapters.json');
+        note(`chapters.json: ${entry.key} title = ${chapterTitle}`);
+      } else {
+        note(`chapters.json: no entry for ${id}, title left alone`);
+      }
+    }
+    if (fields.section && fields.section !== section) {
+      if (!SECTIONS.includes(fields.section)) throw new Error(`unknown section: ${fields.section}`);
+      const moved = { ...work, ...fields };
+      library[section] = rows.filter((_, i) => i !== index);
+      library[fields.section] = [...library[fields.section], moved];
+      touched.files.add(`library/${section}.json`);
+      touched.files.add(`library/${fields.section}.json`);
+      note(`moved ${id}: ${section} -> ${fields.section}`);
+      return { id, moved: fields.section };
+    }
+    rows[index] = { ...work, ...fields };
+    touched.files.add(`library/${section}.json`);
+    note(`updated ${id}: ${Object.keys(fields).join(', ')}`);
+    return { id, updated: Object.keys(fields) };
+  },
+
+  'work.delete'({ id }) {
+    const { section, rows, index, work } = requireWork({ id });
+    const answer = rows[index];
+    library[section] = rows.filter((_, i) => i !== index);
+    touched.files.add(`library/${section}.json`);
+    note(`deleted ${id} from ${section}`);
+    return { id, deleted: answer.title_arabic || answer.title_english || id, section };
+  },
+
+  'work.cover'({ id, cover_url }) {
+    if (!cover_url) throw new Error('cover_url is required');
+    const { section, rows, index } = requireWork({ id });
+    rows[index] = { ...rows[index], cover_url: String(cover_url) };
+    touched.files.add(`library/${section}.json`);
+    note(`cover of ${id} -> ${cover_url}`);
+    return { id, cover_url };
+  },
+
+  /**
+   * Point one work at a source. The slug is the caller's: a work id is not a slug
+   * on any source, so it is never used as one (that is how nine fx -> rq works
+   * ended up asking riwaq for a work id and getting 404).
+   */
+  'work.source'(payload) {
+    const { id, source, slug, chapter } = payload || {};
+    const { section, rows, index } = requireWork({ id });
+    const row = rows[index];
+    const kind = String(source || '').trim();
+    if (!kind) throw new Error('source is required');
+    const previous = row.read_source || {};
+    const previousKind = previous.kind ? String(previous.kind) : '';
+    const previousSlug = previous.slug ? String(previous.slug) : '';
+    const given = slug === undefined || slug === null ? '' : String(slug).trim();
+    if (given && !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(given)) throw new Error(`slug "${given}" is not a source slug`);
+    let nextSlug = given;
+    if (!nextSlug) {
+      if (previousSlug && (!previousKind || previousKind === kind)) nextSlug = previousSlug;
+      else if (previousSlug) throw new Error(`slug is required: ${id} moves from ${previousKind}:${previousSlug} to ${kind} — pass the ${kind} slug, never the work id`);
+      else throw new Error(`slug is required: ${id} has no ${kind} slug yet — pass the ${kind} slug`);
+    }
+    const warning = nextSlug === id ? 'slug equals the work id: the source answers 404 unless the work really is keyed by its id' : null;
+    const base = { mr: 'https://mangarabi.com', m9: 'https://man9a.net', mt: 'https://mangatime.org', rq: 'https://riwaqmanhwa.com', fx: 'https://fareeqx.com', az: 'https://azorafly.com' }[kind] || '';
+    // Optional explicit base for the chapters.json entry (mangatime series urls, for example).
+    // Anything that is not a plain http(s) url is refused instead of written.
+    const requestedBase = payload.base === undefined || payload.base === null || payload.base === ''
+      ? ''
+      : String(payload.base).trim();
+    if (requestedBase && !/^https?:\/\/[^\s]+$/i.test(requestedBase)) {
+      throw new Error(`base "${requestedBase}" is not an http(s) url`);
+    }
+    const read_source = { kind, slug: nextSlug, chapter: Number(chapter || previous.chapter || 1) };
+    const nextRow = { ...row, read_source };
+    if (payload.source_url) nextRow.source_url = String(payload.source_url);
+    if (payload.source_label) nextRow.source_label = String(payload.source_label);
+    rows[index] = nextRow;
+    touched.files.add(`library/${section}.json`);
+
+    // chapters.json is keyed by the source slug. Move the entry this work owned
+    // onto the new slug so the importer stops reading the stale key.
+    let oldKey = null;
+    let moved = null;
+    if (previousSlug && previousSlug !== nextSlug) {
+      oldKey = Object.keys(chapters).find((key) => key === previousSlug || key === id || String(chapters[key]?.slug || '') === previousSlug) || null;
+      if (oldKey && oldKey !== nextSlug) {
+        moved = chapters[oldKey];
+        delete chapters[oldKey];
+      }
+    }
+    const existing = chapters[nextSlug];
+    if (existing || moved) {
+      const entry = existing || moved;
+      const numbers = [...new Set([...(moved?.chapters || []), ...(existing?.chapters || [])].map(Number))].filter((n) => n > 0).sort((a, b) => a - b);
+      const parked = [...new Set([...(moved?.unavailable || []), ...(existing?.unavailable || [])].map(Number))].filter((n) => n > 0).sort((a, b) => a - b);
+      chapters[nextSlug] = {
+        ...entry,
+        source: kind,
+        slug: nextSlug,
+        base: requestedBase || entry.base || base,
+        chapters: numbers.length ? numbers : entry.chapters || [],
+        slugs: { ...(entry.slugs || {}), [kind]: nextSlug },
+      };
+      if (parked.length) chapters[nextSlug].unavailable = parked;
+      touched.files.add('chapters.json');
+      if (moved && !existing) note(`chapters.json: moved ${oldKey} -> ${nextSlug} (${numbers.length} chapters kept)`);
+      else note(`chapters.json: ${nextSlug} now reads from ${kind}`);
+    } else {
+      chapters[nextSlug] = {
+        title: nextRow.title_arabic || nextRow.title_english || nextRow.id,
+        source: kind,
+        slug: nextSlug,
+        kind: section.includes('manhua') ? 'manhua' : 'manhwa',
+        base: requestedBase || base,
+        chapters: [],
+        slugs: { [kind]: nextSlug },
+      };
+      touched.files.add('chapters.json');
+      note(`chapters.json: created entry for ${nextSlug} (${kind})`);
+    }
+    note(`linked ${id} -> ${kind}:${nextSlug} (chapter ${read_source.chapter})`);
+    if (warning) note(`warning: ${id} ${warning}`);
+    return { id, read_source, chaptersKey: nextSlug, migratedFrom: moved && !existing ? oldKey : null, warning };
+  },
+
+  /**
+   * Merge one work row into another. Nothing is lost: the absorbed row's id and
+   * titles become aliases on the surviving row, and every field it carried that
+   * the survivor was missing is copied over. Chapters and page lists are unioned
+   * into the chapters.json entry. The whole thing is written to admin/merge-log.json.
+   */
+  'work.merge'({ keep, merge, keepSection, mergeSection }) {
+    if (!keep || !merge) throw new Error('keep and merge are required');
+    if (keep === merge && keepSection === mergeSection) throw new Error('keep and merge are the same row');
+    const survivor = requireWork({ id: keep, section: keepSection });
+    const absorbed = requireWork({ id: merge, section: mergeSection });
+    if (survivor.section === absorbed.section && survivor.index === absorbed.index) throw new Error('keep and merge are the same row');
+    const rowA = survivor.work;
+    const rowB = absorbed.work;
+    const merged = { ...rowB, ...rowA };
+
+    const fillIfEmpty = ['title_arabic', 'title_english', 'title_original', 'description_arabic', 'cover_url', 'author', 'artist', 'country', 'year', 'status', 'language', 'source_url', 'source_label'];
+    const copied = [];
+    for (const field of fillIfEmpty) {
+      if ((merged[field] === undefined || merged[field] === null || merged[field] === '') && rowB[field]) {
+        merged[field] = rowB[field];
+        copied.push(field);
+      }
+    }
+    merged.genres = [...new Set([...(rowA.genres || []), ...(rowB.genres || [])])];
+    merged.sources = [...(rowA.sources || []), ...(rowB.sources || [])].filter((s, i, all) => all.findIndex((x) => x?.url === s?.url) === i);
+    merged.aliases = [...new Set([...(rowA.aliases || []), ...(rowB.aliases || []), merge, ...(rowB.title_arabic ? [rowB.title_arabic] : []), ...(rowB.title_english ? [rowB.title_english] : [])])].filter((a) => a !== keep);
+
+    // keep a real reading source over a placeholder one
+    const rank = (source) => (source?.kind === 'static' || !source?.kind ? 0 : 1);
+    merged.read_source = rank(rowA.read_source) >= rank(rowB.read_source) ? rowA.read_source : rowB.read_source;
+
+    // union any chapter numbers either row carried inline
+    const inline = [...new Set([...(rowA.read_source?.chapters || []), ...(rowB.read_source?.chapters || [])].map(Number))].filter((n) => n > 0);
+    const slug = merged.read_source?.slug;
+    if (slug) {
+      const entry = chapters[slug] || (chapters[slug] = { title: merged.title_arabic || merged.title_english || keep, source: merged.read_source.kind, slug, kind: survivor.section.includes('manhua') ? 'manhua' : 'manhwa', base: '', chapters: [] });
+      if (inline.length) entry.chapters = [...new Set([...(entry.chapters || []).map(Number), ...inline])].sort((a, b) => a - b);
+      merged.latest_chapter = entry.chapters?.length ? Math.max(...entry.chapters.map(Number)) : merged.latest_chapter;
+      merged.chapters = (entry.chapters || []).length || merged.chapters;
+      touched.files.add('chapters.json');
+    }
+
+    // A merged-away work can own hosted pages or a cover the survivor lacks. Neither may
+    // vanish with the row: hosted pages move onto the survivor's entry, and the cover entry
+    // is handed over before the absorbed key is dropped from covers.json.
+    const absorbedSlug = absorbed.work.read_source?.slug;
+    const absorbedEntry = absorbedSlug ? chapters[absorbedSlug] : null;
+    const survivorEntry = slug ? chapters[slug] : null;
+    let pagesMoved = 0;
+    if (absorbedEntry && survivorEntry && absorbedSlug !== slug) {
+      const held = Object.keys(absorbedEntry.pages || {});
+      if (held.length && !Object.keys(survivorEntry.pages || {}).length) {
+        survivorEntry.pages = { ...absorbedEntry.pages };
+        if (absorbedEntry.chapter_meta) survivorEntry.chapter_meta = { ...absorbedEntry.chapter_meta };
+        if (absorbedEntry.hosted) survivorEntry.hosted = absorbedEntry.hosted;
+        survivorEntry.chapters = [...new Set([...(survivorEntry.chapters || []).map(Number), ...held.map(Number), ...(absorbedEntry.chapters || []).map(Number)])].sort((a, b) => a - b);
+        // the entry's list can be shorter than the row's real count: never lower it
+        merged.chapters = Math.max(Number(merged.chapters) || 0, survivorEntry.chapters.length);
+        merged.latest_chapter = Math.max(Number(merged.latest_chapter) || 0, ...survivorEntry.chapters.map(Number));
+        pagesMoved = held.length;
+        touched.files.add('chapters.json');
+        note(`${keep}: took ${held.length} hosted pages from ${absorbedSlug}`);
+      }
+    }
+    const coverMap = coversWrite || readJson('covers.json', {});
+    const absorbedCover = coverMap[merge];
+    let coverMoved = false;
+    if (absorbedCover) {
+      if (!coverMap[keep]) { coverMap[keep] = absorbedCover; coverMoved = true; }
+      delete coverMap[merge];
+      coversWrite = coverMap;
+      touched.files.add('covers.json');
+      note(`covers.json: ${merge} -> ${keep}${coverMoved ? ' (moved)' : ' (survivor already had one)'}`);
+    }
+
+    merged.merged_from = [...(rowA.merged_from || []), { id: merge, at: now(), copied }];
+    library[survivor.section][survivor.index] = merged;
+    library[absorbed.section] = absorbed.rows.filter((_, i) => i !== absorbed.index);
+    touched.files.add(`library/${survivor.section}.json`);
+    if (absorbed.section !== survivor.section) touched.files.add(`library/${absorbed.section}.json`);
+
+    // accumulate in memory: several merges in one batch must all reach the log
+    mergeLogWrite = mergeLogWrite || readJson('admin/merge-log.json', { entries: [] });
+    mergeLogWrite.entries = [{ at: now(), keep, merge, copied, pagesMoved, coverMoved, chapters: merged.chapters, latest_chapter: merged.latest_chapter, aliases: merged.aliases }, ...(mergeLogWrite.entries || [])].slice(0, 200);
+    touched.files.add('admin/merge-log.json');
+    note(`merged ${merge} into ${keep} (copied ${copied.length} fields, ${merged.chapters} chapters)`);
+    return { keep, merge, copied, pagesMoved, coverMoved, chapters: merged.chapters, latest_chapter: merged.latest_chapter, aliases: merged.aliases };
+  },
+
+  'chapter.add'({ id, slug, numbers }) {
+    const found = findEntry({ id, slug });
+    if (!found) throw new Error(`no chapters.json entry for ${id || slug}`);
+    // Chapter 0 is the prologue some sources publish; it is a real chapter, so it is kept
+    // and sorted first instead of being dropped.
+    const list = [...new Set([...(found.entry.chapters || []).map(Number), ...numbers.map(Number)].filter((n) => Number.isFinite(n) && n >= 0))].sort((a, b) => a - b);
+    found.entry.chapters = list;
+    if (list.includes(0)) {
+      found.entry.chapter_meta = { ...(found.entry.chapter_meta || {}), 0: { ...((found.entry.chapter_meta || {})[0] || {}), title: ((found.entry.chapter_meta || {})[0]?.title) || 'مقدمة' } };
+    }
+    touched.files.add('chapters.json');
+    syncLibraryCounts(found.key);
+    note(`${found.key}: chapters now ${list.length}`);
+    return { key: found.key, chapters: list.length };
+  },
+
+  'chapter.delete'({ id, slug, numbers }) {
+    const found = findEntry({ id, slug });
+    if (!found) throw new Error(`no chapters.json entry for ${id || slug}`);
+    const drop = new Set(numbers.map(Number));
+    found.entry.chapters = (found.entry.chapters || []).filter((n) => !drop.has(Number(n)));
+    for (const n of drop) {
+      if (found.entry.pages) delete found.entry.pages[String(n)];
+      if (found.entry.chapter_meta) delete found.entry.chapter_meta[String(n)];
+    }
+    touched.files.add('chapters.json');
+    syncLibraryCounts(found.key);
+    note(`${found.key}: removed ${[...drop].join(', ')}`);
+    return { key: found.key, removed: [...drop] };
+  },
+
+  'chapter.unavailable'({ id, slug, numbers, available }) {
+    const found = findEntry({ id, slug });
+    if (!found) throw new Error(`no chapters.json entry for ${id || slug}`);
+    const list = new Set((found.entry.unavailable || []).map(Number));
+    for (const n of numbers.map(Number)) {
+      if (available) list.delete(n);
+      else list.add(n);
+    }
+    found.entry.unavailable = [...list].sort((a, b) => a - b);
+    touched.files.add('chapters.json');
+    note(`${found.key}: unavailable = ${found.entry.unavailable.join(', ') || '(none)'}`);
+    return { key: found.key, unavailable: found.entry.unavailable };
+  },
+
+  'chapter.pages'({ id, slug, number, pages }) {
+    const found = findEntry({ id, slug });
+    if (!found) throw new Error(`no chapters.json entry for ${id || slug}`);
+    if (!Array.isArray(pages) || pages.length < 2) throw new Error('pages must hold at least two urls');
+    found.entry.pages = { ...(found.entry.pages || {}), [String(number)]: pages };
+    found.entry.chapter_meta = { ...(found.entry.chapter_meta || {}), [String(number)]: { source: 'manual', pages: pages.length, at: now() } };
+    found.entry.chapters = [...new Set([...(found.entry.chapters || []).map(Number), Number(number)])].sort((a, b) => a - b);
+    touched.files.add('chapters.json');
+    syncLibraryCounts(found.key);
+    note(`${found.key}: chapter ${number} -> ${pages.length} pages (manual)`);
+    return { key: found.key, number, pages: pages.length };
+  },
+
+
+  /** Several commands in one run, applied in order. Stops at the first failure. */
+  'batch'({ commands }) {
+    if (!Array.isArray(commands) || !commands.length) throw new Error('commands must be a non-empty array');
+    const results = [];
+    for (const [i, item] of commands.entries()) {
+      const handler = COMMANDS[String(item?.command || '')];
+      if (!handler) throw new Error(`batch[${i}]: unknown command ${item?.command}`);
+      if (item.command === 'batch') throw new Error(`batch[${i}]: nested batch`);
+      try {
+        results.push({ index: i, command: item.command, result: handler(item.payload || {}) });
+      } catch (error) {
+        throw new Error(`batch[${i}] ${item.command} failed: ${error.message}`);
+      }
+    }
+    note(`batch: ${results.length} commands applied`);
+    return results;
+  },
+
+
+  /**
+   * Apply a patch file that travelled with the repo instead of inside the command.
+   * The workflow input caps a command at ~65KB, so a 900-work description batch cannot
+   * ride in the command: it is committed as admin/batches/<name>.json and read here.
+   * Each entry is {id, section?, after:{field:value}}; a field is only written when it is
+   * still empty unless overwrite:true. One bad id never stops the batch.
+   */
+  'patch.batch'(payload) {
+    const file = String((payload && payload.file) || '').trim();
+    if (!/^admin\/batches\/[A-Za-z0-9._-]+\.json$/.test(file)) throw new Error('file must be admin/batches/<name>.json');
+    const batch = readJson(file, null);
+    if (!batch) throw new Error(`cannot read ${file}`);
+    const updates = Array.isArray(batch) ? batch : batch.updates;
+    if (!Array.isArray(updates) || !updates.length) throw new Error(`${file} holds no updates`);
+    const overwrite = payload && payload.overwrite === true;
+    const applied = [];
+    const skipped = [];
+    const failed = [];
+    for (const item of updates) {
+      const id = String(item?.id || '').trim();
+      const fields = item?.after && typeof item.after === 'object' ? item.after : item?.fields;
+      if (!id || !fields) { failed.push({ id: id || '(none)', reason: 'missing id or fields' }); continue; }
+      // the batch's own section label can be stale: fall back to a search across sections
+      const found = findWork(id, item.section) || (item.section ? findWork(id) : null);
+      if (!found) { failed.push({ id, reason: 'not-found' }); continue; }
+      const changes = {};
+      for (const [key, value] of Object.entries(fields)) {
+        const current = found.work[key];
+        const empty = current === undefined || current === null || String(current).trim() === '';
+        if (!overwrite && !empty) continue;
+        changes[key] = value;
+      }
+      if (!Object.keys(changes).length) { skipped.push(id); continue; }
+      try {
+        COMMANDS['work.update']({ id, fields: changes });
+        applied.push(id);
+      } catch (error) {
+        failed.push({ id, reason: error.message });
+      }
+    }
+    note(`patch.batch ${file}: ${applied.length} applied, ${skipped.length} already filled, ${failed.length} failed`);
+    return { file, applied: applied.length, skipped: skipped.length, failedCount: failed.length, failed: failed.slice(0, 40) };
+  },
+
+  /** Flatten every record that still carries a {set:{...}} wrapper. */
+  'set.fix'() {
+    const fixed = [];
+    for (const section of Object.keys(library)) {
+      let count = 0;
+      library[section] = library[section].map((record) => {
+        if (!isWrapped(record)) return record;
+        count += 1;
+        const flat = unwrapRecord(record);
+        delete flat.set;
+        return flat;
+      });
+      if (count) {
+        touched.files.add(`library/${section}.json`);
+        fixed.push({ section, count });
+      }
+    }
+    const total = fixed.reduce((n, f) => n + f.count, 0);
+    note(`set.fix: flattened ${total} records ${JSON.stringify(fixed)}`);
+    return { total, bySection: fixed };
+  },
+
+  /** Read-only check: how many records still carry a wrapper, or any known field as an object. */
+  validate() {
+    const problems = [];
+    let wrapped = 0;
+    for (const [section, rows] of Object.entries(library)) {
+      for (const record of rows) {
+        if (isWrapped(record)) {
+          wrapped += 1;
+          problems.push({ id: record.id, section, problem: 'set-wrapper' });
+          continue;
+        }
+        for (const field of ['title_arabic', 'title_english', 'title_original', 'description_arabic', 'cover_url', 'status', 'language']) {
+          if (record[field] && typeof record[field] === 'object') problems.push({ id: record.id, section, problem: `object-in-${field}` });
+        }
+      }
+    }
+    // credential scan over everything we own
+    const scanTargets = ['chapters.json', 'library/index.json', 'admin/import-log.json', 'admin/merge-log.json', 'admin/quality.json', 'admin/duplicates.json'];
+    for (const section of Object.keys(library)) scanTargets.push(`library/${section}.json`);
+    let secrets = 0;
+    for (const target of scanTargets) {
+      let text = '';
+      try {
+        text = readFileSync(join(ROOT, target), 'utf8');
+      } catch {
+        continue;
+      }
+      for (const marker of SECRET_MARKERS) {
+        if (marker.test(text)) {
+          secrets += 1;
+          problems.push({ file: target, problem: 'credential-like-value' });
+        }
+      }
+    }
+    note(`validate: ${wrapped} wrapped records, ${problems.length} problems, ${secrets} files with credentials`);
+    return { wrapped, secrets, problems: problems.slice(0, 100), problemCount: problems.length };
+  },
+
+
+  /**
+   * Write one novel chapter as a repo file: novels/<work>/<chapter>.json plus the
+   * work's index.json. Text never goes to D1 — git holds it and Pages serves it.
+   */
+  'novel.write'(payload) {
+    return writeNovelFile(payload);
+  },
+
+  'novel.import': (payload) => novelImport(payload),
+
+  'source.probe': (payload) => sourceProbe(payload),
+
+  'covers.set': (payload) => coversSet(payload),
+
+  'novel.zip': (payload) => novelZip(payload),
+
+  'quality.report'() {
+    return qualityReport();
+  },
+
+  export() {
+    const payload = {
+      app: 'kira-universe',
+      exportedAt: now(),
+      library: Object.fromEntries(SECTIONS.filter((s) => library[s]).map((s) => [s, library[s]])),
+      chapters,
+    };
+    touched.files.add('admin/export.json');
+    note(`export: ${Object.values(library).reduce((n, rows) => n + rows.length, 0)} works, ${Object.keys(chapters).length} chapter entries`);
+    return { bytes: JSON.stringify(payload).length, path: 'admin/export.json' };
+  },
+
+  'import.apply'({ data, dryRun }) {
+    if (!data || typeof data !== 'object') throw new Error('data is required');
+    const report = { sections: {}, chapters: 0 };
+    for (const [section, rows] of Object.entries(data.library || {})) {
+      if (!SECTIONS.includes(section) || !Array.isArray(rows)) continue;
+      rows = rows.map(unwrapRecord);
+      const before = library[section]?.length || 0;
+      library[section] = rows;
+      report.sections[section] = { before, after: rows.length };
+      touched.files.add(`library/${section}.json`);
+    }
+    if (data.chapters && typeof data.chapters === 'object') {
+      const before = Object.keys(chapters).length;
+      for (const [key, entry] of Object.entries(data.chapters)) chapters[key] = entry;
+      report.chapters = { before, after: Object.keys(chapters).length };
+      touched.files.add('chapters.json');
+    }
+    note(`import: ${JSON.stringify(report)}${dryRun ? ' (dry run)' : ''}`);
+    return report;
+  },
+};
+
+/* ------------------------------------------------------------- novel text */
+// man9a serves a novel chapter as an <article> of <p> lines: text, no images. The
+// reader serves novels from the repo (`novels/<work>/index.json` + `<n>.json`), so an
+// import writes files and the reader never calls the source.
+const NOVEL_JUNK = [/^ترجمة\s*:/, /^المصدر\s*:/, /^نهاية الفصل\s*[0-9.]*\s*$/, /^يتبع/, /^فريق الترجمة/, /^رابط الترجمة/];
+
+const decodeEntities = (text) =>
+  text
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#([0-9]+);/g, (_, dec) => String.fromCodePoint(Number(dec)))
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&');
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function fetchText(url, timeoutMs = 30000) {
+  const response = await fetch(url, {
+    headers: { accept: 'text/html', 'user-agent': 'Mozilla/5.0 (compatible; kira-universe-importer)' },
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return response.text();
+}
+
+function novelParagraphs(html) {
+  const article = html.match(/<article[^>]*>([\s\S]*?)<\/article>/);
+  if (!article) return [];
+  const paras = [];
+  for (const match of article[1].matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)) {
+    const text = decodeEntities(match[1].replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
+    if (!text || NOVEL_JUNK.some((re) => re.test(text))) continue;
+    paras.push(text);
+  }
+  return paras;
+}
+
+function novelChapterTitle(html, number) {
+  const heading = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+  if (heading) {
+    const text = decodeEntities(heading[1].replace(/<[^>]+>/g, ' '))
+      .replace(/\s+/g, ' ')
+      .trim()
+      .replace(/^رواية\s+/, '')
+      .replace(/\s*مترجم(ة)?\s*للعربية\s*$/, '')
+      .replace(/\s*مترجم(ة)?\s*$/, '');
+    // "the return of the mount hua sect — الفصل 5": the work title is already on the
+    // page, so keep the chapter part only.
+    const tail = text.split(/\s+—\s+/).pop();
+    if (tail && tail !== text) return tail;
+    if (text) return text;
+  }
+  return `الفصل ${number}`;
+}
+
+/**
+ * Write one novel chapter as a repo file: novels/<work>/<chapter>.json plus the
+ * work's index.json. Text never goes to D1 — git holds it and Pages serves it.
+ */
+function writeNovelFile(payload) {
+  const { work, chapter, title, paras, work_title } = payload || {};
+  if (!work || !/^[a-z0-9-]+$/i.test(String(work))) throw new Error('work must be a simple slug');
+  const number = Number(chapter);
+  if (!Number.isFinite(number) || number <= 0) throw new Error('chapter must be a positive number');
+  if (!Array.isArray(paras) || !paras.length) throw new Error('paras must be a non-empty array');
+  if (paras.some((p) => typeof p !== 'string')) throw new Error('paras must hold strings only');
+
+  const chapterBody = { title: String(title || `Chapter ${number}`), paras };
+  const chapterText = JSON.stringify(chapterBody);
+  if (chapterText.length > 200 * 1024) throw new Error(`chapter is ${Math.round(chapterText.length / 1024)}KB — the cap is 200KB`);
+
+  let index = { title: '', chapters: [] };
+  try {
+    index = JSON.parse(readFileSync(join(ROOT, `novels/${work}/index.json`), 'utf8'));
+  } catch {
+    /* first chapter of a new work */
+  }
+  const storedTitle = String(index.title || '');
+  const givenWorkTitle = work_title ? String(work_title).trim() : '';
+  if (givenWorkTitle && (!storedTitle || storedTitle === String(work))) index.title = givenWorkTitle;
+  if (!index.title) index.title = String(work);
+  const chars = paras.reduce((n, p) => n + p.length, 0);
+  const rows = (index.chapters || []).filter((row) => Number(row.n) !== number);
+  rows.push({ n: number, title: chapterBody.title, paras: paras.length, chars });
+  index.chapters = rows.sort((a, b) => Number(a.n) - Number(b.n));
+
+  const others = index.chapters.filter((row) => Number(row.n) !== number && Number(row.chars) > 0);
+  if (others.length >= 3) {
+    const average = others.reduce((sum, row) => sum + Number(row.chars), 0) / others.length;
+    if (chars > average * 10) throw new Error(`chapter is ${chars} chars — more than ten times this work's average (${Math.round(average)})`);
+  }
+  const indexText = JSON.stringify(index);
+  if (indexText.length > 200 * 1024) throw new Error(`index.json for ${work} would be ${Math.round(indexText.length / 1024)}KB — the cap is 200KB`);
+
+  pendingNovelFiles.set(`novels/${work}/${number}.json`, chapterText);
+  pendingNovelFiles.set(`novels/${work}/index.json`, indexText);
+  touched.files.add(`novels/${work}/${number}.json`);
+  touched.files.add(`novels/${work}/index.json`);
+  note(`novel.write: ${work} chapter ${number} (${paras.length} paragraphs, ${chars} chars)`);
+  return { work, chapter: number, paragraphs: paras.length, chars, chaptersInIndex: index.chapters.length };
+}
+
+/**
+ * Import a novel's text from a source into novels/<work>/. Chapters are written one
+ * at a time with a gap between fetches: the sources answer 502 when they are hit in
+ * parallel. The run stops when its budget is spent and reports the next number, so a
+ * long novel is imported over several runs instead of one that times out.
+ */
+async function novelImport(payload) {
+  const { work, slug, numbers, from, to, work_title, budgetMinutes } = payload || {};
+  if (!work || !/^[a-z0-9-]+$/i.test(String(work))) throw new Error('work must be a simple slug');
+  const sourceSlug = String(slug || work);
+  if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(sourceSlug)) throw new Error(`slug "${sourceSlug}" is not a source slug`);
+  const base = String(payload.base || 'https://man9a.net').replace(/\/+$/, '');
+  const gap = Math.max(1000, Number(payload.gap) || 3000);
+  const budgetMs = Math.max(2, Number(budgetMinutes) || 25) * 60000;
+  const startedAt = Date.now();
+
+  let list = Array.isArray(numbers) ? numbers.map(Number).filter((n) => n > 0) : [];
+  if (!list.length) {
+    const first = Number(from) || 1;
+    const last = Number(to) || first;
+    if (last < first) throw new Error('to must be >= from');
+    if (last - first > 900) throw new Error('ask for at most 900 chapters in one run');
+    for (let n = first; n <= last; n += 1) list.push(n);
+  }
+  list = [...new Set(list)].sort((a, b) => a - b);
+
+  const written = [];
+  const failed = [];
+  let stoppedAt = null;
+  for (const number of list) {
+    if (Date.now() - startedAt > budgetMs) {
+      stoppedAt = number;
+      break;
+    }
+    try {
+      const html = await fetchText(`${base}/read/${sourceSlug}/${number}`);
+      const paras = novelParagraphs(html);
+      if (!paras.length) throw new Error('no-text');
+      writeNovelFile({ work, chapter: number, title: novelChapterTitle(html, number), paras, work_title });
+      written.push(number);
+    } catch (error) {
+      failed.push({ number, reason: error.message });
+    }
+    await sleep(gap);
+  }
+  note(`novel.import ${work}: ${written.length} written, ${failed.length} failed${stoppedAt ? `, stopped before ${stoppedAt}` : ''}`);
+  return {
+    work,
+    sourceSlug,
+    written: written.length,
+    first: written[0] ?? null,
+    last: written[written.length - 1] ?? null,
+    failed: failed.slice(0, 12),
+    nextFrom: stoppedAt ?? null,
+  };
+}
+
+/**
+ * Ask a source whether it answers for a slug before the panel saves the link. The
+ * answer lands in admin/source-probe.json, which the panel polls — the panel itself
+ * cannot fetch a source (CORS), and this runs where the importer runs.
+ */
+async function sourceProbe(payload) {
+  const kind = String((payload && payload.kind) || '').trim();
+  const slug = String((payload && payload.slug) || '').trim();
+  if (!kind || !slug) throw new Error('kind and slug are required');
+  const startedAt = Date.now();
+  let result;
+  try {
+    const { ADAPTERS } = await import('./sources.mjs');
+    const adapter = ADAPTERS[kind];
+    if (!adapter) throw new Error(`unknown source: ${kind}`);
+    const chapters = await adapter.listChapters(slug);
+    const numbers = chapters.map((c) => Number(c.number)).filter((n) => Number.isFinite(n) && n > 0).sort((a, b) => a - b);
+    if (!numbers.length) throw new Error('no-chapters');
+    result = { ok: true, kind, slug, chapters: numbers.length, first: numbers[0], last: numbers[numbers.length - 1], external: Boolean(adapter.external) };
+  } catch (error) {
+    result = { ok: false, kind, slug, error: error.message };
+  }
+  probeWrite = { at: now(), ms: Date.now() - startedAt, ...result };
+  touched.files.add('admin/source-probe.json');
+  note(`source.probe ${kind}:${slug} -> ${result.ok ? `${result.chapters} chapters (${result.first}..${result.last})` : result.error}`);
+  return probeWrite;
+}
+
+/**
+ * Write the reader's cover map (the repo-root covers.json, the only official path:
+ * the app fetches /universe/covers.json). Takes one id/cover_url pair or an items map.
+ */
+function coversSet(payload) {
+  const { id, cover_url, items } = payload || {};
+  const incoming = items && typeof items === 'object' ? items : id && cover_url ? { [id]: cover_url } : null;
+  if (!incoming) throw new Error('pass {id, cover_url} or {items: {id: url}}');
+  const covers = readJson('covers.json', {});
+  let changed = 0;
+  for (const [key, url] of Object.entries(incoming)) {
+    const value = String(url || '').trim();
+    if (!key || !value) continue;
+    if (covers[key] === value) continue;
+    covers[key] = value;
+    changed += 1;
+  }
+  coversWrite = covers;
+  touched.files.add('covers.json');
+  note(`covers.set: ${changed} changed, ${Object.keys(covers).length} entries`);
+  return { changed, entries: Object.keys(covers).length };
+}
+
+/* ------------------------------------------------------------------ zip + bulk */
+// A novel batch arrives as a zip (the workflow input caps a command at ~65KB, so the
+// text cannot travel inside the command). This reads the zip the runner downloads and
+// writes every novels/<work>/<n>.json it holds — never over a file that exists.
+function unzipEntries(buf) {
+  let eocd = -1;
+  for (let i = buf.length - 22; i >= Math.max(0, buf.length - 66000); i -= 1) {
+    if (buf.readUInt32LE(i) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('not a zip (no end-of-central-directory)');
+  const count = buf.readUInt16LE(eocd + 10);
+  let off = buf.readUInt32LE(eocd + 16);
+  const out = [];
+  for (let n = 0; n < count; n += 1) {
+    if (off + 46 > buf.length || buf.readUInt32LE(off) !== 0x02014b50) break;
+    const method = buf.readUInt16LE(off + 10);
+    const compSize = buf.readUInt32LE(off + 20);
+    const nameLen = buf.readUInt16LE(off + 28);
+    const extraLen = buf.readUInt16LE(off + 30);
+    const commentLen = buf.readUInt16LE(off + 32);
+    const localOff = buf.readUInt32LE(off + 42);
+    const name = buf.slice(off + 46, off + 46 + nameLen).toString('utf8');
+    const localNameLen = buf.readUInt16LE(localOff + 26);
+    const localExtraLen = buf.readUInt16LE(localOff + 28);
+    const dataStart = localOff + 30 + localNameLen + localExtraLen;
+    const raw = buf.slice(dataStart, dataStart + compSize);
+    let data;
+    if (method === 0) data = raw;
+    else if (method === 8) data = inflateRawSync(raw);
+    else throw new Error(`zip entry ${name}: unsupported method ${method}`);
+    out.push({ name, data });
+    off += 46 + nameLen + extraLen + commentLen;
+  }
+  return out;
+}
+
+async function novelZip(payload) {
+  const url = String((payload && payload.url) || '').trim();
+  const prefix = String((payload && payload.prefix) || 'novels/');
+  if (!/^https?:\/\//i.test(url)) throw new Error('url must be an http(s) link to a zip');
+  const res = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(180000) });
+  if (!res.ok) throw new Error(`download failed: HTTP ${res.status}`);
+  const buf = Buffer.from(await res.arrayBuffer());
+  if (buf.length < 1024) throw new Error(`download too small: ${buf.length} bytes`);
+  const entries = unzipEntries(buf);
+  const written = [];
+  const conflicts = [];
+  const skipped = [];
+  for (const entry of entries) {
+    const name = entry.name.replace(/^\.?\//, '');
+    if (!name.startsWith(prefix) || name.endsWith('/')) continue;
+    if (!/^novels\/[a-z0-9._-]+\/[a-z0-9._-]+\.json$/i.test(name)) { skipped.push(name); continue; }
+    if (existsSync(join(ROOT, name)) || pendingNovelFiles.has(name)) { conflicts.push(name); continue; }
+    const text = entry.data.toString('utf8');
+    assertNoSecrets(name, text);
+    pendingNovelFiles.set(name, text);
+    touched.files.add(name);
+    written.push(name);
+  }
+  note(`novel.zip: ${written.length} files written from a ${buf.length}-byte zip, ${conflicts.length} conflicts`);
+  return { bytes: buf.length, entries: entries.length, written: written.length, first: written.slice(0, 3), conflicts: conflicts.slice(0, 10), skipped: skipped.slice(0, 5) };
+}
+
+/* -------------------------------------------------------------- quality report */
+let lastQualityItems = [];
+let mergeLogWrite = null;
+let probeWrite = null;
+let coversWrite = null;
+const pendingNovelFiles = new Map(); // path -> content written by novel.write
+function qualityReport() {
+  const items = [];
+  const totals = { works: 0, missing_cover: 0, missing_arabic: 0, no_chapters: 0, no_source: 0, source_not_in_chapters: 0, slug_is_work_id: 0, gaps: 0, unavailable: 0, failed_imports: 0 };
+  const importLog = readJson('admin/import-log.json', { errors: [] });
+  const failedSlugs = new Set((importLog.errors || []).filter((e) => Date.now() - Date.parse(e.at) < 7 * 864e5).map((e) => e.work));
+
+  for (const [section, rows] of Object.entries(library)) {
+    for (const work of rows) {
+      totals.works += 1;
+      const problems = [];
+      if (!work.cover_url) problems.push({ code: 'missing_cover', fix: 'work.cover' });
+      if (!work.title_arabic) problems.push({ code: 'missing_arabic', fix: 'work.update' });
+      const sourceSlug = work.read_source?.slug;
+      if (!sourceSlug) problems.push({ code: 'no_source', fix: 'work.source' });
+      const entry = sourceSlug ? chapters[sourceSlug] : null;
+      if (sourceSlug && !entry) problems.push({ code: 'source_not_in_chapters', fix: 'work.source' });
+      if (sourceSlug && String(sourceSlug) === String(work.id)) problems.push({ code: 'slug_is_work_id', fix: 'work.source', detail: 'read_source.slug is the work id, so the source answers 404' });
+      const numbers = (entry?.chapters || []).map(Number).sort((a, b) => a - b);
+      const imageWork = sourceSlug && !['novel', 'static'].includes(String(work.read_source?.kind || ''));
+      if (imageWork && !numbers.length) problems.push({ code: 'no_chapters', fix: 'chapter.add' });
+      const max = numbers.length ? numbers[numbers.length - 1] : 0;
+      const gaps = max && numbers.length ? max - numbers.length : 0;
+      if (gaps > 0) problems.push({ code: 'gaps', detail: `${gaps} missing below ${max}`, fix: 'chapter.add' });
+      const unavailable = entry?.unavailable?.length || 0;
+      if (unavailable) problems.push({ code: 'unavailable', detail: `${unavailable} chapters without images` });
+      if (sourceSlug && failedSlugs.has(sourceSlug)) problems.push({ code: 'import_failing', fix: 'work.source' });
+
+      for (const p of problems) if (totals[p.code] !== undefined) totals[p.code] += 1;
+      if (problems.length) {
+        const codes = new Set(problems.map((p) => p.code));
+        const priority = codes.has('source_not_in_chapters') ? 1 : codes.has('no_chapters') ? 2 : codes.has('import_failing') ? 3 : 4;
+        items.push({ id: work.id, section, title: work.title_arabic || work.title_english || work.id, priority, problems });
+      }
+    }
+  }
+  items.sort((a, b) => a.priority - b.priority || String(a.id).localeCompare(String(b.id)));
+  lastQualityItems = items.slice(0, 3000);
+  touched.files.add('admin/quality.json');
+  note(`quality: ${JSON.stringify(totals)}`);
+  return { totals, itemCount: items.length, path: 'admin/quality.json' };
+}
+
+/* -------------------------------------------------------------------- run it */
+const name = String(command.command || command.cmd || '');
+const handler = COMMANDS[name];
+if (!handler) {
+  console.error(`unknown command: ${name || '(empty)'} — known: ${Object.keys(COMMANDS).join(', ')}`);
+  process.exit(2);
+}
+
+let result;
+try {
+  result = await handler(command.payload || command.data || command);
+} catch (error) {
+  console.error(`command failed: ${error.message}`);
+  process.exit(1);
+}
+
+const qualityPayload = name === 'quality.report' ? { generatedAt: now(), totals: result.totals, items: lastQualityItems, itemCount: result.itemCount } : null;
+
+const rebuildIndex = () => {
+  const previous = readJson('library/index.json', {});
+  const sections = {};
+  let total = 0;
+  for (const section of SECTIONS) {
+    const rows = library[section];
+    if (!Array.isArray(rows)) continue;
+    total += rows.length;
+    sections[section] = {
+      count: rows.length,
+      with_rating: rows.filter((w) => w.rating !== null && w.rating !== undefined).length,
+      with_cover: rows.filter((w) => Boolean(w.cover_url)).length,
+      with_description: rows.filter((w) => Boolean(w.description_arabic)).length,
+      with_chapters: rows.filter((w) => Number(w.chapters || 0) > 0).length,
+      sources: [...new Set(rows.flatMap((w) => (w.sources || []).map((s) => s.provider)).filter(Boolean))],
+      with_arabic_title: rows.filter((w) => Boolean(w.title_arabic)).length,
+    };
+  }
+  return { ...previous, generated_at: now().slice(0, 19), sections, total };
+};
+
+if (WRITE) {
+  for (const [file, text] of pendingNovelFiles) {
+    assertNoSecrets(file, text);
+    mkdirSync(dirname(join(ROOT, file)), { recursive: true });
+    writeFileSync(join(ROOT, file), text);
+  }
+  for (const file of touched.files) {
+    if (file.startsWith('novels/')) continue; // already written above
+    if (file === 'chapters.json') writeJson('chapters.json', chapters);
+    else if (file === 'admin/quality.json') writeJson('admin/quality.json', qualityPayload);
+    else if (file === 'admin/merge-log.json' && mergeLogWrite) writeJson('admin/merge-log.json', mergeLogWrite);
+    else if (file === 'admin/source-probe.json' && probeWrite) writeJson('admin/source-probe.json', probeWrite);
+    else if (file === 'covers.json' && coversWrite) writeJson('covers.json', coversWrite);
+    else if (file === 'admin/export.json') writeJson('admin/export.json', { app: 'kira-universe', exportedAt: now(), library: Object.fromEntries(Object.entries(library)), chapters });
+    else if (file.startsWith('library/') && file !== 'library/index.json') {
+      const section = file.replace('library/', '').replace('.json', '');
+      const wrapped = (library[section] || []).filter(isWrapped);
+      if (wrapped.length) {
+        const importLog = readJson('admin/import-log.json', { runs: [], errors: [] });
+        importLog.errors = [
+          { at: now(), stage: 'validate', work: section, reason: `${wrapped.length} records still carry a set wrapper: ${wrapped.slice(0, 5).map((r) => r.id).join(', ')}` },
+          ...(importLog.errors || []),
+        ].slice(0, 300);
+        writeJson('admin/import-log.json', importLog);
+        throw new Error(`refusing to write library/${section}.json: ${wrapped.length} records still carry a set wrapper`);
+      }
+      writeJson(file, library[section]);
+    }
+  }
+  if ([...touched.files].some((f) => f.startsWith('library/')) || name === 'import.apply') writeJson('library/index.json', rebuildIndex());
+}
+
+console.log(JSON.stringify({ command: name, dryRun: !WRITE, files: [...touched.files], result }, null, 2));
