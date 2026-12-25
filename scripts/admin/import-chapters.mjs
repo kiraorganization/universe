@@ -217,7 +217,7 @@ async function resolveChapter(item, number, slugsBySource, hints) {
 }
 
 /* --------------------------------------------------------------------- the run */
-const run = { at: now(), dryRun: !WRITE, checked: 0, sourcesTried: 0, worksUpdated: 0, chaptersAdded: 0, entriesCreated: 0, unavailable: 0, skipped: 0, sourceFailures: 0, conflicts: 0, libraryCountsUpdated: 0, chapters: [] };
+const run = { at: now(), dryRun: !WRITE, checked: 0, sourcesTried: 0, worksUpdated: 0, chaptersAdded: 0, entriesCreated: 0, unavailable: 0, skipped: 0, deferred: 0, sourceFailures: 0, conflicts: 0, libraryCountsUpdated: 0, chapters: [] };
 const errors = [];
 const conflicts = [];
 
@@ -299,6 +299,13 @@ for (const item of work) {
     const resolved = await resolveChapter(item, number, slugsBySource, hints);
     if (!resolved.ok) {
       const reason = resolved.attempts.map((a) => `${a.source}:${a.reason || a.result}`).join(' | ') || 'no-source';
+      if (/429|rate-limited/i.test(reason)) {
+        // throttled, not broken: leave the chapter exactly as it was and let a
+        // later run (when the host has calmed down) pick it up
+        run.deferred = (run.deferred || 0) + 1;
+        if (VERBOSE) log(`… ${item.slug} ch${number}: throttled, retrying next run (${reason})`);
+        continue;
+      }
       const numberSource = [...NUMBER_ONLY].find((s) => hints[s]?.has(Number(number)));
       if (numberSource) {
         // the number exists but no source serves its images: it stays visible as
