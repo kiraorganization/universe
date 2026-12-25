@@ -1,16 +1,14 @@
 {
- "updated_at": "2026-12-25T14:04:51",
+ "updated_at": "2026-12-25T15:29:57",
  "round": 1,
  "sources": {
   "Project Gutenberg (public domain)": 35
  },
  "totals": {
-  "books_in_section": 314,
-  "books_with_text": 35,
-  "chapters": 963,
-  "chapter_files": 1142,
-  "data_mb": 19.8,
-  "converted_from_index_to_readable": 35
+  "books_in_section": 334,
+  "books_with_text": 55,
+  "books_with_text_arabic": 20,
+  "chapters": 1375
  },
  "rules": [
   "public domain only; a Project Gutenberg eBook flagged COPYRIGHTED is skipped automatically",
@@ -31,8 +29,7 @@
    "chapters": 21,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/132/pg132.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/132",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/132"
   },
   {
    "id": "meditations",
@@ -41,8 +38,7 @@
    "chapters": 13,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/2680/pg2680.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/2680",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/2680"
   },
   {
    "id": "the-republic",
@@ -51,8 +47,7 @@
    "chapters": 6,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/1497/pg1497.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/1497",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/1497"
   },
   {
    "id": "the-prince",
@@ -61,8 +56,7 @@
    "chapters": 33,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/1232/pg1232.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/1232",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/1232"
   },
   {
    "id": "pride-and-prejudice",
@@ -71,8 +65,7 @@
    "chapters": 60,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/1342/pg1342.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/1342",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/1342"
   },
   {
    "id": "sherlock-holmes-adventures",
@@ -81,8 +74,7 @@
    "chapters": 12,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/1661/pg1661.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/1661",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/1661"
   },
   {
    "id": "dracula",
@@ -91,8 +83,7 @@
    "chapters": 28,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/345/pg345.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/345",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/345"
   },
   {
    "id": "frankenstein",
@@ -101,8 +92,7 @@
    "chapters": 28,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/84/pg84.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/84",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/84"
   },
   {
    "id": "the-time-machine",
@@ -111,8 +101,7 @@
    "chapters": 17,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/35/pg35.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/35",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/35"
   },
   {
    "id": "war-of-the-worlds",
@@ -121,8 +110,7 @@
    "chapters": 27,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/36/pg36.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/36",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/36"
   },
   {
    "id": "alice-in-wonderland",
@@ -131,8 +119,7 @@
    "chapters": 12,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/11/pg11.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/11",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/11"
   },
   {
    "id": "treasure-island",
@@ -141,8 +128,7 @@
    "chapters": 34,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/120/pg120.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/120",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/120"
   },
   {
    "id": "moby-dick",
@@ -151,8 +137,7 @@
    "chapters": 60,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/2701/pg2701.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/2701",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/2701"
   },
   {
    "id": "great-expectations",
@@ -161,8 +146,7 @@
    "chapters": 53,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/1400/pg1400.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/1400",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/1400"
   },
   {
    "id": "a-tale-of-two-cities",
@@ -171,8 +155,7 @@
    "chapters": 45,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/98/pg98.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/98",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/98"
   },
   {
    "id": "jane-eyre",
@@ -181,8 +164,7 @@
    "chapters": 35,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/1260/pg1260.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/1260",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/1260"
   },
   {
    "id": "wuthering-heights",
@@ -191,8 +173,7 @@
    "chapters": 34,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/768/pg768.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/768",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/768"
   },
   {
    "id": "the-picture-of-dorian-gray",
@@ -201,8 +182,7 @@
    "chapters": 21,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/174/pg174.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/174",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/174"
   },
   {
    "id": "heart-of-darkness",
@@ -211,8 +191,7 @@
    "chapters": 3,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/219/pg219.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/219",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/219"
   },
   {
    "id": "the-great-gatsby",
@@ -221,8 +200,7 @@
    "chapters": 9,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/64317/pg64317.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/64317",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/64317"
   },
   {
    "id": "the-odyssey",
@@ -231,8 +209,7 @@
    "chapters": 26,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/1727/pg1727.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/1727",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/1727"
   },
   {
    "id": "grimms-fairy-tales",
@@ -241,8 +218,7 @@
    "chapters": 60,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/2591/pg2591.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/2591",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/2591"
   },
   {
    "id": "peter-pan",
@@ -251,8 +227,7 @@
    "chapters": 17,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/16/pg16.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/16",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/16"
   },
   {
    "id": "the-jungle-book",
@@ -261,8 +236,7 @@
    "chapters": 14,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/236/pg236.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/236",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/236"
   },
   {
    "id": "little-women",
@@ -271,8 +245,7 @@
    "chapters": 42,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/514/pg514.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/514",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/514"
   },
   {
    "id": "anne-of-green-gables",
@@ -281,8 +254,7 @@
    "chapters": 38,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/45/pg45.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/45",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/45"
   },
   {
    "id": "dr-jekyll-and-mr-hyde",
@@ -291,8 +263,7 @@
    "chapters": 10,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/43/pg43.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/43",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/43"
   },
   {
    "id": "walden",
@@ -301,8 +272,7 @@
    "chapters": 19,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/205/pg205.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/205",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/205"
   },
   {
    "id": "the-prophet",
@@ -311,8 +281,7 @@
    "chapters": 14,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/58585/pg58585.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/58585",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/58585"
   },
   {
    "id": "tom-sawyer",
@@ -321,8 +290,7 @@
    "chapters": 35,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/74/pg74.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/74",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/74"
   },
   {
    "id": "huckleberry-finn",
@@ -331,8 +299,7 @@
    "chapters": 43,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/76/pg76.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/76",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/76"
   },
   {
    "id": "emma",
@@ -341,8 +308,7 @@
    "chapters": 55,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/158/pg158.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/158",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/158"
   },
   {
    "id": "crime-and-punishment",
@@ -351,8 +317,7 @@
    "chapters": 32,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/2554/pg2554.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/2554",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/2554"
   },
   {
    "id": "the-yellow-wallpaper",
@@ -361,8 +326,7 @@
    "chapters": 4,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/1952/pg1952.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/1952",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/1952"
   },
   {
    "id": "a-dolls-house",
@@ -371,8 +335,188 @@
    "chapters": 3,
    "language": "en",
    "cover": "https://www.gutenberg.org/cache/epub/2542/pg2542.cover.medium.jpg",
-   "source": "https://www.gutenberg.org/ebooks/2542",
-   "license": "Public domain — Project Gutenberg"
+   "source": "https://www.gutenberg.org/ebooks/2542"
+  },
+  {
+   "id": "kalila-wa-dimna",
+   "title": "كليلة ودمنة",
+   "author": "عبد الله بن المقفع",
+   "chapters": 16,
+   "language": "ar",
+   "cover": "https://archive.org/services/img/20240326_20240326_1550",
+   "source": "https://ar.wikisource.org/wiki/%D9%83%D9%84%D9%8A%D9%84%D8%A9%20%D9%88%D8%AF%D9%85%D9%86%D8%A9"
+  },
+  {
+   "id": "maqamat-al-hariri",
+   "title": "مقامات الحريري",
+   "author": "القاسم بن علي الحريري",
+   "chapters": 30,
+   "language": "ar",
+   "cover": "https://archive.org/services/img/makamat-hariri-intichar",
+   "source": "https://ar.wikisource.org/wiki/%D9%85%D9%82%D8%A7%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AD%D8%B1%D9%8A%D8%B1%D9%8A"
+  },
+  {
+   "id": "tawq-al-hamama",
+   "title": "طوق الحمامة في الألفة والألاف",
+   "author": "ابن حزم الأندلسي",
+   "chapters": 29,
+   "language": "ar",
+   "cover": "https://archive.org/services/img/AAlexandrina-144708",
+   "source": "https://ar.wikisource.org/wiki/%D8%B7%D9%88%D9%82%20%D8%A7%D9%84%D8%AD%D9%85%D8%A7%D9%85%D8%A9"
+  },
+  {
+   "id": "risalat-al-ghufran",
+   "title": "رسالة الغفران",
+   "author": "أبو العلاء المعري",
+   "chapters": 3,
+   "language": "ar",
+   "cover": "https://archive.org/services/img/20230508_20230508_1150",
+   "source": "https://ar.wikisource.org/wiki/%D8%B1%D8%B3%D8%A7%D9%84%D8%A9%20%D8%A7%D9%84%D8%BA%D9%81%D8%B1%D8%A7%D9%86"
+  },
+  {
+   "id": "alf-layla-wa-layla",
+   "title": "ألف ليلة وليلة",
+   "author": "مجهول",
+   "chapters": 4,
+   "language": "ar",
+   "cover": "https://archive.org/services/img/4_20261011_20261011",
+   "source": "https://ar.wikisource.org/wiki/%D8%A3%D9%84%D9%81%20%D9%84%D9%8A%D9%84%D8%A9%20%D9%88%D9%84%D9%8A%D9%84%D8%A9"
+  },
+  {
+   "id": "nahj-al-balagha",
+   "title": "نهج البلاغة",
+   "author": "الشريف الرضي",
+   "chapters": 3,
+   "language": "ar",
+   "cover": "https://archive.org/services/img/BBib-Alex-10745",
+   "source": "https://ar.wikisource.org/wiki/%D9%86%D9%87%D8%AC%20%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D8%BA%D8%A9"
+  },
+  {
+   "id": "riyad-al-salihin",
+   "title": "رياض الصالحين",
+   "author": "يحيى بن شرف النووي",
+   "chapters": 8,
+   "language": "ar",
+   "cover": "https://archive.org/services/img/20241220_20241220_2131",
+   "source": "https://ar.wikisource.org/wiki/%D8%B1%D9%8A%D8%A7%D8%B6%20%D8%A7%D9%84%D8%B5%D8%A7%D9%84%D8%AD%D9%8A%D9%86"
+  },
+  {
+   "id": "al-bukhala",
+   "title": "البخلاء",
+   "author": "الجاحظ",
+   "chapters": 10,
+   "language": "ar",
+   "cover": "https://archive.org/services/img/20240113_20240113_1454",
+   "source": "https://ar.wikisource.org/wiki/%D8%A7%D9%84%D8%A8%D8%AE%D9%84%D8%A7%D8%A1"
+  },
+  {
+   "id": "sahih-al-bukhari",
+   "title": "صحيح البخاري",
+   "author": "محمد بن إسماعيل البخاري",
+   "chapters": 30,
+   "language": "ar",
+   "cover": "https://archive.org/services/img/Umdat-ul-Qari_Sharah_Sahih_Al-Bukhari",
+   "source": "https://ar.wikisource.org/wiki/%D8%B5%D8%AD%D9%8A%D8%AD%20%D8%A7%D9%84%D8%A8%D8%AE%D8%A7%D8%B1%D9%8A"
+  },
+  {
+   "id": "al-nazarat",
+   "title": "النظرات",
+   "author": "مصطفى لطفي المنفلوطي",
+   "chapters": 27,
+   "language": "ar",
+   "cover": "https://archive.org/services/img/20240622_20240622_1239",
+   "source": "https://ar.wikisource.org/wiki/%D8%A7%D9%84%D9%86%D8%B8%D8%B1%D8%A7%D8%AA"
+  },
+  {
+   "id": "al-bayan-wa-al-tabyin",
+   "title": "البيان والتبيين",
+   "author": "الجاحظ",
+   "chapters": 40,
+   "language": "ar",
+   "cover": "https://archive.org/services/img/1-2_20261110",
+   "source": "https://ar.wikisource.org/wiki/%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%20%D9%88%D8%A7%D9%84%D8%AA%D8%A8%D9%8A%D9%8A%D9%86"
+  },
+  {
+   "id": "hayy-ibn-yaqzan",
+   "title": "حي بن يقظان",
+   "author": "ابن طفيل",
+   "chapters": 16,
+   "language": "ar",
+   "cover": "https://archive.org/services/img/20240915_20240915_1947",
+   "source": "https://ar.wikisource.org/wiki/%D8%AD%D9%8A%20%D8%A8%D9%86%20%D9%8A%D9%82%D8%B8%D8%A7%D9%86"
+  },
+  {
+   "id": "ihya-ulum-al-din",
+   "title": "إحياء علوم الدين",
+   "author": "أبو حامد الغزالي",
+   "chapters": 30,
+   "language": "ar",
+   "cover": "https://archive.org/services/img/BBib-Alex-16751",
+   "source": "https://ar.wikisource.org/wiki/%D8%A5%D8%AD%D9%8A%D8%A7%D8%A1%20%D8%B9%D9%84%D9%88%D9%85%20%D8%A7%D9%84%D8%AF%D9%8A%D9%86"
+  },
+  {
+   "id": "al-bidaya-wa-al-nihaya",
+   "title": "البداية والنهاية",
+   "author": "ابن كثير",
+   "chapters": 30,
+   "language": "ar",
+   "cover": "https://archive.org/services/img/20210102_20210102_0915",
+   "source": "https://ar.wikisource.org/wiki/%D8%A7%D9%84%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D9%86%D9%87%D8%A7%D9%8A%D8%A9"
+  },
+  {
+   "id": "sunan-abi-dawud",
+   "title": "سنن أبي داود",
+   "author": "أبو داود السجستاني",
+   "chapters": 30,
+   "language": "ar",
+   "cover": "https://archive.org/services/img/1_20261023_20261023_1211",
+   "source": "https://ar.wikisource.org/wiki/%D8%B3%D9%86%D9%86%20%D8%A3%D8%A8%D9%8A%20%D8%AF%D8%A7%D9%88%D8%AF"
+  },
+  {
+   "id": "al-iqd-al-farid",
+   "title": "العقد الفريد",
+   "author": "ابن عبد ربه الأندلسي",
+   "chapters": 30,
+   "language": "ar",
+   "cover": "https://archive.org/services/img/3-4_20250722",
+   "source": "https://ar.wikisource.org/wiki/%D8%A7%D9%84%D8%B9%D9%82%D8%AF%20%D8%A7%D9%84%D9%81%D8%B1%D9%8A%D8%AF"
+  },
+  {
+   "id": "wafayat-al-ayan",
+   "title": "وفيات الأعيان",
+   "author": "ابن خلكان",
+   "chapters": 7,
+   "language": "ar",
+   "cover": "https://archive.org/services/img/alturki22_gmail_7",
+   "source": "https://ar.wikisource.org/wiki/%D9%88%D9%81%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A3%D8%B9%D9%8A%D8%A7%D9%86"
+  },
+  {
+   "id": "sahih-muslim",
+   "title": "صحيح مسلم",
+   "author": "مسلم بن الحجاج",
+   "chapters": 29,
+   "language": "ar",
+   "cover": "https://archive.org/services/img/4_20260228_202602",
+   "source": "https://ar.wikisource.org/wiki/%D8%B5%D8%AD%D9%8A%D8%AD%20%D9%85%D8%B3%D9%84%D9%85"
+  },
+  {
+   "id": "sunan-al-tirmidhi",
+   "title": "سنن الترمذي",
+   "author": "أبو عيسى الترمذي",
+   "chapters": 27,
+   "language": "ar",
+   "cover": "https://archive.org/services/img/20231106_20231106_0957",
+   "source": "https://ar.wikisource.org/wiki/%D8%B3%D9%86%D9%86%20%D8%A7%D9%84%D8%AA%D8%B1%D9%85%D8%B0%D9%8A"
+  },
+  {
+   "id": "sunan-al-nasai",
+   "title": "سنن النسائي",
+   "author": "أحمد بن شعيب النسائي",
+   "chapters": 13,
+   "language": "ar",
+   "cover": "https://archive.org/services/img/sunan-nasai-arabic",
+   "source": "https://ar.wikisource.org/wiki/%D8%B3%D9%86%D9%86%20%D8%A7%D9%84%D9%86%D8%B3%D8%A7%D8%A6%D9%8A"
   }
- ]
+ ],
+ "rounds": 1
 }
