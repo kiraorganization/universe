@@ -1,0 +1,14 @@
+name = "kira-media-api"
+main = "src/index.js"
+compatibility_date = "2025-12-01"
+
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kira-media-db"
+database_id = "88521283-6961-42c3-96af-7bcd5d76bfbc"
+
+[vars]
+ENVIRONMENT = "production"
+CACHE_TTL = "300"
