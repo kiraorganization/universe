@@ -64,6 +64,8 @@ jobs:
           if [ "$PROBE" = "true" ]; then args+=(--probe-all); fi
           node scripts/admin/import-chapters.mjs "${args[@]}" || echo "importer exited $? — see admin/import-log.json"
 
+      - name: Guard — refuse a commit that loses data
+        run: node scripts/admin/guard-library.mjs
       - name: Commit what changed
         if: always()
         run: |
@@ -100,6 +102,10 @@ jobs:
         run: |
           mkdir -p admin
           node scripts/admin/apply-command.mjs --write
+      - name: Guard — refuse a commit that loses data
+        env:
+          ADMIN_COMMAND: ${{ inputs.command }}
+        run: node scripts/admin/guard-library.mjs
       - name: Commit
         if: always()
         env:
