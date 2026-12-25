@@ -512,6 +512,8 @@ const COMMANDS = {
 
   'novel.import': (payload) => novelImport(payload),
 
+  'source.probe': (payload) => sourceProbe(payload),
+
   'quality.report'() {
     return qualityReport();
   },
@@ -710,9 +712,38 @@ async function novelImport(payload) {
   };
 }
 
+/**
+ * Ask a source whether it answers for a slug before the panel saves the link. The
+ * answer lands in admin/source-probe.json, which the panel polls — the panel itself
+ * cannot fetch a source (CORS), and this runs where the importer runs.
+ */
+async function sourceProbe(payload) {
+  const kind = String((payload && payload.kind) || '').trim();
+  const slug = String((payload && payload.slug) || '').trim();
+  if (!kind || !slug) throw new Error('kind and slug are required');
+  const startedAt = Date.now();
+  let result;
+  try {
+    const { ADAPTERS } = await import('./sources.mjs');
+    const adapter = ADAPTERS[kind];
+    if (!adapter) throw new Error(`unknown source: ${kind}`);
+    const chapters = await adapter.listChapters(slug);
+    const numbers = chapters.map((c) => Number(c.number)).filter((n) => Number.isFinite(n) && n > 0).sort((a, b) => a - b);
+    if (!numbers.length) throw new Error('no-chapters');
+    result = { ok: true, kind, slug, chapters: numbers.length, first: numbers[0], last: numbers[numbers.length - 1], external: Boolean(adapter.external) };
+  } catch (error) {
+    result = { ok: false, kind, slug, error: error.message };
+  }
+  probeWrite = { at: now(), ms: Date.now() - startedAt, ...result };
+  touched.files.add('admin/source-probe.json');
+  note(`source.probe ${kind}:${slug} -> ${result.ok ? `${result.chapters} chapters (${result.first}..${result.last})` : result.error}`);
+  return probeWrite;
+}
+
 /* -------------------------------------------------------------- quality report */
 let lastQualityItems = [];
 let mergeLogWrite = null;
+let probeWrite = null;
 const pendingNovelFiles = new Map(); // path -> content written by novel.write
 function qualityReport() {
   const items = [];
@@ -806,6 +837,7 @@ if (WRITE) {
     if (file === 'chapters.json') writeJson('chapters.json', chapters);
     else if (file === 'admin/quality.json') writeJson('admin/quality.json', qualityPayload);
     else if (file === 'admin/merge-log.json' && mergeLogWrite) writeJson('admin/merge-log.json', mergeLogWrite);
+    else if (file === 'admin/source-probe.json' && probeWrite) writeJson('admin/source-probe.json', probeWrite);
     else if (file === 'admin/export.json') writeJson('admin/export.json', { app: 'kira-universe', exportedAt: now(), library: Object.fromEntries(Object.entries(library)), chapters });
     else if (file.startsWith('library/') && file !== 'library/index.json') {
       const section = file.replace('library/', '').replace('.json', '');
