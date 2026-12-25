@@ -64,6 +64,7 @@ await patch(
     "import { EngineHome } from '../../modules/engine/EngineHome';",
     "import { EngineSection } from '../../modules/engine/EngineSection';",
     "import { EngineWork } from '../../modules/engine/EngineWork';",
+    "import { EngineReader } from '../../modules/engine/EngineReader';",
   ].join('\n'),
 );
 await patch(
@@ -80,6 +81,14 @@ await patch(
   'src/components/navigation/navItems.ts',
   "import { Home, LibraryBig, Search, Settings, BookOpen, Sparkles, NotebookText, BookMarked, Download, Radar, Compass, Layers, Activity } from 'lucide-react';",
   "import { Home, LibraryBig, Search, Settings, BookOpen, Sparkles, NotebookText, BookMarked, Download, Radar, Compass, Layers, Activity, Database } from 'lucide-react';",
+);
+await patch(
+  'src/app/router/index.tsx',
+  '      <Route path="/health" element={<LibraryHealth />} />',
+  [
+    '      <Route path="/health" element={<LibraryHealth />} />',
+    '      <Route path="/engine/read/:id/:chapter" element={<EngineReader />} />',
+  ].join('\n'),
 );
 await patch(
   'src/components/navigation/navItems.ts',

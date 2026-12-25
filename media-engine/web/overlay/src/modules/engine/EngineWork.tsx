@@ -87,11 +87,10 @@ export function EngineWork() {
     setNote(null);
     try {
       await saveProgress({ work_id: work.id, kind: 'read', chapter_no: row.number });
-      setNote(`اتسجّل إنك عند الفصل ${row.number}. القراءة نفسها من صفحة الموقع.`);
     } catch {
       setNote('مقدرتش أسجّل موضع القراءة.');
     }
-    if (siteHref) navigate(siteHref);
+    navigate(`/engine/read/${encodeURIComponent(work.id)}/${row.number}`);
   };
 
   return (
@@ -126,6 +125,16 @@ export function EngineWork() {
               <Badge tone="ok">{detail.episode_stats.n} حلقة</Badge>
             </div>
             {work.description ? <p className="text-xs leading-6 text-muted">{work.description}</p> : null}
+            {chapters && chapters.length ? (
+              <button
+                type="button"
+                onClick={() => openChapter(chapters[chapters.length - 1])}
+                className="inline-flex items-center gap-1 rounded-xl2 border border-primary/40 bg-primary/15 px-3 py-1.5 text-[11px] text-primaryLight"
+              >
+                <BookOpen size={12} />
+                ابدأ من الفصل {chapters[chapters.length - 1].number}
+              </button>
+            ) : null}
             {siteHref ? (
               <Link to={siteHref} className="inline-flex items-center gap-1 text-[11px] text-primaryLight hover:underline">
                 <ExternalLink size={12} />

@@ -110,6 +110,16 @@ export const fetchWork = (id: string) => getJson<WorkDetail>(`/v1/works/${encode
 export const fetchChapters = (id: string, limit = 500) =>
   getJson<{ chapters: ChapterRow[]; count: number }>(`/v1/works/${encodeURIComponent(id)}/chapters?limit=${limit}`);
 
+export interface ChapterPage {
+  idx: number;
+  url: string;
+}
+
+export const fetchChapterPages = (id: string, number: number) =>
+  getJson<{ chapter: { number: number; page_count: number | null }; pages: ChapterPage[] }>(
+    `/v1/works/${encodeURIComponent(id)}/chapters/${number}`,
+  );
+
 export const fetchEpisodes = (id: string) =>
   getJson<{ episodes: EpisodeRow[]; count: number }>(`/v1/works/${encodeURIComponent(id)}/episodes`);
 
