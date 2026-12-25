@@ -146,7 +146,7 @@ async function jobEpisodes(env, jobId, net) {
      FROM works w
      WHERE w.section = 'anime' AND w.mal_id IS NOT NULL
        AND COALESCE(w.episodes_source, '') <> 'none'
-       AND (SELECT COUNT(*) FROM episodes e WHERE e.work_id = w.id) < COALESCE(w.episodes_count, 0)
+       AND (SELECT COUNT(*) FROM episodes e WHERE e.work_id = w.id) < COALESCE(NULLIF(w.episodes_count, 0), 1)
      ORDER BY have ASC, w.updated_at ASC LIMIT ?`
   ).bind(BATCH.episodes).all();
   if (!results.length) return { processed: 0, failed: 0, episodes: 0 };
@@ -275,14 +275,24 @@ async function jobSeries(env, jobId, net) {
       const show = await search.json();
       const eps = await net.fetch(`${TVMAZE}/shows/${show.id}/episodes`);
       const list = await eps.json();
-      const seasonId = `${row.id}:s1`;
-      await env.DB.prepare('INSERT OR REPLACE INTO seasons (id, work_id, number, title, episodes_count) VALUES (?,?,?,?,?)')
-        .bind(seasonId, row.id, 1, show.name, list.length).run();
+      // TVMaze numbers episodes inside their season, so each season needs its own row.
+      const bySeason = new Map();
       for (const ep of list) {
-        await env.DB.prepare(
-          'INSERT OR REPLACE INTO episodes (id, work_id, season_id, number, title, description, air_date, duration, thumb_url) VALUES (?,?,?,?,?,?,?,?,?)'
-        ).bind(`${row.id}:${ep.number}`, row.id, seasonId, ep.number, ep.name, ep.summary || null, ep.airdate || null, ep.runtime || null, ep.image?.medium || null).run();
+        const sn = ep.season || 1;
+        if (!bySeason.has(sn)) bySeason.set(sn, []);
+        bySeason.get(sn).push(ep);
       }
+      for (const [sn, epsOfSeason] of bySeason) {
+        const seasonId = `${row.id}:s${sn}`;
+        await env.DB.prepare('INSERT OR REPLACE INTO seasons (id, work_id, number, title, episodes_count) VALUES (?,?,?,?,?)')
+          .bind(seasonId, row.id, sn, sn === 1 ? show.name : null, epsOfSeason.length).run();
+        for (const ep of epsOfSeason) {
+          await env.DB.prepare(
+            'INSERT OR REPLACE INTO episodes (id, work_id, season_id, number, title, description, air_date, duration, thumb_url) VALUES (?,?,?,?,?,?,?,?,?)'
+          ).bind(`${row.id}:s${sn}:${ep.number}`, row.id, seasonId, ep.number, ep.name, ep.summary || null, ep.airdate || null, ep.runtime || null, ep.image?.medium || null).run();
+        }
+      }
+      await env.DB.prepare('UPDATE works SET episodes_count = ?, updated_at = ? WHERE id = ?').bind(list.length, nowIso(), row.id).run();
       processed++;
     } catch (e) {
       failed++;
