@@ -499,21 +499,21 @@ const COMMANDS = {
 
 
   /** A batch too big for the ~65KB command input: read admin/batches/<name>.json ({commands:[...]}). */
-  'batch.file'({ file }) {
+  async 'batch.file'({ file }) {
     const name = String(file || '').trim();
     if (!/^admin\/batches\/[A-Za-z0-9._-]+\.json$/.test(name)) throw new Error('file must be admin/batches/<name>.json');
     const loaded = readJson(name, null);
     if (!loaded) throw new Error(`cannot read ${name}`);
     const commands = Array.isArray(loaded) ? loaded : loaded.commands;
     if (!Array.isArray(commands) || !commands.length) throw new Error(`${name} holds no commands`);
-    return COMMANDS['batch']({ commands });
+    return await COMMANDS['batch']({ commands });
   },
 
   /**
    * Several commands in one run, applied in order. A bad item is skipped and reported
    * instead of killing the whole batch: one malformed chapter must not cost the other 900.
    */
-  'batch'({ commands }) {
+  async 'batch'({ commands }) {
     if (!Array.isArray(commands) || !commands.length) throw new Error('commands must be a non-empty array');
     const results = [];
     const skipped = [];
@@ -522,7 +522,9 @@ const COMMANDS = {
       if (!handler) { skipped.push({ index: i, command: item?.command || '(none)', reason: 'unknown command' }); continue; }
       if (item.command === 'batch') { skipped.push({ index: i, command: 'batch', reason: 'nested batch' }); continue; }
       try {
-        results.push({ index: i, command: item.command, result: handler(item.payload || {}) });
+        // novel.zip and novel.import are async: awaiting them is what makes their file
+        // writes happen before the command's own write phase
+        results.push({ index: i, command: item.command, result: await handler(item.payload || {}) });
       } catch (error) {
         skipped.push({ index: i, command: item.command, id: item?.payload?.id || item?.payload?.key || null, reason: error.message });
       }
