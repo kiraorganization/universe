@@ -1,0 +1,44 @@
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+import { chromium } from 'playwright';
+const DIST=path.join(process.cwd(),'dist'); const PORT=4281;
+const server=http.createServer((req,res)=>{const url=decodeURIComponent(req.url.split('?')[0]);let f=path.join(DIST,url==='/'?'index.html':url);if(!fs.existsSync(f)||fs.statSync(f).isDirectory())f=path.join(DIST,'index.html');res.writeHead(200,{'content-type':path.extname(f)==='.html'?'text/html':'application/octet-stream'});fs.createReadStream(f).pipe(res)}).listen(PORT);
+const BASE=`http://localhost:${PORT}`;
+const b=await chromium.launch(); const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2}); const p=await ctx.newPage();
+const errs=[]; p.on('pageerror',e=>errs.push(String(e).slice(0,160)));
+await p.goto(BASE,{waitUntil:'domcontentloaded'});
+await p.waitForSelector('[data-testid=language-gate]',{timeout:15000});
+await p.locator('[data-testid=lang-ar]').click();
+await p.waitForTimeout(20000);
+await p.goto(BASE+'#/anime',{waitUntil:'domcontentloaded'});
+await p.waitForTimeout(3000);
+console.log('import panel:',await p.locator('[data-testid=anime-import]').count());
+await p.setInputFiles('[data-testid=anime-file-input]','/tmp/Hunter x Hunter - 12.mp4');
+await p.waitForTimeout(4000);
+console.log('import result:',await p.locator('[data-testid=anime-import-result]').innerText().catch(()=>'(none)'));
+console.log('unmatched block:',await p.locator('[data-testid=anime-unmatched]').count());
+console.log('storage line:',await p.locator('[data-testid=anime-storage]').innerText().catch(()=>'(none)'));
+// find the work that got the episode
+const ep=await p.evaluate(async()=>{const db=await new Promise(r=>{const q=indexedDB.open('kira-universe');q.onsuccess=()=>r(q.result)});const rows=await new Promise(r=>{const g=db.transaction('episodes','readonly').objectStore('episodes').getAll();g.onsuccess=()=>r(g.result)});return rows[0]?{id:rows[0].id,workId:rows[0].workId,title:rows[0].title,size:rows[0].size}:null});
+console.log('episode row:',JSON.stringify(ep));
+if(ep){
+  await p.goto(`${BASE}/#/manga/${ep.workId}`,{waitUntil:'domcontentloaded'});
+  await p.waitForTimeout(3000);
+  console.log('episode list rows:',await p.locator('[data-testid=episode-row]').count());
+  await p.screenshot({path:'tests/.artifacts/episode-list.png'});
+  await p.goto(`${BASE}/#/anime/${ep.workId}/watch/${ep.id}`,{waitUntil:'domcontentloaded'});
+  await p.waitForTimeout(3000);
+  const info=await p.evaluate(()=>{const v=document.querySelector('video');return v?{dur:Math.round(v.duration),src:v.src.slice(0,20)}:null});
+  console.log('video:',JSON.stringify(info));
+  await p.evaluate(async()=>{const v=document.querySelector('video');v.muted=true;await v.play();v.currentTime=5;});
+  await p.waitForTimeout(7000);
+  const before=await p.evaluate(async()=>{const db=await new Promise(r=>{const q=indexedDB.open('kira-universe');q.onsuccess=()=>r(q.result)});const rows=await new Promise(r=>{const g=db.transaction('episodes','readonly').objectStore('episodes').getAll();g.onsuccess=()=>r(g.result)});return rows[0]?.progress});
+  console.log('saved progress before reload:',before);
+  await p.screenshot({path:'tests/.artifacts/episode-player.png'});
+  await p.reload({waitUntil:'domcontentloaded'});
+  await p.waitForTimeout(4000);
+  const after=await p.evaluate(()=>{const v=document.querySelector('video');return v?Number(v.currentTime.toFixed(1)):-1});
+  console.log('resumed at second:',after);
+  await p.screenshot({path:'tests/.artifacts/episode-resumed.png'});
+}
+console.log('errors:',JSON.stringify(errs.slice(0,3)));
+await b.close(); server.close();

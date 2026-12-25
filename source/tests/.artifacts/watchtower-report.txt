@@ -1,0 +1,8 @@
+PASS Watchtower page opens 
+PASS AniList source is registered and enabled 
+PASS Unverified source (Jikan) is registered but switched off 
+PASS Live AniList search returns real works 
+PASS Adding a work from the source creates a tracked work 1 rows
+PASS Check now runs against the live source and reports a result التحديثات0 -> التحديثات3
+PASS A second check does not duplicate the same update التحديثات3 vs التحديثات3
+PASS No uncaught page errors on the Watchtower page 

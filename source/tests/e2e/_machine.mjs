@@ -1,0 +1,22 @@
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+import { chromium } from 'playwright';
+const DIST=path.join(process.cwd(),'dist'); const PORT=4301;
+const server=http.createServer((req,res)=>{const url=decodeURIComponent(req.url.split('?')[0]);let f=path.join(DIST,url==='/'?'index.html':url);if(!fs.existsSync(f)||fs.statSync(f).isDirectory())f=path.join(DIST,'index.html');res.writeHead(200,{'content-type':path.extname(f)==='.html'?'text/html':'application/octet-stream'});fs.createReadStream(f).pipe(res)}).listen(PORT);
+const BASE=`http://localhost:${PORT}`;
+const b=await chromium.launch(); const p=await (await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2})).newPage();
+await p.goto(BASE,{waitUntil:'domcontentloaded'});
+await p.waitForSelector('[data-testid=language-gate]',{timeout:15000});
+await p.locator('[data-testid=lang-ar]').click();
+await p.waitForTimeout(22000);
+const w=await p.evaluate(async()=>{const db=await new Promise(r=>{const q=indexedDB.open('kira-universe');q.onsuccess=()=>r(q.result)});const all=await new Promise(r=>{const g=db.transaction('works','readonly').objectStore('works').getAll();g.onsuccess=()=>r(g.result)});const m=all.find(x=>x.sourceId==='mangatime');return m?{id:m.id,t:m.title}:null});
+console.log('mangatime work:',JSON.stringify(w));
+await p.goto(`${BASE}/#/manga/${w.id}`,{waitUntil:'domcontentloaded'});
+await p.waitForTimeout(7000);
+console.log('machine-only notice:',await p.locator('[data-testid=machine-only-notice]').count(),'| chapters shown:',await p.locator('[data-testid=remote-chapter]').count());
+await p.screenshot({path:'tests/.artifacts/machine-gate.png'});
+const btn=p.locator('[data-testid=allow-machine]');
+if(await btn.count()){ await btn.click(); await p.waitForTimeout(8000);
+  console.log('after allow -> chapters:',await p.locator('[data-testid=remote-chapter]').count(),'| badge:',await p.locator('[data-testid=machine-badge]').count());
+  await p.screenshot({path:'tests/.artifacts/machine-allowed.png'});
+}
+await b.close(); server.close();

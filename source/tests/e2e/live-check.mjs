@@ -1,0 +1,21 @@
+import { chromium } from 'playwright';
+const OUT = 'tests/.artifacts';
+const URL = 'https://kiraorganization.github.io/universe/';
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+const p = await ctx.newPage();
+const logs = [];
+p.on('console', (m) => { if (m.type() === 'error') logs.push(m.text().slice(0, 160)); });
+await p.goto(URL, { waitUntil: 'domcontentloaded' });
+await p.waitForTimeout(4000);
+await p.screenshot({ path: `${OUT}/live-mobile-fresh.png` });
+const text = await p.evaluate(() => document.body.innerText.replace(/\s+/g, ' '));
+const works = await p.evaluate(() => new Promise((r) => {
+  const req = indexedDB.open('kira-universe');
+  req.onsuccess = () => { const db = req.result; if (!db.objectStoreNames.contains('works')) return r(-1); const c = db.transaction('works','readonly').objectStore('works').count(); c.onsuccess = () => r(c.result); };
+  req.onerror = () => r(-2);
+}));
+console.log('works:', works);
+console.log('text:', text.slice(0, 200));
+console.log('errors:', logs.join(' | ') || '(none)');
+await b.close();

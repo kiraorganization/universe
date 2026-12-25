@@ -1,0 +1,20 @@
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { chromium } from 'playwright';
+const DIST = path.join(process.cwd(), 'dist');
+const server = http.createServer((req, res) => {
+  let f = path.join(DIST, req.url === '/' ? 'index.html' : req.url.split('?')[0]);
+  if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(DIST, 'index.html');
+  res.writeHead(200, { 'content-type': f.endsWith('.html') ? 'text/html' : 'application/octet-stream' });
+  fs.createReadStream(f).pipe(res);
+});
+await new Promise((r) => server.listen(4174, r));
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+await p.goto('http://localhost:4174/#/manga', { waitUntil: 'domcontentloaded' });
+await p.waitForTimeout(2500);
+await p.screenshot({ path: 'tests/.artifacts/02b-manga-library-settled.png' });
+const info = await p.evaluate(() => Array.from(document.querySelectorAll('img')).slice(0, 4).map((i) => ({ src: i.src.slice(0, 24), w: i.naturalWidth, h: i.naturalHeight, op: getComputedStyle(i).opacity })));
+console.log(JSON.stringify(info));
+await b.close(); server.close();

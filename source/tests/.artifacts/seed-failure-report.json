@@ -1,0 +1,62 @@
+{
+  "checks": [
+    {
+      "name": "A · fallback encoder still seeds 4 works",
+      "ok": true,
+      "detail": "works=4"
+    },
+    {
+      "name": "A · no error card shown",
+      "ok": true,
+      "detail": "false"
+    },
+    {
+      "name": "B · library does NOT claim it is empty",
+      "ok": false,
+      "detail": "الرئيسية أهلًا بك في KIRA Universe كل ما تقرأه وتشاهده في مكان واحد، ويعمل بدون "
+    },
+    {
+      "name": "B · error card with retry is visible",
+      "ok": true,
+      "detail": "card=true retry=true"
+    },
+    {
+      "name": "B · the failure is logged, not swallowed",
+      "ok": true,
+      "detail": "[error] KIRA Universe: demo content could not be prepared Error: encoding unavailable\n    at HTMLCanvasElement.toDataURL (<anonymous>:7:13)\n    at bg (http://localhost:4175/:246:9263)\n    at async wg (http://localhost:4175/:258:3270)\n    at async r_ (http://localhost:4175/:258:3977)"
+    },
+    {
+      "name": "C · WebView-like UA seeds 4 works",
+      "ok": true,
+      "detail": "works=4"
+    }
+  ],
+  "results": [
+    {
+      "name": "A: toBlob returns null (fallback encoder must seed)",
+      "works": 4,
+      "text": "الرئيسية أهلًا بك في KIRA Universe كل ما تقرأه وتشاهده في مكان واحد، ويعمل بدون إنترنت. إضافة عمل استيراد عمل ٤ فصل ١ صفحة ٨ متابعة القراءة لسه ما بدأتش أي فصل. افتح عمل وابدأ القراءة. ابدأ بإضافة عمل، أو استورد فصل صور من جهازك. مانجا ومانهوا أضيف مؤخرًا عرض الكل ظل المدينة مستمر demo نموذج تجريبي حكاية نور مستمر demo نموذج تجريبي أوراق الخريف مكتمل demo نموذج تجريبي أطلس الذاكرة مستمر demo نموذج تجريبي اقتراحات من سجلك اقتراحات مبنية على تصنيفات اللي بتقرأه، من مكتبتك المحلية فقط. مفيش أعمال في هذا القسم. اختصارات المكتبة أقرأ حاليًا مكتمل المفضلة بحث الرئيسية مانجا ومانهوا مكتبتي بحث الإعدادات",
+      "errorCard": false,
+      "retry": false,
+      "logs": []
+    },
+    {
+      "name": "B: every encoder fails (error must be visible, not an empty library)",
+      "works": 1,
+      "text": "الرئيسية أهلًا بك في KIRA Universe كل ما تقرأه وتشاهده في مكان واحد، ويعمل بدون إنترنت. إضافة عمل استيراد عمل ١ فصل ١ صفحة ٠ تعذّر تجهيز المحتوى حصل خطأ أثناء تجهيز مكتبة البداية، فالمكتبة فاضية مش لأنها فاضية فعلاً. جرّب تاني، ولو المشكلة استمرت قول لنا نوع المتصفح والجهاز. encoding unavailable إعادة المحاولة متابعة القراءة لسه ما بدأتش أي فصل. افتح عمل وابدأ القراءة. ابدأ بإضافة عمل، أو استورد فصل صور من جهازك. مانجا ومانهوا أضيف مؤخرًا عرض الكل ظل المدينة مستمر demo نموذج تجريبي اقتراحات من سجلك اقتراحات مبنية على تصنيفات اللي بتقرأه، من مكتبتك المحلية فقط. مفيش أعمال في هذا القسم. اختصارات المكتبة أقرأ حاليًا مكتمل المفضلة بحث الرئيسية مانجا ومانهوا مكتبتي بحث الإعدادات",
+      "errorCard": true,
+      "retry": true,
+      "logs": [
+        "[error] KIRA Universe: demo content could not be prepared Error: encoding unavailable\n    at HTMLCanvasElement.toDataURL (<anonymous>:7:13)\n    at bg (http://localhost:4175/:246:9263)\n    at async wg (http://localhost:4175/:258:3270)\n    at async r_ (http://localhost:4175/:258:3977)"
+      ]
+    },
+    {
+      "name": "C: WebView-like UA still seeds",
+      "works": 4,
+      "text": "الرئيسية أهلًا بك في KIRA Universe كل ما تقرأه وتشاهده في مكان واحد، ويعمل بدون إنترنت. إضافة عمل استيراد عمل ٤ فصل ١ صفحة ٨ متابعة القراءة لسه ما بدأتش أي فصل. افتح عمل وابدأ القراءة. ابدأ بإضافة عمل، أو استورد فصل صور من جهازك. مانجا ومانهوا أضيف مؤخرًا عرض الكل ظل المدينة مستمر demo نموذج تجريبي حكاية نور مستمر demo نموذج تجريبي أوراق الخريف مكتمل demo نموذج تجريبي أطلس الذاكرة مستمر demo نموذج تجريبي اقتراحات من سجلك اقتراحات مبنية على تصنيفات اللي بتقرأه، من مكتبتك المحلية فقط. مفيش أعمال في هذا القسم. اختصارات المكتبة أقرأ حاليًا مكتمل المفضلة بحث الرئيسية مانجا ومانهوا مكتبتي بحث الإعدادات",
+      "errorCard": false,
+      "retry": false,
+      "logs": []
+    }
+  ]
+}
