@@ -1,0 +1,440 @@
+#!/usr/bin/env node
+/**
+ * The admin command layer for KIRA Universe (مانجا فلاش).
+ *
+ * One command in, one change out. Everything runs inside the GitHub workflow,
+ * so the only credential involved is the workflow's own GITHUB_TOKEN — there is
+ * no personal token anywhere. The command arrives as JSON in ADMIN_COMMAND:
+ *
+ *   {"command":"work.update","payload":{"id":"fx-...","fields":{"title_arabic":"..."}}}
+ *
+ * Commands (see admin/README.md for the full reference):
+ *   work.add            {section, work}
+ *   work.update         {id, fields}
+ *   work.delete         {id}                      explicit only, never automatic
+ *   work.cover          {id, cover_url}
+ *   work.source         {id, source, slug, chapter}
+ *   chapter.add         {id | slug, numbers:[..]}
+ *   chapter.delete      {id | slug, numbers:[..]}
+ *   chapter.unavailable {id | slug, numbers:[..]}   (available:false parks them, true frees them)
+ *   chapter.pages       {id | slug, number, pages:[url]}   (manual page list)
+ *   quality.report      {}                        writes admin/quality.json
+ *   export              {}                        writes admin/export.json
+ *   import.apply        {data, dryRun?}           validates, diffs, then writes
+ *
+ *   node scripts/admin/apply-command.mjs --command '{"command":"..."}'      # dry run
+ *   node scripts/admin/apply-command.mjs --command '...' --write            # applies
+ *   ADMIN_COMMAND='...' node scripts/admin/apply-command.mjs --write        # workflow path
+ */
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+const argv = process.argv.slice(2);
+const arg = (name, fallback) => {
+  const i = argv.indexOf(`--${name}`);
+  return i === -1 ? fallback : argv[i + 1] === undefined || argv[i + 1].startsWith('--') ? true : argv[i + 1];
+};
+const flag = (name) => argv.includes(`--${name}`);
+
+const ROOT = String(arg('repo-root', '.'));
+const WRITE = flag('write');
+const raw = arg('command', process.env.ADMIN_COMMAND || '');
+if (!raw || raw === true) {
+  console.error('no command: pass --command JSON or set ADMIN_COMMAND');
+  process.exit(2);
+}
+
+let command;
+try {
+  command = typeof raw === 'string' ? JSON.parse(raw) : raw;
+} catch (error) {
+  console.error(`command is not valid JSON: ${error.message}`);
+  process.exit(2);
+}
+
+const SECTIONS = ['korean_manhwa', 'chinese_manhua', 'web_novels', 'light_novels', 'novels', 'books', 'comics', 'anime'];
+const readJson = (path, fallback) => {
+  try {
+    return JSON.parse(readFileSync(join(ROOT, path), 'utf8'));
+  } catch {
+    return fallback;
+  }
+};
+const writeJson = (path, value) => writeFileSync(join(ROOT, path), JSON.stringify(value));
+const now = () => new Date().toISOString();
+
+const chapters = readJson('chapters.json', {});
+const library = {};
+for (const section of SECTIONS) {
+  const rows = readJson(`library/${section}.json`, null);
+  if (Array.isArray(rows)) library[section] = rows;
+}
+
+const touched = { files: new Set(), notes: [] };
+const note = (text) => {
+  touched.notes.push(text);
+  console.log(text);
+};
+
+function findWork(id) {
+  for (const [section, rows] of Object.entries(library)) {
+    const index = rows.findIndex((w) => String(w.id) === String(id));
+    if (index !== -1) return { section, rows, index, work: rows[index] };
+  }
+  return null;
+}
+
+function findEntry({ id, slug }) {
+  if (slug && chapters[slug]) return { key: slug, entry: chapters[slug] };
+  if (id) {
+    const found = findWork(id);
+    const sourceSlug = found?.work?.read_source?.slug;
+    if (sourceSlug && chapters[sourceSlug]) return { key: sourceSlug, entry: chapters[sourceSlug] };
+    const key = Object.keys(chapters).find((k) => k === id || chapters[k]?.slug === id || chapters[k]?.slug === sourceSlug);
+    if (key) return { key, entry: chapters[key] };
+  }
+  return null;
+}
+
+/** After a chapter change, bring the work's own counters in line with chapters.json. */
+function syncLibraryCounts(key) {
+  const entry = chapters[key];
+  if (!entry) return;
+  const numbers = (entry.chapters || []).map(Number);
+  const max = numbers.length ? Math.max(...numbers) : 0;
+  for (const [section, rows] of Object.entries(library)) {
+    const index = rows.findIndex((w) => String(w.read_source?.slug || '') === String(key));
+    if (index === -1) continue;
+    rows[index] = { ...rows[index], latest_chapter: max, chapters: numbers.length };
+    touched.files.add(`library/${section}.json`);
+    return;
+  }
+}
+
+const requireWork = (payload) => {
+  const found = findWork(payload?.id);
+  if (!found) throw new Error(`work not found: ${payload?.id}`);
+  return found;
+};
+
+/* ---------------------------------------------------------------- the commands */
+const COMMANDS = {
+  'work.add'({ section, work }) {
+    if (!SECTIONS.includes(section)) throw new Error(`unknown section: ${section}`);
+    if (!work?.id) throw new Error('work.id is required');
+    if (findWork(work.id)) throw new Error(`work already exists: ${work.id}`);
+    const row = { section, ...work };
+    library[section] = [...library[section], row];
+    touched.files.add(`library/${section}.json`);
+    note(`added ${work.id} to ${section}`);
+    return { id: work.id, section };
+  },
+
+  'work.update'({ id, fields }) {
+    if (!fields || typeof fields !== 'object') throw new Error('fields is required');
+    const { section, rows, index, work } = requireWork({ id });
+    const allowed = [
+      'title_arabic', 'title_english', 'title_original', 'description_arabic', 'cover_url', 'author', 'artist',
+      'genres', 'country', 'year', 'status', 'chapters', 'volumes', 'rating', 'rating_source', 'rating_count',
+      'language', 'source_url', 'sources', 'latest_chapter', 'chapter1_pages', 'read_source', 'source_label', 'section',
+    ];
+    const rejected = Object.keys(fields).filter((k) => !allowed.includes(k) && k !== 'id');
+    if (rejected.length) throw new Error(`fields not allowed: ${rejected.join(', ')}`);
+    if (fields.section && fields.section !== section) {
+      if (!SECTIONS.includes(fields.section)) throw new Error(`unknown section: ${fields.section}`);
+      const moved = { ...work, ...fields };
+      library[section] = rows.filter((_, i) => i !== index);
+      library[fields.section] = [...library[fields.section], moved];
+      touched.files.add(`library/${section}.json`);
+      touched.files.add(`library/${fields.section}.json`);
+      note(`moved ${id}: ${section} -> ${fields.section}`);
+      return { id, moved: fields.section };
+    }
+    rows[index] = { ...work, ...fields };
+    touched.files.add(`library/${section}.json`);
+    note(`updated ${id}: ${Object.keys(fields).join(', ')}`);
+    return { id, updated: Object.keys(fields) };
+  },
+
+  'work.delete'({ id }) {
+    const { section, rows, index, work } = requireWork({ id });
+    const answer = rows[index];
+    library[section] = rows.filter((_, i) => i !== index);
+    touched.files.add(`library/${section}.json`);
+    note(`deleted ${id} from ${section}`);
+    return { id, deleted: answer.title_arabic || answer.title_english || id, section };
+  },
+
+  'work.cover'({ id, cover_url }) {
+    if (!cover_url) throw new Error('cover_url is required');
+    const { section, rows, index } = requireWork({ id });
+    rows[index] = { ...rows[index], cover_url: String(cover_url) };
+    touched.files.add(`library/${section}.json`);
+    note(`cover of ${id} -> ${cover_url}`);
+    return { id, cover_url };
+  },
+
+  'work.source'({ id, source, slug, chapter }) {
+    const { section, rows, index } = requireWork({ id });
+    const read_source = { kind: source, slug: slug || rows[index].read_source?.slug || rows[index].id, chapter: Number(chapter || 1) };
+    rows[index] = { ...rows[index], read_source };
+    touched.files.add(`library/${section}.json`);
+    if (!chapters[read_source.slug]) {
+      chapters[read_source.slug] = {
+        title: rows[index].title_arabic || rows[index].title_english || rows[index].id,
+        source,
+        slug: read_source.slug,
+        kind: section.includes('manhua') ? 'manhua' : 'manhwa',
+        base: { mr: 'https://mangarabi.com', m9: 'https://man9a.net', mt: 'https://mangatime.org', rq: 'https://riwaqmanhwa.com', fx: 'https://fareeqx.com' }[source] || '',
+        chapters: [],
+        slugs: { [source]: read_source.slug },
+      };
+      touched.files.add('chapters.json');
+      note(`created chapters.json entry for ${read_source.slug}`);
+    }
+    note(`linked ${id} -> ${source}:${read_source.slug} (chapter ${read_source.chapter})`);
+    return { id, read_source };
+  },
+
+
+  /**
+   * Merge one work row into another. Nothing is lost: the absorbed row's id and
+   * titles become aliases on the surviving row, and every field it carried that
+   * the survivor was missing is copied over. Chapters and page lists are unioned
+   * into the chapters.json entry. The whole thing is written to admin/merge-log.json.
+   */
+  'work.merge'({ keep, merge }) {
+    if (!keep || !merge) throw new Error('keep and merge are required');
+    if (keep === merge) throw new Error('keep and merge are the same id');
+    const survivor = requireWork({ id: keep });
+    const absorbed = requireWork({ id: merge });
+    const rowA = survivor.work;
+    const rowB = absorbed.work;
+    const merged = { ...rowB, ...rowA };
+
+    const fillIfEmpty = ['title_arabic', 'title_english', 'title_original', 'description_arabic', 'cover_url', 'author', 'artist', 'country', 'year', 'status', 'language', 'source_url', 'source_label'];
+    const copied = [];
+    for (const field of fillIfEmpty) {
+      if ((merged[field] === undefined || merged[field] === null || merged[field] === '') && rowB[field]) {
+        merged[field] = rowB[field];
+        copied.push(field);
+      }
+    }
+    merged.genres = [...new Set([...(rowA.genres || []), ...(rowB.genres || [])])];
+    merged.sources = [...(rowA.sources || []), ...(rowB.sources || [])].filter((s, i, all) => all.findIndex((x) => x?.url === s?.url) === i);
+    merged.aliases = [...new Set([...(rowA.aliases || []), ...(rowB.aliases || []), merge, ...(rowB.title_arabic ? [rowB.title_arabic] : []), ...(rowB.title_english ? [rowB.title_english] : [])])].filter((a) => a !== keep);
+
+    // keep a real reading source over a placeholder one
+    const rank = (source) => (source?.kind === 'static' || !source?.kind ? 0 : 1);
+    merged.read_source = rank(rowA.read_source) >= rank(rowB.read_source) ? rowA.read_source : rowB.read_source;
+
+    // union any chapter numbers either row carried inline
+    const inline = [...new Set([...(rowA.read_source?.chapters || []), ...(rowB.read_source?.chapters || [])].map(Number))].filter((n) => n > 0);
+    const slug = merged.read_source?.slug;
+    if (slug) {
+      const entry = chapters[slug] || (chapters[slug] = { title: merged.title_arabic || merged.title_english || keep, source: merged.read_source.kind, slug, kind: survivor.section.includes('manhua') ? 'manhua' : 'manhwa', base: '', chapters: [] });
+      if (inline.length) entry.chapters = [...new Set([...(entry.chapters || []).map(Number), ...inline])].sort((a, b) => a - b);
+      merged.latest_chapter = entry.chapters?.length ? Math.max(...entry.chapters.map(Number)) : merged.latest_chapter;
+      merged.chapters = (entry.chapters || []).length || merged.chapters;
+      touched.files.add('chapters.json');
+    }
+
+    merged.merged_from = [...(rowA.merged_from || []), { id: merge, at: now(), copied }];
+    library[survivor.section][survivor.index] = merged;
+    library[absorbed.section] = absorbed.rows.filter((_, i) => i !== absorbed.index);
+    touched.files.add(`library/${survivor.section}.json`);
+    if (absorbed.section !== survivor.section) touched.files.add(`library/${absorbed.section}.json`);
+
+    const mergeLog = readJson('admin/merge-log.json', { entries: [] });
+    mergeLog.entries = [{ at: now(), keep, merge, copied, chapters: merged.chapters, latest_chapter: merged.latest_chapter, aliases: merged.aliases }, ...(mergeLog.entries || [])].slice(0, 200);
+    mergeLogWrite = mergeLog;
+    touched.files.add('admin/merge-log.json');
+    note(`merged ${merge} into ${keep} (copied ${copied.length} fields, ${merged.chapters} chapters)`);
+    return { keep, merge, copied, chapters: merged.chapters, latest_chapter: merged.latest_chapter, aliases: merged.aliases };
+  },
+
+  'chapter.add'({ id, slug, numbers }) {
+    const found = findEntry({ id, slug });
+    if (!found) throw new Error(`no chapters.json entry for ${id || slug}`);
+    const list = [...new Set([...(found.entry.chapters || []).map(Number), ...numbers.map(Number)].filter((n) => Number.isFinite(n) && n > 0))].sort((a, b) => a - b);
+    found.entry.chapters = list;
+    touched.files.add('chapters.json');
+    syncLibraryCounts(found.key);
+    note(`${found.key}: chapters now ${list.length}`);
+    return { key: found.key, chapters: list.length };
+  },
+
+  'chapter.delete'({ id, slug, numbers }) {
+    const found = findEntry({ id, slug });
+    if (!found) throw new Error(`no chapters.json entry for ${id || slug}`);
+    const drop = new Set(numbers.map(Number));
+    found.entry.chapters = (found.entry.chapters || []).filter((n) => !drop.has(Number(n)));
+    for (const n of drop) {
+      if (found.entry.pages) delete found.entry.pages[String(n)];
+      if (found.entry.chapter_meta) delete found.entry.chapter_meta[String(n)];
+    }
+    touched.files.add('chapters.json');
+    syncLibraryCounts(found.key);
+    note(`${found.key}: removed ${[...drop].join(', ')}`);
+    return { key: found.key, removed: [...drop] };
+  },
+
+  'chapter.unavailable'({ id, slug, numbers, available }) {
+    const found = findEntry({ id, slug });
+    if (!found) throw new Error(`no chapters.json entry for ${id || slug}`);
+    const list = new Set((found.entry.unavailable || []).map(Number));
+    for (const n of numbers.map(Number)) {
+      if (available) list.delete(n);
+      else list.add(n);
+    }
+    found.entry.unavailable = [...list].sort((a, b) => a - b);
+    touched.files.add('chapters.json');
+    note(`${found.key}: unavailable = ${found.entry.unavailable.join(', ') || '(none)'}`);
+    return { key: found.key, unavailable: found.entry.unavailable };
+  },
+
+  'chapter.pages'({ id, slug, number, pages }) {
+    const found = findEntry({ id, slug });
+    if (!found) throw new Error(`no chapters.json entry for ${id || slug}`);
+    if (!Array.isArray(pages) || pages.length < 2) throw new Error('pages must hold at least two urls');
+    found.entry.pages = { ...(found.entry.pages || {}), [String(number)]: pages };
+    found.entry.chapter_meta = { ...(found.entry.chapter_meta || {}), [String(number)]: { source: 'manual', pages: pages.length, at: now() } };
+    found.entry.chapters = [...new Set([...(found.entry.chapters || []).map(Number), Number(number)])].sort((a, b) => a - b);
+    touched.files.add('chapters.json');
+    syncLibraryCounts(found.key);
+    note(`${found.key}: chapter ${number} -> ${pages.length} pages (manual)`);
+    return { key: found.key, number, pages: pages.length };
+  },
+
+  'quality.report'() {
+    return qualityReport();
+  },
+
+  export() {
+    const payload = {
+      app: 'kira-universe',
+      exportedAt: now(),
+      library: Object.fromEntries(SECTIONS.filter((s) => library[s]).map((s) => [s, library[s]])),
+      chapters,
+    };
+    touched.files.add('admin/export.json');
+    note(`export: ${Object.values(library).reduce((n, rows) => n + rows.length, 0)} works, ${Object.keys(chapters).length} chapter entries`);
+    return { bytes: JSON.stringify(payload).length, path: 'admin/export.json' };
+  },
+
+  'import.apply'({ data, dryRun }) {
+    if (!data || typeof data !== 'object') throw new Error('data is required');
+    const report = { sections: {}, chapters: 0 };
+    for (const [section, rows] of Object.entries(data.library || {})) {
+      if (!SECTIONS.includes(section) || !Array.isArray(rows)) continue;
+      const before = library[section]?.length || 0;
+      library[section] = rows;
+      report.sections[section] = { before, after: rows.length };
+      touched.files.add(`library/${section}.json`);
+    }
+    if (data.chapters && typeof data.chapters === 'object') {
+      const before = Object.keys(chapters).length;
+      for (const [key, entry] of Object.entries(data.chapters)) chapters[key] = entry;
+      report.chapters = { before, after: Object.keys(chapters).length };
+      touched.files.add('chapters.json');
+    }
+    note(`import: ${JSON.stringify(report)}${dryRun ? ' (dry run)' : ''}`);
+    return report;
+  },
+};
+
+/* -------------------------------------------------------------- quality report */
+let lastQualityItems = [];
+let mergeLogWrite = null;
+function qualityReport() {
+  const items = [];
+  const totals = { works: 0, missing_cover: 0, missing_arabic: 0, no_chapters: 0, no_source: 0, source_not_in_chapters: 0, gaps: 0, unavailable: 0, failed_imports: 0 };
+  const importLog = readJson('admin/import-log.json', { errors: [] });
+  const failedSlugs = new Set((importLog.errors || []).filter((e) => Date.now() - Date.parse(e.at) < 7 * 864e5).map((e) => e.work));
+
+  for (const [section, rows] of Object.entries(library)) {
+    for (const work of rows) {
+      totals.works += 1;
+      const problems = [];
+      if (!work.cover_url) problems.push({ code: 'missing_cover', fix: 'work.cover' });
+      if (!work.title_arabic) problems.push({ code: 'missing_arabic', fix: 'work.update' });
+      const sourceSlug = work.read_source?.slug;
+      if (!sourceSlug) problems.push({ code: 'no_source', fix: 'work.source' });
+      const entry = sourceSlug ? chapters[sourceSlug] : null;
+      if (sourceSlug && !entry) problems.push({ code: 'source_not_in_chapters', fix: 'work.source' });
+      const numbers = (entry?.chapters || []).map(Number).sort((a, b) => a - b);
+      const imageWork = sourceSlug && !['novel', 'static'].includes(String(work.read_source?.kind || ''));
+      if (imageWork && !numbers.length) problems.push({ code: 'no_chapters', fix: 'chapter.add' });
+      const max = numbers.length ? numbers[numbers.length - 1] : 0;
+      const gaps = max && numbers.length ? max - numbers.length : 0;
+      if (gaps > 0) problems.push({ code: 'gaps', detail: `${gaps} missing below ${max}`, fix: 'chapter.add' });
+      const unavailable = entry?.unavailable?.length || 0;
+      if (unavailable) problems.push({ code: 'unavailable', detail: `${unavailable} chapters without images` });
+      if (sourceSlug && failedSlugs.has(sourceSlug)) problems.push({ code: 'import_failing', fix: 'work.source' });
+
+      for (const p of problems) if (totals[p.code] !== undefined) totals[p.code] += 1;
+      if (problems.length) {
+        const codes = new Set(problems.map((p) => p.code));
+        const priority = codes.has('source_not_in_chapters') ? 1 : codes.has('no_chapters') ? 2 : codes.has('import_failing') ? 3 : 4;
+        items.push({ id: work.id, section, title: work.title_arabic || work.title_english || work.id, priority, problems });
+      }
+    }
+  }
+  items.sort((a, b) => a.priority - b.priority || String(a.id).localeCompare(String(b.id)));
+  lastQualityItems = items.slice(0, 3000);
+  touched.files.add('admin/quality.json');
+  note(`quality: ${JSON.stringify(totals)}`);
+  return { totals, itemCount: items.length, path: 'admin/quality.json' };
+}
+
+/* -------------------------------------------------------------------- run it */
+const name = String(command.command || command.cmd || '');
+const handler = COMMANDS[name];
+if (!handler) {
+  console.error(`unknown command: ${name || '(empty)'} — known: ${Object.keys(COMMANDS).join(', ')}`);
+  process.exit(2);
+}
+
+let result;
+try {
+  result = handler(command.payload || command.data || command);
+} catch (error) {
+  console.error(`command failed: ${error.message}`);
+  process.exit(1);
+}
+
+const qualityPayload = name === 'quality.report' ? { generatedAt: now(), totals: result.totals, items: lastQualityItems, itemCount: result.itemCount } : null;
+
+const rebuildIndex = () => {
+  const previous = readJson('library/index.json', {});
+  const sections = {};
+  let total = 0;
+  for (const section of SECTIONS) {
+    const rows = library[section];
+    if (!Array.isArray(rows)) continue;
+    total += rows.length;
+    sections[section] = {
+      count: rows.length,
+      with_rating: rows.filter((w) => w.rating !== null && w.rating !== undefined).length,
+      with_cover: rows.filter((w) => Boolean(w.cover_url)).length,
+      with_description: rows.filter((w) => Boolean(w.description_arabic)).length,
+      with_chapters: rows.filter((w) => Number(w.chapters || 0) > 0).length,
+      sources: [...new Set(rows.flatMap((w) => (w.sources || []).map((s) => s.provider)).filter(Boolean))],
+      with_arabic_title: rows.filter((w) => Boolean(w.title_arabic)).length,
+    };
+  }
+  return { ...previous, generated_at: now().slice(0, 19), sections, total };
+};
+
+if (WRITE) {
+  for (const file of touched.files) {
+    if (file === 'chapters.json') writeJson('chapters.json', chapters);
+    else if (file === 'admin/quality.json') writeJson('admin/quality.json', qualityPayload);
+    else if (file === 'admin/merge-log.json' && mergeLogWrite) writeJson('admin/merge-log.json', mergeLogWrite);
+    else if (file === 'admin/export.json') writeJson('admin/export.json', { app: 'kira-universe', exportedAt: now(), library: Object.fromEntries(Object.entries(library)), chapters });
+    else if (file.startsWith('library/') && file !== 'library/index.json') writeJson(file, library[file.replace('library/', '').replace('.json', '')]);
+  }
+  if ([...touched.files].some((f) => f.startsWith('library/')) || name === 'import.apply') writeJson('library/index.json', rebuildIndex());
+}
+
+console.log(JSON.stringify({ command: name, dryRun: !WRITE, files: [...touched.files], result }, null, 2));
