@@ -478,7 +478,8 @@ const COMMANDS = {
    * Write one novel chapter as a repo file: novels/<work>/<chapter>.json plus the
    * work's index.json. Text never goes to D1 — git holds it and Pages serves it.
    */
-  'novel.write'({ work, chapter, title, paras }) {
+  'novel.write'(payload) {
+    const { work, chapter, title, paras, work_title } = payload || {};
     if (!work || !/^[a-z0-9-]+$/i.test(String(work))) throw new Error('work must be a simple slug');
     const number = Number(chapter);
     if (!Number.isFinite(number) || number <= 0) throw new Error('chapter must be a positive number');
@@ -495,6 +496,9 @@ const COMMANDS = {
     } catch {
       /* first chapter of a new work */
     }
+    const storedTitle = String(index.title || '');
+    const givenWorkTitle = work_title ? String(work_title).trim() : '';
+    if (givenWorkTitle && (!storedTitle || storedTitle === String(work))) index.title = givenWorkTitle;
     if (!index.title) index.title = String(work);
     const chars = paras.reduce((n, p) => n + p.length, 0);
     const rows = (index.chapters || []).filter((row) => Number(row.n) !== number);
