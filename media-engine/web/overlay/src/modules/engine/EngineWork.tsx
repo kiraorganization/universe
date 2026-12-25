@@ -53,7 +53,8 @@ export function EngineWork() {
         setChapters(chapterPayload.chapters);
         setEpisodes(episodePayload.episodes);
         setTab(work.episode_stats.n > 0 && work.chapter_stats.n === 0 ? 'episodes' : 'chapters');
-        if (chapterPayload.chapters.length === 0) {
+        const pagesless = chapterPayload.chapters.every((row) => !row.page_count);
+        if (chapterPayload.chapters.length === 0 || pagesless) {
           // The engine holds the numbers only, so the library says where they are read.
           chapterTargets(id, work.work.chapters ?? null)
             .then((rows) => alive && setTargets(rows))
@@ -136,7 +137,7 @@ export function EngineWork() {
               <Badge tone="ok">{detail.episode_stats.n} حلقة</Badge>
             </div>
             {work.description ? <p className="text-xs leading-6 text-muted">{work.description}</p> : null}
-            {chapters && chapters.length ? (
+            {chapters && chapters.length && chapters.some((row) => row.page_count) ? (
               <button
                 type="button"
                 onClick={() => openChapter(chapters[chapters.length - 1])}
@@ -192,22 +193,7 @@ export function EngineWork() {
         }
       >
         {tab === 'chapters' ? (
-          chapters && chapters.length ? (
-            <ol className="divide-y divide-line">
-              {chapters.slice(0, 200).map((row) => (
-                <li key={row.number} className="flex items-center justify-between gap-3 py-2">
-                  <button type="button" onClick={() => openChapter(row)} className="flex min-w-0 items-center gap-2 text-start">
-                    <BookOpen size={13} className="shrink-0 text-muted" />
-                    <span className="text-xs text-ink">الفصل {row.number}</span>
-                    {row.title ? <span className="line-clamp-1 text-[11px] text-muted">{row.title}</span> : null}
-                  </button>
-                  <span className="shrink-0 text-[11px] text-muted">
-                    {row.page_count ? `${row.page_count} صفحة` : 'صفحات غير متاحة'}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          ) : targets && targets.length ? (
+          targets && targets.length ? (
             <div className="space-y-2">
               <p className="text-[11px] text-muted">
                 الأرقام دي من المكتبة اللي الموقع بينشرها، وكل فصل بيفتح من مصدره وقت القراءة
@@ -236,10 +222,23 @@ export function EngineWork() {
                   </li>
                 ))}
               </ol>
-              {targets.length > 300 ? (
-                <p className="text-[11px] text-muted">أول ٣٠٠ فصل بس معروضين هنا.</p>
-              ) : null}
+              {targets.length > 300 ? <p className="text-[11px] text-muted">أول ٣٠٠ فصل بس معروضين هنا.</p> : null}
             </div>
+          ) : chapters && chapters.length ? (
+            <ol className="divide-y divide-line">
+              {chapters.slice(0, 200).map((row) => (
+                <li key={row.number} className="flex items-center justify-between gap-3 py-2">
+                  <button type="button" onClick={() => openChapter(row)} className="flex min-w-0 items-center gap-2 text-start">
+                    <BookOpen size={13} className="shrink-0 text-muted" />
+                    <span className="text-xs text-ink">الفصل {row.number}</span>
+                    {row.title ? <span className="line-clamp-1 text-[11px] text-muted">{row.title}</span> : null}
+                  </button>
+                  <span className="shrink-0 text-[11px] text-muted">
+                    {row.page_count ? `${row.page_count} صفحة` : 'صفحات غير متاحة'}
+                  </span>
+                </li>
+              ))}
+            </ol>
           ) : (
             <EmptyState title="مفيش فصول" body="العمل ده مسجّل في المحرك من غير فصول، والمكتبة مالهاش مصدر قراءة ليه." />
           )
