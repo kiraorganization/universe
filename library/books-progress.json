@@ -1,14 +1,14 @@
 {
- "updated_at": "2026-12-25T15:32:06",
+ "updated_at": "2026-12-25T15:33:52",
  "round": 1,
  "sources": {
   "Project Gutenberg (public domain)": 35
  },
  "totals": {
-  "books_in_section": 336,
-  "books_with_text": 57,
-  "books_with_text_arabic": 22,
-  "chapters": 1389
+  "books_in_section": 338,
+  "books_with_text": 59,
+  "books_with_text_arabic": 24,
+  "chapters": 1449
  },
  "rules": [
   "public domain only; a Project Gutenberg eBook flagged COPYRIGHTED is skipped automatically",
@@ -534,6 +534,24 @@
    "language": "ar",
    "cover": "https://archive.org/services/img/20260212_20260212_0322",
    "source": "https://ar.wikisource.org/wiki/%D8%A7%D9%84%D8%B7%D8%A8%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+  },
+  {
+   "id": "siyar-alam-al-nubala",
+   "title": "سير أعلام النبلاء",
+   "author": "الذهبي",
+   "chapters": 30,
+   "language": "ar",
+   "cover": "https://archive.org/services/img/5_20240614_202406",
+   "source": "https://ar.wikisource.org/wiki/%D8%B3%D9%8A%D8%B1%20%D8%A3%D8%B9%D9%84%D8%A7%D9%85%20%D8%A7%D9%84%D9%86%D8%A8%D9%84%D8%A7%D8%A1"
+  },
+  {
+   "id": "al-kamil-fi-al-tarikh",
+   "title": "الكامل في التاريخ",
+   "author": "ابن الأثير",
+   "chapters": 30,
+   "language": "ar",
+   "cover": "https://archive.org/services/img/4_20220720_202207",
+   "source": "https://ar.wikisource.org/wiki/%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE"
   }
  ],
  "rounds": 1
