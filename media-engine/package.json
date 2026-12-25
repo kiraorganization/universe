@@ -1,15 +1,16 @@
 {
-  "name": "media-engine",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "kira-media-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "KIRA Media Engine API — separate Worker + D1 for the unified Manga Flash platform",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "deploy": "wrangler deploy",
+    "seed": "node scripts/seed.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "commit": "node scripts/commit-to-repo.mjs"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "dependencies": {
+  "devDependencies": {
     "wrangler": "^3.114.17"
   }
 }
