@@ -1,0 +1,285 @@
+/**
+ * Reading-source adapters for the admin importer.
+ *
+ * Every adapter answers two questions the way the site itself does:
+ *   listChapters(slug)        -> [{ number, pageCount? }]        what the source publishes now
+ *   listPages(slug, number)   -> { pages: [url], pageCount? }    the images of one chapter
+ *
+ * The extraction rules here mirror the reader in the built app (mangarabi
+ * reader-cdn regex, man9a chapter JSON + /api/chapters/<id>, riwaq JSON API,
+ * mangatime tRPC). If a source changes shape, the adapter throws and the
+ * importer records it in admin/import-log.json instead of publishing a guess.
+ */
+
+const UA = { 'user-agent': 'KiraWatchtower/1.0 (+https://kiraorganization.github.io/universe/)' };
+const PROXY = 'https://kira-universe-sync.pages.dev/api/proxy?url=';
+const HOST_GAP_MS = Number(process.env.IMPORT_HOST_GAP_MS || 800);
+
+const lastHit = new Map();
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function polite(url) {
+  const host = new URL(url).host;
+  const prev = lastHit.get(host) || 0;
+  const wait = HOST_GAP_MS - (Date.now() - prev);
+  if (wait > 0) await sleep(wait);
+  lastHit.set(host, Date.now());
+}
+
+export async function fetchRaw(url, { timeout = 20000, headers = {}, retries = 2, method = 'GET', body } = {}) {
+  let lastError;
+  for (let attempt = 0; attempt <= retries; attempt += 1) {
+    await polite(url);
+    try {
+      const res = await fetch(url, { method, headers: { ...UA, ...headers }, body, signal: AbortSignal.timeout(timeout), redirect: 'follow' });
+      if (res.status === 429 || res.status >= 500) {
+        lastError = new Error(`http-${res.status}`);
+        await sleep(1200 * (attempt + 1));
+        continue;
+      }
+      return res;
+    } catch (error) {
+      lastError = error;
+      await sleep(800 * (attempt + 1));
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error(String(lastError));
+}
+
+export async function fetchText(url, options = {}) {
+  const res = await fetchRaw(url, options);
+  if (!res.ok) throw new Error(`http-${res.status}`);
+  return res.text();
+}
+
+export async function fetchJson(url, options = {}) {
+  const res = await fetchRaw(url, { ...options, headers: { accept: 'application/json', ...(options.headers || {}) } });
+  if (!res.ok) throw new Error(`http-${res.status}`);
+  return res.json();
+}
+
+const proxied = (url) => `${PROXY}${encodeURIComponent(url)}`;
+const abs = (base, path) => (path.startsWith('http') ? path : `${base}${path.startsWith('/') ? '' : '/'}${path}`);
+
+function uniqImages(list) {
+  const seen = new Set();
+  const out = [];
+  for (const raw of list) {
+    const url = String(raw || '').replace(/\\\//g, '/').replace(/&amp;/g, '&').trim();
+    if (!url) continue;
+    const key = url.split('?')[0];
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(url);
+  }
+  return out;
+}
+
+const numbers = (list) => [...new Set(list.map(Number).filter((n) => Number.isFinite(n) && n > 0))].sort((a, b) => a - b);
+
+/* ---------------------------------------------------------------- mangarabi (mr) */
+const MR = 'https://mangarabi.com';
+// mangarabi answers the plain fetch with 403 (Cloudflare bot check) but serves the
+// site's own proxy, which is how the reader loads it too.
+const mr = {
+  async listChapters(slug) {
+    const html = await fetchText(proxied(`${MR}/manga/${slug}`), { headers: { accept: 'text/html' } });
+    const found = [];
+    for (const m of html.matchAll(new RegExp(`/read/${slug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/chapter-([0-9]+(?:\\.[0-9]+)?)`, 'g'))) {
+      found.push(Number(m[1]));
+    }
+    if (!found.length) throw new Error('no-chapters');
+    return numbers(found).map((n) => ({ number: n }));
+  },
+  async listPages(slug, number) {
+    const html = await fetchText(proxied(`${MR}/read/${slug}/chapter-${number}`), { headers: { accept: 'text/html' } });
+    const pages = uniqImages(html.match(/https:\/\/reader-cdn\.mangarabi\.com\/reader\/[^"'\s)]+/g) || []);
+    return { pages };
+  },
+};
+
+/* ------------------------------------------------------------------- man9a (m9) */
+const M9 = 'https://man9a.net';
+const m9 = {
+  async listChapters(slug) {
+    const errors = [];
+    for (const section of ['manhwa', 'manhua', 'novel']) {
+      try {
+        const html = await fetchText(`${M9}/${section}/${slug}`, { headers: { accept: 'text/html' } });
+        const blob = html.match(/\\"chapters\\":\[(.*?)\]/s);
+        const found = [];
+        if (blob) for (const m of blob[1].matchAll(/\\"number\\":([0-9]+(?:\.[0-9]+)?)/g)) found.push(Number(m[1]));
+        if (!found.length) for (const m of html.matchAll(new RegExp(`/read/${slug}/chapter-([0-9]+)`, 'g'))) found.push(Number(m[1]));
+        if (found.length) return numbers(found).map((n) => ({ number: n }));
+      } catch (error) {
+        errors.push(`${section}:${error.message}`);
+      }
+    }
+    throw new Error(`no-chapters (${errors.join(',') || 'no-section'})`);
+  },
+  async listPages(slug, number) {
+    const html = await fetchText(`${M9}/read/${slug}/${number}`, { headers: { accept: 'text/html' } });
+    const chapterId = (html.match(/chapterId=([0-9a-f]{16,})/i) || [])[1];
+    if (chapterId) {
+      try {
+        const body = await fetchJson(`${M9}/api/chapters/${chapterId}`);
+        const pages = uniqImages((body.chapter?.pages || []).map((p) => (typeof p === 'string' ? p : '')));
+        if (pages.length) return { pages, pageCount: pages.length };
+      } catch {
+        /* fall through to the HTML image list */
+      }
+    }
+    const fromImages = [];
+    for (const m of html.matchAll(/src="(https:\/\/[^"]*\/api\/stream\/image\?[^"]+)"/g)) {
+      if (m[1].includes('type=cover')) continue;
+      fromImages.push(m[1].replace(/&amp;/g, '&'));
+    }
+    const pages = uniqImages(fromImages);
+    if (!pages.length) throw new Error('no-pages');
+    return { pages };
+  },
+};
+
+/* ------------------------------------------------------------------ riwaq (rq) */
+const RQ = 'https://riwaqmanhwa.com';
+const rq = {
+  async listChapters(slug) {
+    const body = await fetchJson(`${RQ}/api/works/${encodeURIComponent(slug)}`);
+    const chapters = (body.chapters || [])
+      .map((c) => ({ number: Number(c.number), id: String(c.id ?? '') }))
+      .filter((c) => c.id && Number.isFinite(c.number) && c.number > 0);
+    if (!chapters.length) throw new Error('no-chapters');
+    return chapters.sort((a, b) => a.number - b.number);
+  },
+  async listPages(slug, number) {
+    const work = await fetchJson(`${RQ}/api/works/${encodeURIComponent(slug)}`);
+    const chapter = (work.chapters || []).find((c) => Number(c.number) === Number(number));
+    if (!chapter) throw new Error('no-chapter');
+    const body = await fetchJson(`${RQ}/api/works/${encodeURIComponent(slug)}/chapters/${encodeURIComponent(chapter.id)}`);
+    const pages = uniqImages((body.images || []).map((p) => abs(RQ, String(p))));
+    if (pages.length < 2) throw new Error('no-pages');
+    return { pages, pageCount: pages.length };
+  },
+};
+
+/* --------------------------------------------------------------- mangatime (mt) */
+const MT = 'https://mangatime.org';
+const mtCall = async (procedure, input) => {
+  const body = await fetchJson(`${MT}/api/trpc/${procedure}?input=${encodeURIComponent(JSON.stringify({ json: input }))}`);
+  const json = body?.result?.data?.json;
+  if (json === undefined) throw new Error(`${procedure}-empty`);
+  return json;
+};
+const mt = {
+  async listChapters(slug) {
+    const series = await mtCall('content.getSeriesBySlug', { slug });
+    const rows = await mtCall('content.getChapters', { seriesId: series.id });
+    const chapters = (rows.chapters || [])
+      .filter((c) => !c.isBlocked)
+      .map((c) => ({ number: Number(c.number), pageCount: Number(c.pageCount) || undefined }))
+      .filter((c) => Number.isFinite(c.number) && c.number > 0);
+    if (!chapters.length) throw new Error('no-chapters');
+    return chapters.sort((a, b) => a.number - b.number);
+  },
+  async listPages(slug, number) {
+    const body = await mtCall('content.getChapterPagesWeb', { seriesSlug: slug, chapterNumber: Number(number) });
+    const list = body.pages || body.images || [];
+    const pages = uniqImages(list.map((p) => abs(MT, String(typeof p === 'string' ? p : p.url || ''))));
+    if (pages.length < 2) throw new Error('no-pages');
+    return { pages, pageCount: pages.length };
+  },
+};
+
+/* -------------------------------------------------------------- fareeqx (fx) — external */
+const FX = 'https://fareeqx.com';
+const fx = {
+  external: true,
+  async listChapters(slug) {
+    const html = await fetchText(`${FX}/series/${slug}`, { headers: { accept: 'text/html' } });
+    const found = [];
+    for (const m of html.matchAll(new RegExp(`/series/${slug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/([0-9]+(?:\\.[0-9]+)?)`, 'g'))) {
+      found.push(Number(m[1]));
+    }
+    if (!found.length) throw new Error('no-chapters');
+    return numbers(found).map((n) => ({ number: n }));
+  },
+  async listPages() {
+    throw new Error('external-source');
+  },
+};
+
+export const ADAPTERS = { mr, m9, mt, rq, fx };
+
+export function adapterFor(source) {
+  return ADAPTERS[source] || null;
+}
+
+/* --------------------------------------------------------------- image helpers */
+
+/** Width and height from the first bytes of an image, or null when unreadable. */
+export function imageSize(buf) {
+  if (!buf || buf.length < 24) return null;
+  // PNG
+  if (buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) {
+    return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+  }
+  // GIF
+  if (buf[0] === 0x47 && buf[1] === 0x49 && buf[2] === 0x46) {
+    return { width: buf.readUInt16LE(6), height: buf.readUInt16LE(8) };
+  }
+  // WebP
+  if (buf.toString('ascii', 0, 4) === 'RIFF' && buf.toString('ascii', 8, 12) === 'WEBP') {
+    const chunk = buf.toString('ascii', 12, 16);
+    if (chunk === 'VP8 ') return { width: buf.readUInt16LE(26) & 0x3fff, height: buf.readUInt16LE(28) & 0x3fff };
+    if (chunk === 'VP8L') {
+      const b = buf.readUInt32LE(21);
+      return { width: (b & 0x3fff) + 1, height: ((b >> 14) & 0x3fff) + 1 };
+    }
+    if (chunk === 'VP8X') return { width: buf.readUIntLE(24, 3) + 1, height: buf.readUIntLE(27, 3) + 1 };
+  }
+  // JPEG: walk the segments to the first SOF
+  if (buf[0] === 0xff && buf[1] === 0xd8) {
+    let i = 2;
+    while (i < buf.length - 9) {
+      if (buf[i] !== 0xff) {
+        i += 1;
+        continue;
+      }
+      const marker = buf[i + 1];
+      const size = buf.readUInt16BE(i + 2);
+      if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+        return { height: buf.readUInt16BE(i + 5), width: buf.readUInt16BE(i + 7) };
+      }
+      i += 2 + size;
+    }
+  }
+  return null;
+}
+
+/**
+ * First slice of an image plus its size, without keeping the bytes.
+ * Tries the page directly, then the two routes the reader itself uses: the
+ * image proxy (manflah-api /img) and the site proxy. A page that only answers
+ * through those is a working page, so the gate must not call it broken.
+ */
+const IMG_PROXY = 'https://manflah-api.smartalarm-kira.workers.dev/img?url=';
+export async function probeImage(url, { bytes = 65536 } = {}) {
+  const attempts = [url, `${IMG_PROXY}${encodeURIComponent(url)}`, proxied(url)];
+  let last = { ok: false, status: 0, size: 0, dimensions: null };
+  for (const [index, target] of attempts.entries()) {
+    try {
+      const res = await fetchRaw(target, { headers: { range: `bytes=0-${bytes - 1}`, accept: 'image/*,*/*' }, retries: 1 });
+      if (!res.ok && res.status !== 206) {
+        last = { ok: false, status: res.status, size: 0, dimensions: null };
+        continue;
+      }
+      const buf = Buffer.from(await res.arrayBuffer());
+      return { ok: true, status: res.status, size: buf.length, dimensions: imageSize(buf), via: index === 0 ? 'direct' : index === 1 ? 'img-proxy' : 'site-proxy' };
+    } catch (error) {
+      last = { ok: false, status: 0, size: 0, dimensions: null, error: error.message };
+    }
+  }
+  return last;
+}
+
+export { proxied, numbers };
