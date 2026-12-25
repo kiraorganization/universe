@@ -26,8 +26,8 @@
  *   node scripts/admin/apply-command.mjs --command '...' --write            # applies
  *   ADMIN_COMMAND='...' node scripts/admin/apply-command.mjs --write        # workflow path
  */
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 
 const argv = process.argv.slice(2);
 const arg = (name, fallback) => {
@@ -419,6 +419,50 @@ const COMMANDS = {
     return { wrapped, secrets, problems: problems.slice(0, 100), problemCount: problems.length };
   },
 
+
+  /**
+   * Write one novel chapter as a repo file: novels/<work>/<chapter>.json plus the
+   * work's index.json. Text never goes to D1 — git holds it and Pages serves it.
+   */
+  'novel.write'({ work, chapter, title, paras }) {
+    if (!work || !/^[a-z0-9-]+$/i.test(String(work))) throw new Error('work must be a simple slug');
+    const number = Number(chapter);
+    if (!Number.isFinite(number) || number <= 0) throw new Error('chapter must be a positive number');
+    if (!Array.isArray(paras) || !paras.length) throw new Error('paras must be a non-empty array');
+    if (paras.some((p) => typeof p !== 'string')) throw new Error('paras must hold strings only');
+
+    const chapterBody = { title: String(title || `Chapter ${number}`), paras };
+    const chapterText = JSON.stringify(chapterBody);
+    if (chapterText.length > 200 * 1024) throw new Error(`chapter is ${Math.round(chapterText.length / 1024)}KB — the cap is 200KB`);
+
+    let index = { title: '', chapters: [] };
+    try {
+      index = JSON.parse(readFileSync(join(ROOT, `novels/${work}/index.json`), 'utf8'));
+    } catch {
+      /* first chapter of a new work */
+    }
+    if (!index.title) index.title = String(work);
+    const chars = paras.reduce((n, p) => n + p.length, 0);
+    const rows = (index.chapters || []).filter((row) => Number(row.n) !== number);
+    rows.push({ n: number, title: chapterBody.title, paras: paras.length, chars });
+    index.chapters = rows.sort((a, b) => Number(a.n) - Number(b.n));
+
+    const others = index.chapters.filter((row) => Number(row.n) !== number && Number(row.chars) > 0);
+    if (others.length >= 3) {
+      const average = others.reduce((sum, row) => sum + Number(row.chars), 0) / others.length;
+      if (chars > average * 10) throw new Error(`chapter is ${chars} chars — more than ten times this work's average (${Math.round(average)})`);
+    }
+    const indexText = JSON.stringify(index);
+    if (indexText.length > 200 * 1024) throw new Error(`index.json for ${work} would be ${Math.round(indexText.length / 1024)}KB — the cap is 200KB`);
+
+    pendingNovelFiles.set(`novels/${work}/${number}.json`, chapterText);
+    pendingNovelFiles.set(`novels/${work}/index.json`, indexText);
+    touched.files.add(`novels/${work}/${number}.json`);
+    touched.files.add(`novels/${work}/index.json`);
+    note(`novel.write: ${work} chapter ${number} (${paras.length} paragraphs, ${chars} chars)`);
+    return { work, chapter: number, paragraphs: paras.length, chars, chaptersInIndex: index.chapters.length };
+  },
+
   'quality.report'() {
     return qualityReport();
   },
@@ -460,6 +504,7 @@ const COMMANDS = {
 /* -------------------------------------------------------------- quality report */
 let lastQualityItems = [];
 let mergeLogWrite = null;
+const pendingNovelFiles = new Map(); // path -> content written by novel.write
 function qualityReport() {
   const items = [];
   const totals = { works: 0, missing_cover: 0, missing_arabic: 0, no_chapters: 0, no_source: 0, source_not_in_chapters: 0, gaps: 0, unavailable: 0, failed_imports: 0 };
@@ -541,7 +586,13 @@ const rebuildIndex = () => {
 };
 
 if (WRITE) {
+  for (const [file, text] of pendingNovelFiles) {
+    assertNoSecrets(file, text);
+    mkdirSync(dirname(join(ROOT, file)), { recursive: true });
+    writeFileSync(join(ROOT, file), text);
+  }
   for (const file of touched.files) {
+    if (file.startsWith('novels/')) continue; // already written above
     if (file === 'chapters.json') writeJson('chapters.json', chapters);
     else if (file === 'admin/quality.json') writeJson('admin/quality.json', qualityPayload);
     else if (file === 'admin/merge-log.json' && mergeLogWrite) writeJson('admin/merge-log.json', mergeLogWrite);
