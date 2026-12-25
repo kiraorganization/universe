@@ -146,6 +146,7 @@ const PATCH_FIELDS = [
   'genres', 'country', 'year', 'status', 'chapters', 'volumes', 'rating', 'rating_source', 'rating_count',
   'language', 'source_url', 'sources', 'latest_chapter', 'chapter1_pages', 'read_source', 'source_label', 'section',
   'unavailable', 'unavailable_reason', 'chapters_original', 'read_status', 'read_status_note', 'watch_links',
+  'status_arabic', 'next_episode', 'episodes', 'aired_episodes',
 ];
 
 const requireWork = (payload) => {
@@ -405,6 +406,25 @@ const COMMANDS = {
     return { keep, merge, copied, pagesMoved, coverMoved, chapters: merged.chapters, latest_chapter: merged.latest_chapter, aliases: merged.aliases };
   },
 
+  /**
+   * Create or merge one chapters.json entry from a full entry object, so the reader has a
+   * record for every work that has a readable source before any page is hosted.
+   */
+  'entry.ensure'({ key, entry }) {
+    const target = String(key || entry?.slug || '').trim();
+    if (!target) throw new Error('key is required');
+    if (!entry || typeof entry !== 'object') throw new Error('entry is required');
+    const existing = chapters[target];
+    const next = { ...(existing || {}), ...entry };
+    if (Array.isArray(next.chapters)) {
+      next.chapters = [...new Set(next.chapters.map(Number))].filter((n) => Number.isFinite(n)).sort((a, b) => a - b);
+    }
+    chapters[target] = next;
+    touched.files.add('chapters.json');
+    syncLibraryCounts(target);
+    return { key: target, created: !existing, chapters: (next.chapters || []).length };
+  },
+
   /** Remove one whole chapters.json entry. Explicit only: nothing else ever drops an entry. */
   'entry.delete'({ key, slug }) {
     const target = String(key || slug || '').trim();
@@ -477,6 +497,17 @@ const COMMANDS = {
     return { key: found.key, number, pages: pages.length };
   },
 
+
+  /** A batch too big for the ~65KB command input: read admin/batches/<name>.json ({commands:[...]}). */
+  'batch.file'({ file }) {
+    const name = String(file || '').trim();
+    if (!/^admin\/batches\/[A-Za-z0-9._-]+\.json$/.test(name)) throw new Error('file must be admin/batches/<name>.json');
+    const loaded = readJson(name, null);
+    if (!loaded) throw new Error(`cannot read ${name}`);
+    const commands = Array.isArray(loaded) ? loaded : loaded.commands;
+    if (!Array.isArray(commands) || !commands.length) throw new Error(`${name} holds no commands`);
+    return COMMANDS['batch']({ commands });
+  },
 
   /**
    * Several commands in one run, applied in order. A bad item is skipped and reported
