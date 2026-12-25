@@ -74,21 +74,22 @@
         <div class="row">
           <input id="q" placeholder="ابحث باسم العمل أو المعرّف" style="min-width:240px" />
           <select id="filter">
-            <option value="">كل الأعمال</option>
-            <option value="drift">آخر فصل عندنا أقل من المعلن</option>
-            <option value="missing_eps">أنمي بلا حلقات</option>
-            <option value="no_source">مفيش مصدر حلقات/فصول</option>
-            <option value="no_cover">بلا غلاف</option>
+            <option value="has_source">له مصدر — مرتّب بالفارق</option>
+            <option value="no_source">بلا مصدر فصول (مش عطل)</option>
+            <option value="all">كل الأعمال</option>
           </select>
           <button id="loadWorks">عرض</button>
           <span class="grow"></span>
           <span id="worksCount" class="dim"></span>
         </div>
+        <div class="row" style="margin-top:8px">
+          <span class="dim" id="repoMeta"></span>
+        </div>
       </div>
       <div class="card scroll">
         <table id="worksTable">
           <thead><tr>
-            <th>العمل</th><th>القسم</th><th>آخر فصل عندنا</th><th>المعلن</th><th>الفارق</th><th>حلقات</th><th>آخر تحديث</th><th>الحالة</th>
+            <th>العمل</th><th>القسم</th><th>آخر فصل عندنا</th><th>المعلن</th><th>المستورد سحب لحد</th><th>آخر إضافة</th><th>حلقات</th><th>الحالة</th>
           </tr></thead>
           <tbody></tbody>
         </table>
@@ -184,31 +185,40 @@ async function loadOverview() {
   } catch (e) { alert(e.message); }
 }
 
+let worksReq = 0;
 async function loadWorks() {
+  const seq = ++worksReq;
   const q = encodeURIComponent($('#q').value.trim());
   const f = encodeURIComponent($('#filter').value);
   try {
-    const r = await api(`/v1/admin/works?q=${q}&filter=${f}&limit=200`);
+    const r = await api(`/v1/admin/source-diff?q=${q}&filter=${f}&limit=200`);
+    if (seq !== worksReq) return;   // a newer request already landed
     $('#worksCount').textContent = `${r.total.toLocaleString('ar-EG')} عمل`;
+    const m = r.meta || {};
+    $('#repoMeta').textContent = m.last_run_at
+      ? `آخر لفّة مستورد: ${m.last_run_at.replace('T', ' ').slice(0, 16)} · فصول مضافة: ${m.last_run_chapters_added} · أعطال مصادر: ${m.last_run_source_failures} · مفاتيح في chapters.json: ${m.chapters_keys} · فصول: ${m.chapters_total}`
+      : 'لسه مفيش لفّة مستورد مسجلة';
     $('#worksTable tbody').innerHTML = r.items.map((w) => {
-      const gap = (w.declared ?? 0) - (w.latest_chapter ?? 0);
-      const gapCell = w.declared == null || w.latest_chapter == null ? '<span class="dim">—</span>'
-        : gap > 0 ? `<span class="pill warn num">-${gap}</span>` : `<span class="pill ok">مطابق</span>`;
+      const gap = (w.declared ?? 0) - (w.ours_latest ?? 0);
+      const gapCell = w.status === 'behind' ? `<span class="pill warn num">-${gap}</span>` :
+        w.status === 'missing' ? '<span class="pill bad">مفيش</span>' :
+        w.status === 'no-source' ? '<span class="dim">—</span>' : '<span class="pill ok">مطابق</span>';
       const status = w.status === 'ok' ? '<span class="pill ok">سليم</span>'
-        : w.status === 'missing' ? '<span class="pill bad">ناقص</span>'
-        : '<span class="pill warn">مراجعة</span>';
+        : w.status === 'no-source' ? '<span class="pill">بلا مصدر</span>'
+        : w.status === 'missing' ? '<span class="pill bad">له مصدر بلا فصول</span>'
+        : '<span class="pill warn">متأخر</span>';
       return `<tr>
         <td>${esc(w.title)}<div class="dim">${esc(w.id)}</div></td>
         <td>${esc(w.section)}</td>
-        <td class="num">${w.latest_chapter ?? '—'}</td>
+        <td class="num">${w.ours_latest ?? '—'}</td>
         <td class="num">${w.declared ?? '—'}</td>
-        <td>${gapCell}</td>
+        <td class="num">${w.importer_latest ?? '<span class="dim">—</span>'}</td>
+        <td class="dim">${esc((w.last_added_at || '—').slice(0, 16).replace('T', ' '))}</td>
         <td class="num">${w.episodes ?? 0}</td>
-        <td class="dim">${esc((w.updated_at || '').slice(0, 10))}</td>
         <td>${status}</td>
       </tr>`;
     }).join('');
-  } catch (e) { alert(e.message); }
+  } catch (e) { if (seq === worksReq) alert(e.message); }
 }
 $('#loadWorks').onclick = loadWorks;
 

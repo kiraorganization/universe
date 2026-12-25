@@ -362,6 +362,55 @@ async function adminWorks(env, req, url) {
   return json({ ok: true, total: total.n, count: items.length, items });
 }
 
+async function adminSourceDiff(env, req, url) {
+  const s = await requireAdmin(env, req);
+  if (!s) return err(401, 'unauthorized', 'admin session required');
+  const filter = url.searchParams.get('filter') || 'has_source';
+  const q = (url.searchParams.get('q') || '').trim();
+  const limit = clampInt(url.searchParams.get('limit'), 200, 1, 500);
+
+  const where = [];
+  const args = [];
+  if (q) {
+    where.push('(w.title_ar LIKE ? OR w.title_en LIKE ? OR w.id LIKE ?)');
+    const like = `%${q}%`;
+    args.push(like, like, like);
+  }
+  if (filter === 'has_source') where.push("w.read_source_json IS NOT NULL AND w.read_source_json <> 'null'");
+  if (filter === 'no_source') where.push("(w.read_source_json IS NULL OR w.read_source_json = 'null')");
+
+  const inner = `
+    SELECT w.id, w.section, COALESCE(w.title_ar, w.title_en, w.id) AS title,
+           w.chapters_count AS declared, w.read_source_json,
+           COALESCE((SELECT MAX(c.number) FROM chapters c WHERE c.work_id = w.id), r.ours_latest) AS ours_latest,
+           r.ours_latest AS importer_latest,
+           r.source_latest, r.source_name, r.last_added_at,
+           (SELECT COUNT(*) FROM episodes e WHERE e.work_id = w.id) AS episodes
+    FROM works w LEFT JOIN repo_state r ON r.work_id = w.id
+    ${where.length ? 'WHERE ' + where.join(' AND ') : ''}`;
+
+  const total = await env.DB.prepare(`SELECT COUNT(*) AS n FROM (${inner}) t`).bind(...args).first();
+  const { results } = await env.DB.prepare(
+    `SELECT * FROM (${inner}) t
+     ORDER BY (COALESCE(declared,0) - COALESCE(ours_latest,0)) DESC, title ASC LIMIT ?`
+  ).bind(...args, limit).all();
+
+  const items = results.map((r) => {
+    const hasSource = !!r.read_source_json && r.read_source_json !== 'null';
+    const gap = (r.declared ?? 0) - (r.ours_latest ?? 0);
+    let status = 'ok';
+    if (!hasSource) status = 'no-source';
+    else if (r.ours_latest == null) status = 'missing';
+    else if (gap > 0) status = 'behind';
+    return { ...r, has_source: hasSource, gap, status };
+  });
+
+  const { results: metaRows } = await env.DB.prepare('SELECT key, value FROM repo_meta').all();
+  const meta = Object.fromEntries(metaRows.map((m) => [m.key, m.value]));
+  const behind = items.filter((i) => i.status === 'behind').length;
+  return json({ ok: true, total: total.n, count: items.length, behind_in_page: behind, meta, items });
+}
+
 async function adminSync(env, req, url) {
   const s = await requireAdmin(env, req);
   if (!s) return err(401, 'unauthorized', 'admin session required');
@@ -369,7 +418,7 @@ async function adminSync(env, req, url) {
 
   if (action === 'run' && req.method === 'POST') {
     const body = await req.json().catch(() => ({}));
-    const allowed = ['metadata', 'episodes', 'covers', 'availability', 'series'];
+    const allowed = ['metadata', 'episodes', 'covers', 'availability', 'series', 'repo_state'];
     const kind = body?.kind;
     if (kind && !allowed.includes(kind)) return err(400, 'bad_request', `kind must be one of ${allowed.join(', ')}`);
     const result = await runDueJobs(env, kind || null, true);
@@ -429,6 +478,7 @@ export default {
         });
       }
       if (p === '/v1/admin/works') return adminWorks(env, req, url);
+      if (p === '/v1/admin/source-diff') return adminSourceDiff(env, req, url);
       if (p === '/v1/admin/overview') return adminOverview(env, req);
       if (p.startsWith('/v1/admin/sync/')) return adminSync(env, req, url);
       if (p === '/v1/identity/resolve' && req.method === 'POST') {

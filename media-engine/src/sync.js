@@ -9,13 +9,14 @@
 const KITSU = 'https://kitsu.io/api/edge';
 const TVMAZE = 'https://api.tvmaze.com';
 
-const CADENCE_HOURS = { metadata: 24, episodes: 6, covers: 24, availability: 24 };
+const CADENCE_HOURS = { metadata: 24, episodes: 6, covers: 24, availability: 24, repo_state: 6 };
 const BATCH = { metadata: 10, episodes: 15, covers: 20, availability: 20 };
 
 const REQUEST_BUDGET = 14;
 const MANUAL_BUDGET = 60;
 
 const nowIso = () => new Date().toISOString();
+const q = (v) => (v === null || v === undefined ? 'NULL' : typeof v === 'number' ? String(v) : `'${String(v).replace(/'/g, "''")}'`);
 const hoursAgo = (h) => new Date(Date.now() - h * 3600 * 1000).toISOString();
 
 export async function log(env, level, message, extra = {}) {
@@ -309,7 +310,88 @@ async function jobSeries(env, jobId, net) {
   return { processed, failed };
 }
 
-const JOBS = { metadata: jobMetadata, episodes: jobEpisodes, covers: jobCovers, availability: jobAvailability, series: jobSeries };
+const RAW = 'https://raw.githubusercontent.com/kiraorganization/universe/main';
+
+// Reads the site's own files (read-only) and records what the importer has pulled.
+// No source is contacted here: the importer owns that.
+async function jobRepoState(env, jobId, net) {
+  const [logRes, chRes] = await Promise.all([net.fetch(`${RAW}/admin/import-log.json`), net.fetch(`${RAW}/chapters.json`)]);
+  if (!logRes.ok) throw new Error(`import-log ${logRes.status}`);
+  if (!chRes.ok) throw new Error(`chapters.json ${chRes.status}`);
+  const importLog = await logRes.json();
+  const chapters = await chRes.json();
+
+  const runs = Array.isArray(importLog.runs) ? importLog.runs.filter((r) => !r.dryRun) : [];
+  const lastRun = runs[runs.length - 1] || null;
+
+  // newest number the importer pulled per key, from recent runs
+  const sourceLatest = new Map();
+  const sourceName = new Map();
+  const addedAt = new Map();
+  for (const run of runs.slice(-20)) {
+    for (const c of run.chapters || []) {
+      for (const a of c.added || []) {
+        const n = Number(a.n);
+        if (!Number.isFinite(n)) continue;
+        if (!sourceLatest.has(c.key) || n > sourceLatest.get(c.key)) {
+          sourceLatest.set(c.key, n);
+          sourceName.set(c.key, a.source || null);
+          addedAt.set(c.key, run.at || null);
+        }
+      }
+    }
+  }
+
+  const known = new Map();
+  const { results: extRows } = await env.DB.prepare('SELECT external_work_id, work_id FROM work_external_ids').all();
+  for (const r of extRows) known.set(String(r.external_work_id), r.work_id);
+  const { results: idRows } = await env.DB.prepare('SELECT id FROM works').all();
+  for (const r of idRows) if (!known.has(r.id)) known.set(r.id, r.id);
+
+  const rows = [];
+  let total = 0;
+  for (const [key, entry] of Object.entries(chapters)) {
+    const nums = Array.isArray(entry.chapters) ? entry.chapters : [];
+    let latest = 0;
+    for (const n of nums) {
+      const v = Number(n);
+      if (Number.isFinite(v) && v > latest) latest = v;
+    }
+    rows.push({ key, workId: known.get(key) || known.get(String(entry.slug || '')) || null, latest, count: nums.length });
+    total += nums.length;
+  }
+
+  const stmts = rows.map((r) =>
+    `INSERT OR REPLACE INTO repo_state (work_key, work_id, ours_latest, ours_count, source_latest, source_name, last_added_at, updated_at) VALUES (` +
+    [
+      q(r.key), q(r.workId), q(r.latest), q(r.count),
+      q(sourceLatest.get(r.key) ?? null),
+      q(sourceName.get(r.key) || null), q(addedAt.get(r.key) || null), q(nowIso()),
+    ].join(',') + ')'
+  );
+  for (let i = 0; i < stmts.length; i += 20) {
+    await env.DB.prepare(stmts.slice(i, i + 20).join(';\n')).run();
+  }
+
+  const meta = {
+    import_log_updated_at: importLog.updatedAt || null,
+    last_run_at: lastRun?.at || null,
+    last_run_chapters_added: String(lastRun?.chaptersAdded ?? 0),
+    last_run_source_failures: String(lastRun?.sourceFailures ?? 0),
+    last_run_errors: String((importLog.errors || []).length),
+    chapters_keys: String(rows.length),
+    chapters_total: String(total),
+  };
+  const metaStmts = Object.entries(meta).map(
+    ([k, v]) => `INSERT OR REPLACE INTO repo_meta (key, value) VALUES (${q(k)}, ${q(v)})`
+  );
+  await env.DB.prepare(metaStmts.join(';\n')).run();
+
+  await log(env, 'info', `repo_state: ${rows.length} keys, ${total} chapters, last run ${meta.last_run_at || 'none'}`, { job_id: jobId, source_id: 'repo' });
+  return { processed: rows.length, failed: 0, chapters: total };
+}
+
+const JOBS = { metadata: jobMetadata, episodes: jobEpisodes, covers: jobCovers, availability: jobAvailability, series: jobSeries, repo_state: jobRepoState };
 
 export async function runDueJobs(env, forced = null, manual = false) {
   await releaseStaleLocks(env);
