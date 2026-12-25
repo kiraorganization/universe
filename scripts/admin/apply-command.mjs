@@ -70,6 +70,17 @@ for (const section of SECTIONS) {
   if (Array.isArray(rows)) library[section] = rows;
 }
 
+
+/** A record that arrived wrapped in {set:{...}} is flattened once, inner fields winning. */
+function unwrapRecord(record) {
+  if (!record || typeof record !== 'object') return record;
+  if (!record.set || typeof record.set !== 'object') return record;
+  const { set, ...rest } = record;
+  return { ...rest, ...set };
+}
+
+const isWrapped = (record) => Boolean(record && typeof record === 'object' && record.set && typeof record.set === 'object');
+
 const touched = { files: new Set(), notes: [] };
 const note = (text) => {
   touched.notes.push(text);
@@ -122,6 +133,8 @@ const requireWork = (payload) => {
 const COMMANDS = {
   'work.add'({ section, work }) {
     if (!SECTIONS.includes(section)) throw new Error(`unknown section: ${section}`);
+    work = unwrapRecord(work);
+    if (isWrapped(work)) throw new Error('work still carries a set wrapper after unwrapping');
     if (!work?.id) throw new Error('work.id is required');
     if (findWork(work.id)) throw new Error(`work already exists: ${work.id}`);
     const row = { section, ...work };
@@ -133,6 +146,8 @@ const COMMANDS = {
 
   'work.update'({ id, fields }) {
     if (!fields || typeof fields !== 'object') throw new Error('fields is required');
+    if (fields.set && typeof fields.set === 'object') fields = { ...fields, ...fields.set, set: undefined };
+    delete fields.set;
     const { section, rows, index, work } = requireWork({ id });
     const allowed = [
       'title_arabic', 'title_english', 'title_original', 'description_arabic', 'cover_url', 'author', 'artist',
@@ -327,6 +342,49 @@ const COMMANDS = {
     return results;
   },
 
+
+  /** Flatten every record that still carries a {set:{...}} wrapper. */
+  'set.fix'() {
+    const fixed = [];
+    for (const section of Object.keys(library)) {
+      let count = 0;
+      library[section] = library[section].map((record) => {
+        if (!isWrapped(record)) return record;
+        count += 1;
+        const flat = unwrapRecord(record);
+        delete flat.set;
+        return flat;
+      });
+      if (count) {
+        touched.files.add(`library/${section}.json`);
+        fixed.push({ section, count });
+      }
+    }
+    const total = fixed.reduce((n, f) => n + f.count, 0);
+    note(`set.fix: flattened ${total} records ${JSON.stringify(fixed)}`);
+    return { total, bySection: fixed };
+  },
+
+  /** Read-only check: how many records still carry a wrapper, or any known field as an object. */
+  validate() {
+    const problems = [];
+    let wrapped = 0;
+    for (const [section, rows] of Object.entries(library)) {
+      for (const record of rows) {
+        if (isWrapped(record)) {
+          wrapped += 1;
+          problems.push({ id: record.id, section, problem: 'set-wrapper' });
+          continue;
+        }
+        for (const field of ['title_arabic', 'title_english', 'title_original', 'description_arabic', 'cover_url', 'status', 'language']) {
+          if (record[field] && typeof record[field] === 'object') problems.push({ id: record.id, section, problem: `object-in-${field}` });
+        }
+      }
+    }
+    note(`validate: ${wrapped} wrapped records, ${problems.length} problems`);
+    return { wrapped, problems: problems.slice(0, 100), problemCount: problems.length };
+  },
+
   'quality.report'() {
     return qualityReport();
   },
@@ -348,6 +406,7 @@ const COMMANDS = {
     const report = { sections: {}, chapters: 0 };
     for (const [section, rows] of Object.entries(data.library || {})) {
       if (!SECTIONS.includes(section) || !Array.isArray(rows)) continue;
+      rows = rows.map(unwrapRecord);
       const before = library[section]?.length || 0;
       library[section] = rows;
       report.sections[section] = { before, after: rows.length };
@@ -453,7 +512,20 @@ if (WRITE) {
     else if (file === 'admin/quality.json') writeJson('admin/quality.json', qualityPayload);
     else if (file === 'admin/merge-log.json' && mergeLogWrite) writeJson('admin/merge-log.json', mergeLogWrite);
     else if (file === 'admin/export.json') writeJson('admin/export.json', { app: 'kira-universe', exportedAt: now(), library: Object.fromEntries(Object.entries(library)), chapters });
-    else if (file.startsWith('library/') && file !== 'library/index.json') writeJson(file, library[file.replace('library/', '').replace('.json', '')]);
+    else if (file.startsWith('library/') && file !== 'library/index.json') {
+      const section = file.replace('library/', '').replace('.json', '');
+      const wrapped = (library[section] || []).filter(isWrapped);
+      if (wrapped.length) {
+        const importLog = readJson('admin/import-log.json', { runs: [], errors: [] });
+        importLog.errors = [
+          { at: now(), stage: 'validate', work: section, reason: `${wrapped.length} records still carry a set wrapper: ${wrapped.slice(0, 5).map((r) => r.id).join(', ')}` },
+          ...(importLog.errors || []),
+        ].slice(0, 300);
+        writeJson('admin/import-log.json', importLog);
+        throw new Error(`refusing to write library/${section}.json: ${wrapped.length} records still carry a set wrapper`);
+      }
+      writeJson(file, library[section]);
+    }
   }
   if ([...touched.files].some((f) => f.startsWith('library/')) || name === 'import.apply') writeJson('library/index.json', rebuildIndex());
 }
