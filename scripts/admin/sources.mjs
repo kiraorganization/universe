@@ -176,7 +176,19 @@ const mtCall = async (procedure, input) => {
 const mt = {
   async listChapters(slug) {
     const series = await mtCall('content.getSeriesBySlug', { slug });
-    const rows = await mtCall('content.getChapters', { seriesId: series.id });
+    // The API answers 20 chapters unless a limit is passed; a 380-chapter series was
+    // being imported as its last 20. Ask for 500 and follow the cursor while it says more.
+    const raw = [];
+    let cursor = null;
+    for (let page = 0; page < 20; page += 1) {
+      const input = { seriesId: series.id, limit: 500 };
+      if (cursor) input.cursor = cursor;
+      const rows = await mtCall('content.getChapters', input);
+      raw.push(...(rows.chapters || []));
+      if (!rows.hasMore || !rows.nextCursor) break;
+      cursor = rows.nextCursor;
+    }
+    const rows = { chapters: raw };
     const chapters = (rows.chapters || [])
       .filter((c) => !c.isBlocked)
       .map((c) => ({ number: Number(c.number), pageCount: Number(c.pageCount) || undefined }))
