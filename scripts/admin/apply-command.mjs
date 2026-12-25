@@ -60,7 +60,23 @@ const readJson = (path, fallback) => {
     return fallback;
   }
 };
-const writeJson = (path, value) => writeFileSync(join(ROOT, path), JSON.stringify(value));
+/**
+ * Nothing that looks like a credential may ever reach a committed file.
+ * Checked on every write, not just on the validate command.
+ */
+const SECRET_MARKERS = [/ghp_[A-Za-z0-9]{20,}/, /github_pat_[A-Za-z0-9_]{20,}/, /\bBearer\s+[A-Za-z0-9._-]{20,}/, /cfut[A-Za-z0-9_-]{10,}/, /CLOUDFLARE_API_TOKEN/, /-----BEGIN [A-Z ]*PRIVATE KEY-----/];
+
+function assertNoSecrets(path, text) {
+  for (const marker of SECRET_MARKERS) {
+    if (marker.test(text)) throw new Error(`refusing to write ${path}: it contains what looks like a credential (${marker.source})`);
+  }
+}
+
+const writeJson = (path, value) => {
+  const text = JSON.stringify(value);
+  assertNoSecrets(path, text);
+  writeFileSync(join(ROOT, path), text);
+};
 const now = () => new Date().toISOString();
 
 const chapters = readJson('chapters.json', {});
@@ -381,8 +397,26 @@ const COMMANDS = {
         }
       }
     }
-    note(`validate: ${wrapped} wrapped records, ${problems.length} problems`);
-    return { wrapped, problems: problems.slice(0, 100), problemCount: problems.length };
+    // credential scan over everything we own
+    const scanTargets = ['chapters.json', 'library/index.json', 'admin/import-log.json', 'admin/merge-log.json', 'admin/quality.json', 'admin/duplicates.json'];
+    for (const section of Object.keys(library)) scanTargets.push(`library/${section}.json`);
+    let secrets = 0;
+    for (const target of scanTargets) {
+      let text = '';
+      try {
+        text = readFileSync(join(ROOT, target), 'utf8');
+      } catch {
+        continue;
+      }
+      for (const marker of SECRET_MARKERS) {
+        if (marker.test(text)) {
+          secrets += 1;
+          problems.push({ file: target, problem: 'credential-like-value' });
+        }
+      }
+    }
+    note(`validate: ${wrapped} wrapped records, ${problems.length} problems, ${secrets} files with credentials`);
+    return { wrapped, secrets, problems: problems.slice(0, 100), problemCount: problems.length };
   },
 
   'quality.report'() {
