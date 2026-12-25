@@ -350,6 +350,11 @@ for (const item of work) {
 }
 
 /* ---------------------------------------------------------------- library counts */
+// Only the two counter fields of the rows this run actually touched are written back,
+// and they are written onto a fresh read of the file: a run takes minutes, and another
+// commit (a work.add, a description patch) can land while it works. Writing the whole
+// in-memory copy back would silently drop those rows.
+const countUpdates = new Map(); // section -> Map(work id -> { latest_chapter, chapters })
 if (WRITE) {
   for (const item of run.chapters) {
     const found = bySlug.get(item.slug);
@@ -357,9 +362,13 @@ if (WRITE) {
     if (!found || !entry) continue;
     const max = Math.max(0, ...(entry.chapters || []).map(Number));
     if (max && found.work.latest_chapter !== max) {
+      const count = (entry.chapters || []).length;
       found.work.latest_chapter = max;
-      found.work.chapters = (entry.chapters || []).length;
+      found.work.chapters = count;
       run.libraryCountsUpdated += 1;
+      const bucket = countUpdates.get(found.section) || new Map();
+      bucket.set(String(found.work.id), { latest_chapter: max, chapters: count });
+      countUpdates.set(found.section, bucket);
     }
   }
 }
@@ -390,7 +399,19 @@ run.seconds = Math.round((Date.now() - started) / 1000);
 
 if (WRITE) {
   writeJson('chapters.json', chapters);
-  if (run.libraryCountsUpdated) for (const section of SECTIONS) if (library[section]) writeJson(`library/${section}.json`, library[section]);
+  for (const [section, updates] of countUpdates) {
+    const fresh = readJson(`library/${section}.json`, null);
+    if (!Array.isArray(fresh)) continue;
+    let changed = false;
+    const rows = fresh.map((row) => {
+      const next = updates.get(String(row.id));
+      if (!next) return row;
+      if (row.latest_chapter === next.latest_chapter && row.chapters === next.chapters) return row;
+      changed = true;
+      return { ...row, latest_chapter: next.latest_chapter, chapters: next.chapters };
+    });
+    if (changed) writeJson(`library/${section}.json`, rows);
+  }
   writeJson('library/index.json', rebuildIndex());
   const cursorBase = Number(state.cursor || 0) % Math.max(1, totalQueued);
   state.cursor = processed ? (cursorBase + processed) % Math.max(1, totalQueued) : cursorBase;
