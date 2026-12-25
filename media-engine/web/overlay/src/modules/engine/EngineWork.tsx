@@ -8,7 +8,7 @@ import { EmptyState } from '../../components/ui/EmptyState';
 import { Skeleton } from '../../components/ui/Skeleton';
 import { Tabs } from '../../components/ui/Tabs';
 import { sectionLabel } from '../../services/library/sections';
-import { chapterTargets, type ChapterTarget } from './libraryRead';
+import { chapterTargets, isHidden, loadLibrary, type ChapterTarget } from './libraryRead';
 import {
   fetchChapters,
   fetchEpisodes,
@@ -34,6 +34,8 @@ export function EngineWork() {
   const [error, setError] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [targets, setTargets] = useState<ChapterTarget[] | null>(null);
+  // A work the library hides is not a work: its page answers "not found".
+  const [missing, setMissing] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -41,14 +43,20 @@ export function EngineWork() {
     setChapters(null);
     setEpisodes(null);
     setTargets(null);
+    setMissing(false);
     setError(null);
     Promise.all([
+      loadLibrary(),
       fetchWork(id),
       fetchChapters(id).catch(() => ({ chapters: [] as ChapterRow[], count: 0 })),
       fetchEpisodes(id).catch(() => ({ episodes: [] as EpisodeRow[], count: 0 })),
     ])
-      .then(([work, chapterPayload, episodePayload]) => {
+      .then(([, work, chapterPayload, episodePayload]) => {
         if (!alive) return;
+        if (isHidden(id)) {
+          setMissing(true);
+          return;
+        }
         setDetail(work);
         setChapters(chapterPayload.chapters);
         setEpisodes(episodePayload.episodes);
@@ -68,6 +76,26 @@ export function EngineWork() {
       alive = false;
     };
   }, [id]);
+
+  if (missing) {
+    return (
+      <div className="space-y-4">
+        <Link to="/engine" className="inline-flex items-center gap-1 text-[11px] text-muted hover:text-primaryLight">
+          <ArrowRight size={12} />
+          محرك الوسائط
+        </Link>
+        <EmptyState
+          title="العمل مش موجود"
+          body="العمل ده مش متاح للعرض."
+          action={
+            <Link to="/engine" className="text-xs text-primaryLight hover:underline">
+              رجوع لمحرك الوسائط
+            </Link>
+          }
+        />
+      </div>
+    );
+  }
 
   if (error) {
     return (

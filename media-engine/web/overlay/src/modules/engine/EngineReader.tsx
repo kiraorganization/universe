@@ -5,6 +5,7 @@ import { EmptyState } from '../../components/ui/EmptyState';
 import { Skeleton } from '../../components/ui/Skeleton';
 import { Badge } from '../../components/ui/Badge';
 import { fetchChapters, fetchChapterPages, fetchWork, saveProgress, type ChapterPage, type ChapterRow, type EngineWork } from './api';
+import { isHidden, loadLibrary } from './libraryRead';
 
 /**
  * Reading a chapter from the engine.
@@ -21,6 +22,7 @@ export function EngineReader() {
   const [chapters, setChapters] = useState<ChapterRow[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [failed, setFailed] = useState<Record<number, { reason: string } | boolean>>({});
+  const [missing, setMissing] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -28,12 +30,17 @@ export function EngineReader() {
     setError(null);
     setFailed({});
     Promise.all([
+      loadLibrary(),
       fetchWork(id).then((detail) => detail.work).catch(() => null),
       fetchChapterPages(id, number),
       fetchChapters(id).catch(() => ({ chapters: [] as ChapterRow[], count: 0 })),
     ])
-      .then(([detail, pagePayload, chapterPayload]) => {
+      .then(([, detail, pagePayload, chapterPayload]) => {
         if (!alive) return;
+        if (isHidden(id)) {
+          setMissing(true);
+          return;
+        }
         setWork(detail);
         setPages(pagePayload.pages);
         setChapters(chapterPayload.chapters);
@@ -92,7 +99,9 @@ export function EngineReader() {
       </header>
 
       <main className="mx-auto max-w-3xl px-2 py-3">
-        {error ? (
+        {missing ? (
+          <EmptyState title="العمل مش موجود" body="العمل ده مش متاح للعرض." />
+        ) : error ? (
           <EmptyState title="مش قادر أفتح الفصل" body={error} />
         ) : !pages ? (
           <div className="space-y-2">
