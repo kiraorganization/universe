@@ -6,18 +6,17 @@ name: Admin — chapter sync
 # admin/import-log.json, not a failed run.
 
 on:
-  # الكرون مقفول لحد ما كيرا يوافق على أول تشغيل تجريبي (limit 5)
-  # schedule:
-  #   - cron: '*/15 * * * *'
+  schedule:
+    - cron: '*/15 * * * *'
   workflow_dispatch:
     inputs:
       only:
         description: 'slug,slug — limit the run to these works'
         required: false
       limit:
-        description: 'maximum works this run'
+        description: 'maximum works this run (keep it small: sources rate-limit)'
         required: false
-        default: '40'
+        default: '10'
       budget:
         description: 'minutes of wall clock'
         required: false
@@ -52,7 +51,7 @@ jobs:
         env:
           IMPORT_HOST_GAP_MS: '900'
           ONLY: ${{ inputs.only }}
-          LIMIT: ${{ inputs.limit || '40' }}
+          LIMIT: ${{ inputs.limit || '10' }}
           BUDGET: ${{ inputs.budget || '10' }}
           PROBE: ${{ inputs.probe_all || 'false' }}
         run: |
