@@ -11852,5 +11852,1368 @@
     "provider": "AniList popularity (users with the title on a list)"
    }
   ]
+ },
+ {
+  "id": "shangri-la-frontier-season-3",
+  "section": "anime",
+  "anilist_id": 189323,
+  "title_original": "シャングリラ・フロンティア 3rd season",
+  "title_english": "Shangri-La Frontier Season 3",
+  "title_romaji": "Shangri-La Frontier 3rd Season",
+  "title_arabic": "شانغري-لا فرونتير — الموسم الثالث",
+  "cover_url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189323-gHXhqIOBUY8F.jpg",
+  "cover_color": "#f1ae35",
+  "description_arabic": "الموسم الثالث من شانغري-لا فرونتير: سونراكو يواصل التقدّم داخل عالم اللعبة العملاق، ويواجه زعماء وحوش جدد مع أصدقائه.",
+  "episodes": null,
+  "status": "upcoming",
+  "status_arabic": "لم يُعرض بعد",
+  "season": "WINTER",
+  "season_year": 2027,
+  "season_label": "شتاء 2027",
+  "season_status": "upcoming",
+  "year": 2027,
+  "format": "TV",
+  "format_arabic": "مسلسل تلفزيوني",
+  "genres": [
+   "أكشن",
+   "مغامرة",
+   "كوميديا",
+   "فانتازيا",
+   "خيال علمي"
+  ],
+  "genres_en": [
+   "Action",
+   "Adventure",
+   "Comedy",
+   "Fantasy",
+   "Sci-Fi"
+  ],
+  "studio": [
+   "C2C"
+  ],
+  "country": "JP",
+  "language": "ja",
+  "rating": null,
+  "rating_source": "AniList",
+  "rating_count": 46794,
+  "popularity": 46794,
+  "favourites": 780,
+  "trailer_youtube_id": "r9DnqHnNDh4",
+  "watch_links": [
+   {
+    "provider": "Crunchyroll",
+    "url": "https://www.crunchyroll.com/series/G79H23Z8P/shangri-la-frontier",
+    "verified": true,
+    "check": "HTTP 200"
+   }
+  ],
+  "next_episode": {
+   "episode": 1,
+   "airing_at": 1800172800
+  },
+  "source_url": "https://anilist.co/anime/189323",
+  "sources": [
+   {
+    "field": "titles",
+    "url": "https://anilist.co/anime/189323",
+    "provider": "AniList"
+   },
+   {
+    "field": "description",
+    "url": "https://anilist.co/anime/189323",
+    "provider": "AniList"
+   },
+   {
+    "field": "cover",
+    "url": "https://anilist.co/anime/189323",
+    "provider": "AniList"
+   },
+   {
+    "field": "episodes,status,season,format,genres,studios",
+    "url": "https://anilist.co/anime/189323",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating",
+    "url": "https://anilist.co/anime/189323",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating_count",
+    "url": "https://anilist.co/anime/189323",
+    "provider": "AniList popularity (users with the title on a list)"
+   },
+   {
+    "field": "watch_links",
+    "url": "https://anilist.co/anime/189323",
+    "provider": "AniList externalLinks (official streaming), verified against provider pages"
+   }
+  ]
+ },
+ {
+  "id": "one-punch-man-season-3-part-2",
+  "section": "anime",
+  "anilist_id": 204747,
+  "title_original": "ワンパンマン 第3期第2クール",
+  "title_english": "One Punch Man Season 3 Part 2",
+  "title_romaji": "One Punch Man 3 Part 2",
+  "title_arabic": "ون بنش مان — الموسم الثالث، الجزء الثاني",
+  "cover_url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx204747-INMrngH10Kwq.png",
+  "cover_color": "#e4935d",
+  "description_arabic": "النصف الثاني من الموسم الثالث لون بنش مان: سايتاما يتابع مهماته كبطل، ويظهر تنظيم الوحوش بأقوى أعضائه.",
+  "episodes": null,
+  "status": "upcoming",
+  "status_arabic": "لم يُعرض بعد",
+  "season": "WINTER",
+  "season_year": 2027,
+  "season_label": "شتاء 2027",
+  "season_status": "upcoming",
+  "year": 2027,
+  "format": "TV",
+  "format_arabic": "مسلسل تلفزيوني",
+  "genres": [
+   "أكشن",
+   "كوميديا",
+   "خيال علمي",
+   "خارق للطبيعة"
+  ],
+  "genres_en": [
+   "Action",
+   "Comedy",
+   "Sci-Fi",
+   "Supernatural"
+  ],
+  "studio": [
+   "J.C.STAFF"
+  ],
+  "country": "JP",
+  "language": "ja",
+  "rating": null,
+  "rating_source": "AniList",
+  "rating_count": 22780,
+  "popularity": 22780,
+  "favourites": 220,
+  "trailer_youtube_id": "VR9MRmP2GF8",
+  "watch_links": [
+   {
+    "provider": "Crunchyroll",
+    "url": "https://www.crunchyroll.com/series/G63K98PZ6",
+    "verified": true,
+    "check": "HTTP 200"
+   }
+  ],
+  "next_episode": {
+   "episode": 1,
+   "airing_at": 1799503200
+  },
+  "source_url": "https://anilist.co/anime/204747",
+  "sources": [
+   {
+    "field": "titles",
+    "url": "https://anilist.co/anime/204747",
+    "provider": "AniList"
+   },
+   {
+    "field": "description",
+    "url": "https://anilist.co/anime/204747",
+    "provider": "AniList"
+   },
+   {
+    "field": "cover",
+    "url": "https://anilist.co/anime/204747",
+    "provider": "AniList"
+   },
+   {
+    "field": "episodes,status,season,format,genres,studios",
+    "url": "https://anilist.co/anime/204747",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating",
+    "url": "https://anilist.co/anime/204747",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating_count",
+    "url": "https://anilist.co/anime/204747",
+    "provider": "AniList popularity (users with the title on a list)"
+   },
+   {
+    "field": "watch_links",
+    "url": "https://anilist.co/anime/204747",
+    "provider": "AniList externalLinks (official streaming), verified against provider pages"
+   }
+  ]
+ },
+ {
+  "id": "guimi-zhi-zhu-wu-mian-ren-pian",
+  "section": "anime",
+  "anilist_id": 206874,
+  "title_original": "诡秘之主 无面人篇​",
+  "title_english": "Guimi Zhi Zhu: Wu Mian Ren Pian",
+  "title_romaji": "Guimi Zhi Zhu: Wu Mian Ren Pian",
+  "title_arabic": "سيد الغوامض — حكاية الرجل بلا وجه",
+  "cover_url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx206874-I8qWXitOSEP0.png",
+  "cover_color": "#e4c9a1",
+  "description_arabic": "الموسم الثاني من سيد الغوامض: كلاين يواصل الصعود في مسار «الرجل بلا وجه» بين طقوس غامضة ومخاطر في عالمين.",
+  "episodes": 14,
+  "status": "upcoming",
+  "status_arabic": "لم يُعرض بعد",
+  "season": "WINTER",
+  "season_year": 2027,
+  "season_label": "شتاء 2027",
+  "season_status": "upcoming",
+  "year": 2027,
+  "format": "ONA",
+  "format_arabic": "عرض ويب (ONA)",
+  "genres": [
+   "أكشن",
+   "دراما",
+   "فانتازيا",
+   "غموض",
+   "خارق للطبيعة",
+   "إثارة"
+  ],
+  "genres_en": [
+   "Action",
+   "Drama",
+   "Fantasy",
+   "Mystery",
+   "Supernatural",
+   "Thriller"
+  ],
+  "studio": [
+   "B.CMAY PICTURES"
+  ],
+  "country": "CN",
+  "language": "ja",
+  "rating": null,
+  "rating_source": "AniList",
+  "rating_count": 10545,
+  "popularity": 10545,
+  "favourites": 162,
+  "trailer_youtube_id": "pm0sk3Mx1a0",
+  "watch_links": [
+   {
+    "provider": "Crunchyroll",
+    "url": "https://www.crunchyroll.com/series/GEXH3W2EZ",
+    "verified": true,
+    "check": "HTTP 200"
+   }
+  ],
+  "next_episode": {
+   "episode": 1,
+   "airing_at": 1800064800
+  },
+  "source_url": "https://anilist.co/anime/206874",
+  "sources": [
+   {
+    "field": "titles",
+    "url": "https://anilist.co/anime/206874",
+    "provider": "AniList"
+   },
+   {
+    "field": "description",
+    "url": "https://anilist.co/anime/206874",
+    "provider": "AniList"
+   },
+   {
+    "field": "cover",
+    "url": "https://anilist.co/anime/206874",
+    "provider": "AniList"
+   },
+   {
+    "field": "episodes,status,season,format,genres,studios",
+    "url": "https://anilist.co/anime/206874",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating",
+    "url": "https://anilist.co/anime/206874",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating_count",
+    "url": "https://anilist.co/anime/206874",
+    "provider": "AniList popularity (users with the title on a list)"
+   },
+   {
+    "field": "watch_links",
+    "url": "https://anilist.co/anime/206874",
+    "provider": "AniList externalLinks (official streaming), verified against provider pages"
+   }
+  ]
+ },
+ {
+  "id": "date-a-live-f-last-date",
+  "section": "anime",
+  "anilist_id": 190244,
+  "title_original": "デート・ア・ライブF Last Date",
+  "title_english": "Date A Live F Last Date",
+  "title_romaji": "Date A Live F Last Date",
+  "title_arabic": "ديت أ لايف إف — اللقاء الأخير",
+  "cover_url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx190244-u2yo4hPmVp6Z.png",
+  "cover_color": "#1aa1d6",
+  "description_arabic": "تكملة ديت أ لايف V: شيدو والأرواح يواجهون فصلًا أخيرًا يحدّد مصير المدينة والعلاقات بينهم.",
+  "episodes": 1,
+  "status": "upcoming",
+  "status_arabic": "لم يُعرض بعد",
+  "season": "WINTER",
+  "season_year": 2027,
+  "season_label": "شتاء 2027",
+  "season_status": "upcoming",
+  "year": 2027,
+  "format": "MOVIE",
+  "format_arabic": "فيلم",
+  "genres": [
+   "أكشن",
+   "كوميديا",
+   "إيتشي",
+   "فانتازيا",
+   "ميكا",
+   "رومانسي",
+   "خيال علمي"
+  ],
+  "genres_en": [
+   "Action",
+   "Comedy",
+   "Ecchi",
+   "Fantasy",
+   "Mecha",
+   "Romance",
+   "Sci-Fi"
+  ],
+  "studio": [
+   "Fugaku"
+  ],
+  "country": "JP",
+  "language": "ja",
+  "rating": null,
+  "rating_source": "AniList",
+  "rating_count": 10217,
+  "popularity": 10217,
+  "favourites": 168,
+  "trailer_youtube_id": "h5Uvpe3z-VI",
+  "watch_links": [],
+  "next_episode": {
+   "episode": 1,
+   "airing_at": 1805986800
+  },
+  "source_url": "https://anilist.co/anime/190244",
+  "sources": [
+   {
+    "field": "titles",
+    "url": "https://anilist.co/anime/190244",
+    "provider": "AniList"
+   },
+   {
+    "field": "description",
+    "url": "https://anilist.co/anime/190244",
+    "provider": "AniList"
+   },
+   {
+    "field": "cover",
+    "url": "https://anilist.co/anime/190244",
+    "provider": "AniList"
+   },
+   {
+    "field": "episodes,status,season,format,genres,studios",
+    "url": "https://anilist.co/anime/190244",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating",
+    "url": "https://anilist.co/anime/190244",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating_count",
+    "url": "https://anilist.co/anime/190244",
+    "provider": "AniList popularity (users with the title on a list)"
+   },
+   {
+    "field": "watch_links",
+    "url": "https://anilist.co/anime/190244",
+    "provider": "AniList externalLinks (official streaming), verified against provider pages"
+   }
+  ]
+ },
+ {
+  "id": "medalist-movie",
+  "section": "anime",
+  "anilist_id": 206298,
+  "title_original": "劇場版 メダリスト",
+  "title_english": "Medalist Movie",
+  "title_romaji": "Medalist Movie",
+  "title_arabic": "ميداليست: الفيلم",
+  "cover_url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx206298-34NCp0hH3E1L.png",
+  "cover_color": "#f1865d",
+  "description_arabic": "تكملة للموسم الثاني من ميداليست: إينوري تواصل طريقها في التزلج على الجليد بعد إنجازها الكبير، بمواجهات أقوى على الجليد.",
+  "episodes": 1,
+  "status": "upcoming",
+  "status_arabic": "لم يُعرض بعد",
+  "season": "WINTER",
+  "season_year": 2027,
+  "season_label": "شتاء 2027",
+  "season_status": "upcoming",
+  "year": 2027,
+  "format": "MOVIE",
+  "format_arabic": "فيلم",
+  "genres": [
+   "دراما",
+   "نفسي",
+   "رياضة"
+  ],
+  "genres_en": [
+   "Drama",
+   "Psychological",
+   "Sports"
+  ],
+  "studio": [
+   "ENGI"
+  ],
+  "country": "JP",
+  "language": "ja",
+  "rating": null,
+  "rating_source": "AniList",
+  "rating_count": 7307,
+  "popularity": 7307,
+  "favourites": 54,
+  "trailer_youtube_id": "vZ4RVDnM6OI",
+  "watch_links": [],
+  "next_episode": {
+   "episode": 1,
+   "airing_at": 1802962800
+  },
+  "source_url": "https://anilist.co/anime/206298",
+  "sources": [
+   {
+    "field": "titles",
+    "url": "https://anilist.co/anime/206298",
+    "provider": "AniList"
+   },
+   {
+    "field": "description",
+    "url": "https://anilist.co/anime/206298",
+    "provider": "AniList"
+   },
+   {
+    "field": "cover",
+    "url": "https://anilist.co/anime/206298",
+    "provider": "AniList"
+   },
+   {
+    "field": "episodes,status,season,format,genres,studios",
+    "url": "https://anilist.co/anime/206298",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating",
+    "url": "https://anilist.co/anime/206298",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating_count",
+    "url": "https://anilist.co/anime/206298",
+    "provider": "AniList popularity (users with the title on a list)"
+   },
+   {
+    "field": "watch_links",
+    "url": "https://anilist.co/anime/206298",
+    "provider": "AniList externalLinks (official streaming), verified against provider pages"
+   }
+  ]
+ },
+ {
+  "id": "magical-buffs-the-support-caster-is-stronger-than-he-realized",
+  "section": "anime",
+  "anilist_id": 209661,
+  "title_original": "雑用付与術師が自分の最強に気付くまで",
+  "title_english": "Magical Buffs: The Support Caster is Stronger Than He Realized!",
+  "title_romaji": "Zatsuyou Fuyojutsu-shi ga Jibun no Saikyou ni Kizuku Made",
+  "title_arabic": "المعزِّز السحري",
+  "cover_url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209661-zEjpDrMrMWw7.png",
+  "cover_color": "#5da1e4",
+  "description_arabic": "ويم شتراوس ساحر دعم يضاعف قوة رفاقه ولا يقاتل بنفسه، فيُستخفّ به دائمًا؛ حتى يكتشف أن قدرته على التعزيز أقوى بكثير مما ظنّ.",
+  "episodes": null,
+  "status": "upcoming",
+  "status_arabic": "لم يُعرض بعد",
+  "season": "WINTER",
+  "season_year": 2027,
+  "season_label": "شتاء 2027",
+  "season_status": "upcoming",
+  "year": 2027,
+  "format": "TV",
+  "format_arabic": "مسلسل تلفزيوني",
+  "genres": [
+   "أكشن",
+   "فانتازيا"
+  ],
+  "genres_en": [
+   "Action",
+   "Fantasy"
+  ],
+  "studio": [
+   "J.C.STAFF"
+  ],
+  "country": "JP",
+  "language": "ja",
+  "rating": null,
+  "rating_source": "AniList",
+  "rating_count": 6714,
+  "popularity": 6714,
+  "favourites": 73,
+  "trailer_youtube_id": "hELUzP0tcAg",
+  "watch_links": [
+   {
+    "provider": "Crunchyroll",
+    "url": "https://crunchyroll.com",
+    "verified": true,
+    "check": "HTTP 200"
+   }
+  ],
+  "next_episode": null,
+  "source_url": "https://anilist.co/anime/209661",
+  "sources": [
+   {
+    "field": "titles",
+    "url": "https://anilist.co/anime/209661",
+    "provider": "AniList"
+   },
+   {
+    "field": "description",
+    "url": "https://anilist.co/anime/209661",
+    "provider": "AniList"
+   },
+   {
+    "field": "cover",
+    "url": "https://anilist.co/anime/209661",
+    "provider": "AniList"
+   },
+   {
+    "field": "episodes,status,season,format,genres,studios",
+    "url": "https://anilist.co/anime/209661",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating",
+    "url": "https://anilist.co/anime/209661",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating_count",
+    "url": "https://anilist.co/anime/209661",
+    "provider": "AniList popularity (users with the title on a list)"
+   },
+   {
+    "field": "watch_links",
+    "url": "https://anilist.co/anime/209661",
+    "provider": "AniList externalLinks (official streaming), verified against provider pages"
+   }
+  ]
+ },
+ {
+  "id": "golden-kamuy-saishuushou-bousou-ressha-hen",
+  "section": "anime",
+  "anilist_id": 210073,
+  "title_original": "ゴールデンカムイ 最終章 暴走列車編",
+  "title_english": "Golden Kamuy: Saishuushou - Bousou Ressha-hen",
+  "title_romaji": "Golden Kamuy: Saishuushou - Bousou Ressha-hen",
+  "title_arabic": "غولدن كاموي: الفصل الأخير — قطار الهيجان",
+  "cover_url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx210073-ZyVP60Cn7pLJ.jpg",
+  "cover_color": "#e4a11a",
+  "description_arabic": "تكملة للموسم الخامس والأخير من غولدن كاموي: ساغيما وأسيربا في مواجهة أخيرة على متن قطار يخرج عن السيطرة.",
+  "episodes": null,
+  "status": "upcoming",
+  "status_arabic": "لم يُعرض بعد",
+  "season": "WINTER",
+  "season_year": 2027,
+  "season_label": "شتاء 2027",
+  "season_status": "upcoming",
+  "year": 2027,
+  "format": null,
+  "format_arabic": "غير معروف",
+  "genres": [
+   "أكشن",
+   "مغامرة",
+   "كوميديا"
+  ],
+  "genres_en": [
+   "Action",
+   "Adventure",
+   "Comedy"
+  ],
+  "studio": [],
+  "country": "JP",
+  "language": "ja",
+  "rating": null,
+  "rating_source": "AniList",
+  "rating_count": 6271,
+  "popularity": 6271,
+  "favourites": 40,
+  "trailer_youtube_id": null,
+  "watch_links": [],
+  "next_episode": null,
+  "source_url": "https://anilist.co/anime/210073",
+  "sources": [
+   {
+    "field": "titles",
+    "url": "https://anilist.co/anime/210073",
+    "provider": "AniList"
+   },
+   {
+    "field": "description",
+    "url": "https://anilist.co/anime/210073",
+    "provider": "AniList"
+   },
+   {
+    "field": "cover",
+    "url": "https://anilist.co/anime/210073",
+    "provider": "AniList"
+   },
+   {
+    "field": "episodes,status,season,format,genres,studios",
+    "url": "https://anilist.co/anime/210073",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating",
+    "url": "https://anilist.co/anime/210073",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating_count",
+    "url": "https://anilist.co/anime/210073",
+    "provider": "AniList popularity (users with the title on a list)"
+   },
+   {
+    "field": "watch_links",
+    "url": "https://anilist.co/anime/210073",
+    "provider": "AniList externalLinks (official streaming), verified against provider pages"
+   }
+  ]
+ },
+ {
+  "id": "bang-dream-mygo-ave-mujica",
+  "section": "anime",
+  "anilist_id": 189121,
+  "title_original": "BanG Dream! MyGO!!!!! // Ave Mujica",
+  "title_english": "BanG Dream! MyGO!!!!! // Ave Mujica",
+  "title_romaji": "BanG Dream! MyGO!!!!! // Ave Mujica",
+  "title_arabic": "بانغ دريم! ماي جو!! // آفي موجيكا",
+  "cover_url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189121-crIK004K2ZA0.png",
+  "cover_color": "#f1c9d6",
+  "description_arabic": "تكملة لبانغ دريم! آفي موجيكا: فرقتا ماي جو وآفي موجيكا تكملان حكاية الموسيقى والمواجهة بين أعضائهما.",
+  "episodes": null,
+  "status": "upcoming",
+  "status_arabic": "لم يُعرض بعد",
+  "season": "WINTER",
+  "season_year": 2027,
+  "season_label": "شتاء 2027",
+  "season_status": "upcoming",
+  "year": 2027,
+  "format": "TV",
+  "format_arabic": "مسلسل تلفزيوني",
+  "genres": [
+   "دراما",
+   "موسيقى"
+  ],
+  "genres_en": [
+   "Drama",
+   "Music"
+  ],
+  "studio": [
+   "NICHICALINE"
+  ],
+  "country": "JP",
+  "language": "ja",
+  "rating": null,
+  "rating_source": "AniList",
+  "rating_count": 5782,
+  "popularity": 5782,
+  "favourites": 48,
+  "trailer_youtube_id": "95Xa2W6uq8E",
+  "watch_links": [],
+  "next_episode": {
+   "episode": 1,
+   "airing_at": 1799421300
+  },
+  "source_url": "https://anilist.co/anime/189121",
+  "sources": [
+   {
+    "field": "titles",
+    "url": "https://anilist.co/anime/189121",
+    "provider": "AniList"
+   },
+   {
+    "field": "description",
+    "url": "https://anilist.co/anime/189121",
+    "provider": "AniList"
+   },
+   {
+    "field": "cover",
+    "url": "https://anilist.co/anime/189121",
+    "provider": "AniList"
+   },
+   {
+    "field": "episodes,status,season,format,genres,studios",
+    "url": "https://anilist.co/anime/189121",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating",
+    "url": "https://anilist.co/anime/189121",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating_count",
+    "url": "https://anilist.co/anime/189121",
+    "provider": "AniList popularity (users with the title on a list)"
+   },
+   {
+    "field": "watch_links",
+    "url": "https://anilist.co/anime/189121",
+    "provider": "AniList externalLinks (official streaming), verified against provider pages"
+   }
+  ]
+ },
+ {
+  "id": "the-fable-season-2",
+  "section": "anime",
+  "anilist_id": 210199,
+  "title_original": "ザ・ファブル 第2期",
+  "title_english": "The Fable Season 2",
+  "title_romaji": "The Fable 2nd Season",
+  "title_arabic": "الحكاية — الموسم الثاني",
+  "cover_url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx210199-THddm86dG5PI.jpg",
+  "cover_color": "#bb0d28",
+  "description_arabic": "الموسم الثاني من الحكاية: القاتل المحترف «فابل» يحاول أن يعيش حياة عادية وسط مطارديه، فتتوالى المواقف المضحكة والخطرة.",
+  "episodes": null,
+  "status": "upcoming",
+  "status_arabic": "لم يُعرض بعد",
+  "season": "WINTER",
+  "season_year": 2027,
+  "season_label": "شتاء 2027",
+  "season_status": "upcoming",
+  "year": 2027,
+  "format": "TV",
+  "format_arabic": "مسلسل تلفزيوني",
+  "genres": [
+   "أكشن",
+   "كوميديا",
+   "دراما",
+   "رومانسي",
+   "إثارة"
+  ],
+  "genres_en": [
+   "Action",
+   "Comedy",
+   "Drama",
+   "Romance",
+   "Thriller"
+  ],
+  "studio": [
+   "Tezuka Productions"
+  ],
+  "country": "JP",
+  "language": "ja",
+  "rating": null,
+  "rating_source": "AniList",
+  "rating_count": 5752,
+  "popularity": 5752,
+  "favourites": 78,
+  "trailer_youtube_id": "GKd8h4aYaEA",
+  "watch_links": [],
+  "next_episode": {
+   "episode": 1,
+   "airing_at": 1799510100
+  },
+  "source_url": "https://anilist.co/anime/210199",
+  "sources": [
+   {
+    "field": "titles",
+    "url": "https://anilist.co/anime/210199",
+    "provider": "AniList"
+   },
+   {
+    "field": "description",
+    "url": "https://anilist.co/anime/210199",
+    "provider": "AniList"
+   },
+   {
+    "field": "cover",
+    "url": "https://anilist.co/anime/210199",
+    "provider": "AniList"
+   },
+   {
+    "field": "episodes,status,season,format,genres,studios",
+    "url": "https://anilist.co/anime/210199",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating",
+    "url": "https://anilist.co/anime/210199",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating_count",
+    "url": "https://anilist.co/anime/210199",
+    "provider": "AniList popularity (users with the title on a list)"
+   },
+   {
+    "field": "watch_links",
+    "url": "https://anilist.co/anime/210199",
+    "provider": "AniList externalLinks (official streaming), verified against provider pages"
+   }
+  ]
+ },
+ {
+  "id": "the-cat-and-the-dragon-season-2",
+  "section": "anime",
+  "anilist_id": 217011,
+  "title_original": "猫と竜 第2期",
+  "title_english": "The Cat and the Dragon Season 2",
+  "title_romaji": "Neko to Ryuu 2nd Season",
+  "title_arabic": "القطة والتنين — الموسم الثاني",
+  "cover_url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx217011-6mO4XKPf42rM.jpg",
+  "cover_color": "#5dc9e4",
+  "description_arabic": "الموسم الثاني من القطة والتنين: تنين صغير تعتني به قطة، فينشأ بينهما عالم من الحكايات الهادئة والمغامرات.",
+  "episodes": null,
+  "status": "upcoming",
+  "status_arabic": "لم يُعرض بعد",
+  "season": "WINTER",
+  "season_year": 2027,
+  "season_label": "شتاء 2027",
+  "season_status": "upcoming",
+  "year": 2027,
+  "format": "ONA",
+  "format_arabic": "عرض ويب (ONA)",
+  "genres": [
+   "مغامرة",
+   "فانتازيا"
+  ],
+  "genres_en": [
+   "Adventure",
+   "Fantasy"
+  ],
+  "studio": [
+   "OLM"
+  ],
+  "country": "JP",
+  "language": "ja",
+  "rating": null,
+  "rating_source": "AniList",
+  "rating_count": 3749,
+  "popularity": 3749,
+  "favourites": 28,
+  "trailer_youtube_id": "PPBZK_tA8C0",
+  "watch_links": [
+   {
+    "provider": "Crunchyroll",
+    "url": "https://www.crunchyroll.com/series/GT00378117/the-cat-and-the-dragon",
+    "verified": true,
+    "check": "HTTP 200"
+   }
+  ],
+  "next_episode": {
+   "episode": 1,
+   "airing_at": 1799496000
+  },
+  "source_url": "https://anilist.co/anime/217011",
+  "sources": [
+   {
+    "field": "titles",
+    "url": "https://anilist.co/anime/217011",
+    "provider": "AniList"
+   },
+   {
+    "field": "description",
+    "url": "https://anilist.co/anime/217011",
+    "provider": "AniList"
+   },
+   {
+    "field": "cover",
+    "url": "https://anilist.co/anime/217011",
+    "provider": "AniList"
+   },
+   {
+    "field": "episodes,status,season,format,genres,studios",
+    "url": "https://anilist.co/anime/217011",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating",
+    "url": "https://anilist.co/anime/217011",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating_count",
+    "url": "https://anilist.co/anime/217011",
+    "provider": "AniList popularity (users with the title on a list)"
+   },
+   {
+    "field": "watch_links",
+    "url": "https://anilist.co/anime/217011",
+    "provider": "AniList externalLinks (official streaming), verified against provider pages"
+   }
+  ]
+ },
+ {
+  "id": "made-in-abyss-mezameru-shinpi",
+  "section": "anime",
+  "anilist_id": 160275,
+  "title_original": "メイドインアビス 目覚める神秘",
+  "title_english": "Made in Abyss: Mezameru Shinpi",
+  "title_romaji": "Made in Abyss: Mezameru Shinpi",
+  "title_arabic": "ميد إن أبيس: السرّ المستيقظ",
+  "cover_url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx160275-cBOWJpcCGeMq.jpg",
+  "cover_color": "#e4d643",
+  "description_arabic": "تكملة ميد إن أبيس: ريكو ورفاقها يواصلون الهبوط في أعماق الهاوية، حيث تنتظرهم أسرار أعمق وأخطر.",
+  "episodes": 1,
+  "status": "completed",
+  "status_arabic": "مكتمل",
+  "season": "FALL",
+  "season_year": 2026,
+  "season_label": "خريف 2026",
+  "season_status": "current",
+  "year": 2026,
+  "format": "MOVIE",
+  "format_arabic": "فيلم",
+  "genres": [
+   "مغامرة",
+   "دراما",
+   "فانتازيا",
+   "رعب",
+   "غموض",
+   "خيال علمي"
+  ],
+  "genres_en": [
+   "Adventure",
+   "Drama",
+   "Fantasy",
+   "Horror",
+   "Mystery",
+   "Sci-Fi"
+  ],
+  "studio": [
+   "Kinema Citrus"
+  ],
+  "country": "JP",
+  "language": "ja",
+  "rating": 8.0,
+  "rating_source": "AniList",
+  "rating_count": 47766,
+  "popularity": 47766,
+  "favourites": 654,
+  "trailer_youtube_id": "Sy7cLG6XHRY",
+  "watch_links": [],
+  "next_episode": null,
+  "source_url": "https://anilist.co/anime/160275",
+  "sources": [
+   {
+    "field": "titles",
+    "url": "https://anilist.co/anime/160275",
+    "provider": "AniList"
+   },
+   {
+    "field": "description",
+    "url": "https://anilist.co/anime/160275",
+    "provider": "AniList"
+   },
+   {
+    "field": "cover",
+    "url": "https://anilist.co/anime/160275",
+    "provider": "AniList"
+   },
+   {
+    "field": "episodes,status,season,format,genres,studios",
+    "url": "https://anilist.co/anime/160275",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating",
+    "url": "https://anilist.co/anime/160275",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating_count",
+    "url": "https://anilist.co/anime/160275",
+    "provider": "AniList popularity (users with the title on a list)"
+   },
+   {
+    "field": "watch_links",
+    "url": "https://anilist.co/anime/160275",
+    "provider": "AniList externalLinks (official streaming), verified against provider pages"
+   }
+  ]
+ },
+ {
+  "id": "tokyo-revengers-war-of-the-three-titans-arc",
+  "section": "anime",
+  "anilist_id": 178083,
+  "title_original": "東京リベンジャーズ 三天戦争編",
+  "title_english": "Tokyo Revengers: War of the Three Titans Arc",
+  "title_romaji": "Tokyo Revengers: Santen Sensou-hen",
+  "title_arabic": "طوكيو ريفنجرز: حرب العماليق الثلاثة",
+  "cover_url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx178083-bg7pg6TCHwtG.jpg",
+  "cover_color": "#c99350",
+  "description_arabic": "تكملة طوكيو ريفنجرز: تاكيميتشي يدخل حربًا بين ثلاث عصابات تحدد مستقبل طوكيو ومن حوله.",
+  "episodes": 13,
+  "status": "releasing",
+  "status_arabic": "مستمر",
+  "season": "FALL",
+  "season_year": 2026,
+  "season_label": "خريف 2026",
+  "season_status": "current",
+  "year": 2026,
+  "format": "TV",
+  "format_arabic": "مسلسل تلفزيوني",
+  "genres": [
+   "أكشن",
+   "دراما",
+   "رومانسي",
+   "خارق للطبيعة"
+  ],
+  "genres_en": [
+   "Action",
+   "Drama",
+   "Romance",
+   "Supernatural"
+  ],
+  "studio": [
+   "LIDENFILMS"
+  ],
+  "country": "JP",
+  "language": "ja",
+  "rating": 7.8,
+  "rating_source": "AniList",
+  "rating_count": 44712,
+  "popularity": 44712,
+  "favourites": 830,
+  "trailer_youtube_id": "Nm21TTXUkf4",
+  "watch_links": [
+   {
+    "provider": "Hulu",
+    "url": "https://www.hulu.com/series/1a195a35-e19c-4e36-b609-3b1c451f6ce4",
+    "verified": true,
+    "check": "HTTP 200"
+   }
+  ],
+  "next_episode": {
+   "episode": 13,
+   "airing_at": 1798215780
+  },
+  "source_url": "https://anilist.co/anime/178083",
+  "sources": [
+   {
+    "field": "titles",
+    "url": "https://anilist.co/anime/178083",
+    "provider": "AniList"
+   },
+   {
+    "field": "description",
+    "url": "https://anilist.co/anime/178083",
+    "provider": "AniList"
+   },
+   {
+    "field": "cover",
+    "url": "https://anilist.co/anime/178083",
+    "provider": "AniList"
+   },
+   {
+    "field": "episodes,status,season,format,genres,studios",
+    "url": "https://anilist.co/anime/178083",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating",
+    "url": "https://anilist.co/anime/178083",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating_count",
+    "url": "https://anilist.co/anime/178083",
+    "provider": "AniList popularity (users with the title on a list)"
+   },
+   {
+    "field": "watch_links",
+    "url": "https://anilist.co/anime/178083",
+    "provider": "AniList externalLinks (official streaming), verified against provider pages"
+   }
+  ]
+ },
+ {
+  "id": "a-wild-last-boss-appeared-season-2",
+  "section": "anime",
+  "anilist_id": 204389,
+  "title_original": "野生のラスボスが現れた！ 第2期",
+  "title_english": "A Wild Last Boss Appeared! Season 2",
+  "title_romaji": "Yasei no Last Boss ga Arawareta! 2nd Season",
+  "title_arabic": "الزعيم الأخير ظهر! — الموسم الثاني",
+  "cover_url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx204389-jCoFCeTthDMy.jpg",
+  "cover_color": "#e45dc9",
+  "description_arabic": "الموسم الثاني من الزعيم الأخير ظهر!: لوفار يتابع رحلته كزعيم نهائي في عالم ألعاب كامل، مع أتباعها وحلفائها.",
+  "episodes": 12,
+  "status": "completed",
+  "status_arabic": "مكتمل",
+  "season": "FALL",
+  "season_year": 2026,
+  "season_label": "خريف 2026",
+  "season_status": "current",
+  "year": 2026,
+  "format": "ONA",
+  "format_arabic": "عرض ويب (ONA)",
+  "genres": [
+   "أكشن",
+   "مغامرة",
+   "فانتازيا"
+  ],
+  "genres_en": [
+   "Action",
+   "Adventure",
+   "Fantasy"
+  ],
+  "studio": [
+   "WAO World"
+  ],
+  "country": "JP",
+  "language": "ja",
+  "rating": 7.6,
+  "rating_source": "AniList",
+  "rating_count": 29696,
+  "popularity": 29696,
+  "favourites": 517,
+  "trailer_youtube_id": "LyDMSUR6_Q8",
+  "watch_links": [
+   {
+    "provider": "Crunchyroll",
+    "url": "https://www.crunchyroll.com/series/GT00361955/a-wild-last-boss-appeared",
+    "verified": true,
+    "check": "HTTP 200"
+   }
+  ],
+  "next_episode": null,
+  "source_url": "https://anilist.co/anime/204389",
+  "sources": [
+   {
+    "field": "titles",
+    "url": "https://anilist.co/anime/204389",
+    "provider": "AniList"
+   },
+   {
+    "field": "description",
+    "url": "https://anilist.co/anime/204389",
+    "provider": "AniList"
+   },
+   {
+    "field": "cover",
+    "url": "https://anilist.co/anime/204389",
+    "provider": "AniList"
+   },
+   {
+    "field": "episodes,status,season,format,genres,studios",
+    "url": "https://anilist.co/anime/204389",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating",
+    "url": "https://anilist.co/anime/204389",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating_count",
+    "url": "https://anilist.co/anime/204389",
+    "provider": "AniList popularity (users with the title on a list)"
+   },
+   {
+    "field": "watch_links",
+    "url": "https://anilist.co/anime/204389",
+    "provider": "AniList externalLinks (official streaming), verified against provider pages"
+   }
+  ]
+ },
+ {
+  "id": "chitose-is-in-the-ramune-bottle-2nd-cour",
+  "section": "anime",
+  "anilist_id": 198727,
+  "title_original": "千歳くんはラムネ瓶のなか 2クール",
+  "title_english": "Chitose Is in the Ramune Bottle 2nd Cour",
+  "title_romaji": "Chitose-kun wa Ramune Bin no Naka Part 2",
+  "title_arabic": "تشيتوسي في زجاجة الراموني — الجزء الثاني",
+  "cover_url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx198727-BL0JTpg0G8tq.jpg",
+  "cover_color": "#bbe4f1",
+  "description_arabic": "الجزء الثاني من تشيتوسي في زجاجة الراموني: تشيتوسي يواصل البحث عمّن يستحق أن يقف بجانبه، بين المدرسة والكتابة.",
+  "episodes": 11,
+  "status": "completed",
+  "status_arabic": "مكتمل",
+  "season": "FALL",
+  "season_year": 2026,
+  "season_label": "خريف 2026",
+  "season_status": "current",
+  "year": 2026,
+  "format": "TV",
+  "format_arabic": "مسلسل تلفزيوني",
+  "genres": [
+   "كوميديا",
+   "رومانسي"
+  ],
+  "genres_en": [
+   "Comedy",
+   "Romance"
+  ],
+  "studio": [
+   "feel."
+  ],
+  "country": "JP",
+  "language": "ja",
+  "rating": 7.8,
+  "rating_source": "AniList",
+  "rating_count": 19634,
+  "popularity": 19634,
+  "favourites": 312,
+  "trailer_youtube_id": "8RHh2AyKRfY",
+  "watch_links": [
+   {
+    "provider": "Crunchyroll",
+    "url": "https://www.crunchyroll.com/series/GT00364783/chitose-is-in-the-ramune-bottle",
+    "verified": true,
+    "check": "HTTP 200"
+   }
+  ],
+  "next_episode": null,
+  "source_url": "https://anilist.co/anime/198727",
+  "sources": [
+   {
+    "field": "titles",
+    "url": "https://anilist.co/anime/198727",
+    "provider": "AniList"
+   },
+   {
+    "field": "description",
+    "url": "https://anilist.co/anime/198727",
+    "provider": "AniList"
+   },
+   {
+    "field": "cover",
+    "url": "https://anilist.co/anime/198727",
+    "provider": "AniList"
+   },
+   {
+    "field": "episodes,status,season,format,genres,studios",
+    "url": "https://anilist.co/anime/198727",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating",
+    "url": "https://anilist.co/anime/198727",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating_count",
+    "url": "https://anilist.co/anime/198727",
+    "provider": "AniList popularity (users with the title on a list)"
+   },
+   {
+    "field": "watch_links",
+    "url": "https://anilist.co/anime/198727",
+    "provider": "AniList externalLinks (official streaming), verified against provider pages"
+   }
+  ]
+ },
+ {
+  "id": "sasaki-and-peeps-season-2",
+  "section": "anime",
+  "anilist_id": 176314,
+  "title_original": "佐々木とピーちゃん シーズン２",
+  "title_english": "Sasaki and Peeps Season 2",
+  "title_romaji": "Sasaki to Pii-chan Season 2",
+  "title_arabic": "ساساكي وبي-تشان — الموسم الثاني",
+  "cover_url": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx176314-lpvca6vjmkeO.jpg",
+  "cover_color": "#1a78d6",
+  "description_arabic": "الموسم الثاني من ساساكي وبي-تشان: موظف عادي وطائر صغير ساحر يواصلان الانتقال بين عالمنا وعالم آخر مليء بالمخاطر.",
+  "episodes": 12,
+  "status": "completed",
+  "status_arabic": "مكتمل",
+  "season": "FALL",
+  "season_year": 2026,
+  "season_label": "خريف 2026",
+  "season_status": "current",
+  "year": 2026,
+  "format": "TV",
+  "format_arabic": "مسلسل تلفزيوني",
+  "genres": [
+   "كوميديا",
+   "فانتازيا",
+   "فتاة سحرية"
+  ],
+  "genres_en": [
+   "Comedy",
+   "Fantasy",
+   "Mahou Shoujo"
+  ],
+  "studio": [
+   "SILVER LINK."
+  ],
+  "country": "JP",
+  "language": "ja",
+  "rating": 7.1,
+  "rating_source": "AniList",
+  "rating_count": 18477,
+  "popularity": 18477,
+  "favourites": 259,
+  "trailer_youtube_id": "gY0hpk9E7p8",
+  "watch_links": [
+   {
+    "provider": "Crunchyroll",
+    "url": "https://www.crunchyroll.com/series/G5PHNM935/sasaki-and-peeps",
+    "verified": true,
+    "check": "HTTP 200"
+   },
+   {
+    "provider": "Bilibili",
+    "url": "https://www.bilibili.tv/en/media/2412591",
+    "verified": true,
+    "check": "HTTP 200"
+   }
+  ],
+  "next_episode": null,
+  "source_url": "https://anilist.co/anime/176314",
+  "sources": [
+   {
+    "field": "titles",
+    "url": "https://anilist.co/anime/176314",
+    "provider": "AniList"
+   },
+   {
+    "field": "description",
+    "url": "https://anilist.co/anime/176314",
+    "provider": "AniList"
+   },
+   {
+    "field": "cover",
+    "url": "https://anilist.co/anime/176314",
+    "provider": "AniList"
+   },
+   {
+    "field": "episodes,status,season,format,genres,studios",
+    "url": "https://anilist.co/anime/176314",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating",
+    "url": "https://anilist.co/anime/176314",
+    "provider": "AniList"
+   },
+   {
+    "field": "rating_count",
+    "url": "https://anilist.co/anime/176314",
+    "provider": "AniList popularity (users with the title on a list)"
+   },
+   {
+    "field": "watch_links",
+    "url": "https://anilist.co/anime/176314",
+    "provider": "AniList externalLinks (official streaming), verified against provider pages"
+   }
+  ]
  }
 ]
