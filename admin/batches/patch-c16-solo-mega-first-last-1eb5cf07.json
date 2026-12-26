@@ -1,0 +1,432 @@
+{
+ "format": "lms v3 - key/number/pages + chapter.unavailable",
+ "count": 13,
+ "note": "solo-leveling 111-133 (mega): remove standalone credit/ad card at chapter start and end. Real art pages untouched.",
+ "commands": [
+  {
+   "command": "chapter.pages",
+   "payload": {
+    "key": "solo-leveling",
+    "number": 111,
+    "pages": [
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/111/002-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/111/003-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/111/004-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/111/005-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/111/006-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/111/007-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/111/008-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/111/009-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/111/010-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/111/011-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/111/012-1.webp"
+    ]
+   }
+  },
+  {
+   "command": "chapter.unavailable",
+   "payload": {
+    "key": "solo-leveling",
+    "numbers": [
+     111
+    ],
+    "available": true
+   }
+  },
+  {
+   "command": "chapter.pages",
+   "payload": {
+    "key": "solo-leveling",
+    "number": 112,
+    "pages": [
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/112/002-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/112/003-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/112/004-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/112/005-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/112/006-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/112/007-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/112/008-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/112/009-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/112/010-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/112/011-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/112/012-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/112/013-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/112/014-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/112/015-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/112/016-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/112/017-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/112/018-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/112/019-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/112/020-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/112/021-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/112/022-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/112/023-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/112/024-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/112/025-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/112/026-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/112/027-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/112/028-1.webp"
+    ]
+   }
+  },
+  {
+   "command": "chapter.unavailable",
+   "payload": {
+    "key": "solo-leveling",
+    "numbers": [
+     112
+    ],
+    "available": true
+   }
+  },
+  {
+   "command": "chapter.pages",
+   "payload": {
+    "key": "solo-leveling",
+    "number": 113,
+    "pages": [
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/113/002-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/113/003-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/113/004-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/113/005-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/113/006-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/113/007-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/113/008-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/113/009-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/113/010-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/113/011-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/113/012-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/113/013-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/113/014-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/113/015-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/113/016-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/113/017-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/113/018-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/113/019-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/113/020-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/113/021-1.webp"
+    ]
+   }
+  },
+  {
+   "command": "chapter.unavailable",
+   "payload": {
+    "key": "solo-leveling",
+    "numbers": [
+     113
+    ],
+    "available": true
+   }
+  },
+  {
+   "command": "chapter.pages",
+   "payload": {
+    "key": "solo-leveling",
+    "number": 114,
+    "pages": [
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/114/002-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/114/003-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/114/004-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/114/005-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/114/006-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/114/007-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/114/008-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/114/009-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/114/010-1.webp"
+    ]
+   }
+  },
+  {
+   "command": "chapter.unavailable",
+   "payload": {
+    "key": "solo-leveling",
+    "numbers": [
+     114
+    ],
+    "available": true
+   }
+  },
+  {
+   "command": "chapter.pages",
+   "payload": {
+    "key": "solo-leveling",
+    "number": 115,
+    "pages": [
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/115/002-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/115/003-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/115/004-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/115/005-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/115/006-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/115/007-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/115/008-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/115/009-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/115/010-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/115/011-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/115/012-1.webp"
+    ]
+   }
+  },
+  {
+   "command": "chapter.unavailable",
+   "payload": {
+    "key": "solo-leveling",
+    "numbers": [
+     115
+    ],
+    "available": true
+   }
+  },
+  {
+   "command": "chapter.pages",
+   "payload": {
+    "key": "solo-leveling",
+    "number": 116,
+    "pages": [
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/116/002-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/116/003-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/116/004-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/116/005-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/116/006-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/116/007-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/116/008-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/116/009-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/116/010-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/116/011-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/116/012-1.webp"
+    ]
+   }
+  },
+  {
+   "command": "chapter.unavailable",
+   "payload": {
+    "key": "solo-leveling",
+    "numbers": [
+     116
+    ],
+    "available": true
+   }
+  },
+  {
+   "command": "chapter.pages",
+   "payload": {
+    "key": "solo-leveling",
+    "number": 117,
+    "pages": [
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/117/002-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/117/003-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/117/004-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/117/005-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/117/006-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/117/007-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/117/008-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/117/009-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/117/010-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/117/011-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/117/012-1.webp"
+    ]
+   }
+  },
+  {
+   "command": "chapter.unavailable",
+   "payload": {
+    "key": "solo-leveling",
+    "numbers": [
+     117
+    ],
+    "available": true
+   }
+  },
+  {
+   "command": "chapter.pages",
+   "payload": {
+    "key": "solo-leveling",
+    "number": 118,
+    "pages": [
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/118/002-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/118/003-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/118/004-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/118/005-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/118/006-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/118/007-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/118/008-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/118/009-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/118/010-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/118/011-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/118/012-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/118/013-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/118/014-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/118/015-1.webp"
+    ]
+   }
+  },
+  {
+   "command": "chapter.unavailable",
+   "payload": {
+    "key": "solo-leveling",
+    "numbers": [
+     118
+    ],
+    "available": true
+   }
+  },
+  {
+   "command": "chapter.pages",
+   "payload": {
+    "key": "solo-leveling",
+    "number": 119,
+    "pages": [
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/119/002-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/119/003-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/119/004-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/119/005-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/119/006-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/119/007-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/119/008-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/119/009-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/119/010-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/119/011-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/119/012-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/119/013-1.webp"
+    ]
+   }
+  },
+  {
+   "command": "chapter.unavailable",
+   "payload": {
+    "key": "solo-leveling",
+    "numbers": [
+     119
+    ],
+    "available": true
+   }
+  },
+  {
+   "command": "chapter.pages",
+   "payload": {
+    "key": "solo-leveling",
+    "number": 124,
+    "pages": [
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/124/002-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/124/003-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/124/004-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/124/005-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/124/006-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/124/007-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/124/008-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/124/009-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/124/010-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/124/011-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/124/012-1.webp"
+    ]
+   }
+  },
+  {
+   "command": "chapter.unavailable",
+   "payload": {
+    "key": "solo-leveling",
+    "numbers": [
+     124
+    ],
+    "available": true
+   }
+  },
+  {
+   "command": "chapter.pages",
+   "payload": {
+    "key": "solo-leveling",
+    "number": 125,
+    "pages": [
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/125/002-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/125/003-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/125/004-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/125/005-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/125/006-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/125/007-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/125/008-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/125/009-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/125/010-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/125/011-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/125/012-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/125/013-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/125/014-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/125/015-1.webp"
+    ]
+   }
+  },
+  {
+   "command": "chapter.unavailable",
+   "payload": {
+    "key": "solo-leveling",
+    "numbers": [
+     125
+    ],
+    "available": true
+   }
+  },
+  {
+   "command": "chapter.pages",
+   "payload": {
+    "key": "solo-leveling",
+    "number": 127,
+    "pages": [
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/127/002-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/127/003-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/127/004-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/127/005-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/127/006-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/127/007-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/127/008-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/127/009-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/127/010-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/127/011-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/127/012-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/127/013-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/127/014-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/127/015-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/127/016-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/127/017-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/127/018-1.webp"
+    ]
+   }
+  },
+  {
+   "command": "chapter.unavailable",
+   "payload": {
+    "key": "solo-leveling",
+    "numbers": [
+     127
+    ],
+    "available": true
+   }
+  },
+  {
+   "command": "chapter.pages",
+   "payload": {
+    "key": "solo-leveling",
+    "number": 128,
+    "pages": [
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/128/001-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/128/002-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/128/003-1.jpg",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/128/004-1.jpg",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/128/005-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/128/006-1.jpg",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/128/007-1.jpg",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/128/008-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/128/009-1.webp",
+     "https://manflah-media3.pages.dev/chapters/solo-leveling/128/010-1.jpg"
+    ]
+   }
+  },
+  {
+   "command": "chapter.unavailable",
+   "payload": {
+    "key": "solo-leveling",
+    "numbers": [
+     128
+    ],
+    "available": true
+   }
+  }
+ ]
+}
