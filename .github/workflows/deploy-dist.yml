@@ -41,7 +41,7 @@ jobs:
           set -e
           git config user.name "kira-build-bot"
           git config user.email "build@kiraorganization.invalid"
-          git add -A assets index.html version.json hosted.json incoming
+          git add -A assets index.html version.json sw.js hosted.json incoming
           if git diff --cached --quiet; then
             echo "nothing staged, nothing to publish"
             exit 0
