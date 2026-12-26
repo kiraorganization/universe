@@ -21,10 +21,12 @@ const exists = async (p) => {
   }
 };
 
-// The upload page renames a file that already exists ("index (2).html"), so the
-// control files are found by shape rather than by exact name.
+// The upload page renames a file whose name it has seen ("index (3).html",
+// "index-wEU_GRj2 (2).js"), so every staged name is read back to the name the
+// build actually gave it before anything is decided.
 const stagedNames = await readdir(IN);
-const pick = (re) => stagedNames.find((name) => re.test(name)) ?? null;
+const realName = (name) => name.replace(/ \((\d+)\)(\.[^.]+)$/, '$2');
+const pick = (re) => stagedNames.find((name) => re.test(realName(name))) ?? null;
 const htmlName = pick(/^index.*\.html$/i);
 const versionName = pick(/^version.*\.json$/i);
 const buildName = pick(/^build.*\.txt$/i);
@@ -47,8 +49,11 @@ if (!refs.length) {
 const stagedPath = async (ref) => {
   const direct = path.join(IN, ref);
   if (await exists(direct)) return direct;
-  const flat = path.join(IN, path.basename(ref));
-  return (await exists(flat)) ? flat : null;
+  const base = path.basename(ref);
+  const flat = path.join(IN, base);
+  if (await exists(flat)) return flat;
+  const renamed = stagedNames.find((name) => realName(name) === base);
+  return renamed ? path.join(IN, renamed) : null;
 };
 // A named asset is satisfied by the staged build or by the copy already in the
 // repository: what matters is that the commit carrying this html also carries
@@ -73,11 +78,8 @@ const CONTROL = new Set([htmlName, versionName, buildName, 'hosted.json'].filter
 // import, so it is not named in the html at all and must still travel).
 for (const name of await readdir(IN)) {
   if (CONTROL.has(name)) continue;
-  // The upload page appends " (2)" to a name it already has; that file is a
-  // duplicate of one already published, not a new asset.
-  if (/ \(\d+\)\./.test(name)) continue;
   const from = path.join(IN, name);
-  const to = path.join('assets', name);
+  const to = path.join('assets', realName(name));
   if (await exists(to)) continue;
   await cp(from, to);
   moved += 1;
