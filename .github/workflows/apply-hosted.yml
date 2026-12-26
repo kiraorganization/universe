@@ -1,0 +1,157 @@
+name: Admin — apply hosted patch
+# One writer, one queue.
+#
+# Patches used to arrive two ways: a commit under admin/batches/, and a manual dispatch
+# carrying a URL. Both applied from their own checkout, so two runs could overlap, each
+# pull and rebase, and the later run's chapters.json replaced the earlier run's. Green run,
+# committed, content silently gone (2026-12-26, four times).
+#
+# So the queue is the only path now. The backend's patch URL is committed as a small file
+# under admin/batches/pending-*.json — either the commands themselves or {"patch_url": "..."}
+# — and one run applies every pending file in filename order and deletes it. Manual dispatch
+# survives as a fallback for a single URL, nothing depends on it.
+on:
+  push:
+    paths:
+      - 'admin/batches/pending-*.json'
+  workflow_dispatch:
+    inputs:
+      patch_url:
+        description: 'Fallback only. The normal path is committing admin/batches/pending-<time>.json'
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: admin-apply-queue
+  cancel-in-progress: false
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Line up the queue
+        run: |
+          set -e
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            URL="${{ inputs.patch_url }}"
+            if [ -z "$URL" ]; then
+              echo "no patch_url and the queue is the normal path; nothing to do"
+              : > /tmp/nothing-to-apply
+              exit 0
+            fi
+            mkdir -p admin/batches
+            printf '{"patch_url": "%s"}\n' "$URL" > "admin/batches/pending-dispatch-$(date +%s).json"
+          fi
+          ls admin/batches/pending-*.json 2>/dev/null | sort > /tmp/queue.txt || true
+          if [ ! -s /tmp/queue.txt ]; then
+            echo "no pending file in this push"
+            : > /tmp/nothing-to-apply
+            exit 0
+          fi
+          cat /tmp/queue.txt
+
+      - name: Apply the queue in filename order
+        # continue-on-error so one bad item cannot throw away the good ones; the last step
+        # is what decides green or red, and it reads the committed file, not this log.
+        continue-on-error: true
+        run: |
+          set -e
+          if [ -f /tmp/nothing-to-apply ]; then exit 0; fi
+          : > /tmp/queue-applied.txt
+          : > /tmp/queue-failures.txt
+          : > /tmp/queue-command-files.txt
+          n=0
+          while IFS= read -r file; do
+            [ -n "$file" ] || continue
+            n=$((n + 1))
+            shape=$(node -e '
+              const fs = require("fs");
+              let d;
+              try { d = JSON.parse(fs.readFileSync(process.argv[1], "utf8")); } catch (e) { console.log("bad-json"); process.exit(0); }
+              if (d && typeof d.patch_url === "string" && d.patch_url) console.log("pointer");
+              else if (Array.isArray(d) || (d && Array.isArray(d.commands))) console.log("batch");
+              else console.log("unknown");
+            ' "$file")
+            echo "== $file ($shape)"
+            effective=""
+            case "$shape" in
+              batch)
+                effective="$file"
+                ;;
+              pointer)
+                url=$(node -e 'const d=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));process.stdout.write(String(d.patch_url||""))' "$file")
+                if PATCH_URL="$url" node scripts/admin/fetch-command.mjs; then
+                  effective="/tmp/fetched-$n.json"
+                  cp /tmp/admin-command.json "$effective"
+                else
+                  echo "failed $file: could not fetch $url" | tee -a /tmp/queue-failures.txt
+                fi
+                ;;
+              *)
+                echo "failed $file: not a batch and not a patch_url pointer" | tee -a /tmp/queue-failures.txt
+                ;;
+            esac
+            if [ -n "$effective" ]; then
+              if node scripts/admin/apply-batch.mjs --file "$effective" --write; then
+                echo "ok $file" >> /tmp/queue-applied.txt
+                echo "$effective" >> /tmp/queue-command-files.txt
+              else
+                echo "failed $file: apply-batch reported failures (see the log above)" | tee -a /tmp/queue-failures.txt
+                echo "$effective" >> /tmp/queue-command-files.txt
+              fi
+              cp /tmp/apply-batch-result.json "/tmp/apply-batch-result-$n.json" 2>/dev/null || true
+            fi
+          done < /tmp/queue.txt
+          echo "--- applied files: $(wc -l < /tmp/queue-applied.txt), failed files: $(wc -l < /tmp/queue-failures.txt)"
+          if [ -s /tmp/queue-failures.txt ]; then cat /tmp/queue-failures.txt; exit 1; fi
+
+      - name: Guard — refuse a commit that loses data
+        run: node scripts/admin/guard-library.mjs
+
+      - name: Commit and drop the files that went through
+        if: success()
+        run: |
+          set -e
+          while IFS= read -r line; do
+            [ -n "$line" ] || continue
+            file=$(printf '%s' "$line" | awk '{print $2}')
+            [ -f "$file" ] && rm -f "$file"
+          done < /tmp/queue-applied.txt
+          git config user.name "kira-universe-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "admin: apply the pending queue ($(wc -l < /tmp/queue-applied.txt) file(s))"
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then echo "push ok on attempt $i"; exit 0; fi
+            sleep $((i * 5))
+          done
+          echo "push failed after 3 attempts" >&2
+          exit 1
+
+      - name: Did it actually land at HEAD?
+        # The check that would have caught today's four false greens: read the committed
+        # chapters.json back from origin/main and confirm every command the run applied is
+        # in it. If a later commit replaced the file, this fails.
+        if: always()
+        run: |
+          if [ -f /tmp/nothing-to-apply ]; then echo "nothing was pending; nothing to verify"; exit 0; fi
+          if [ ! -s /tmp/queue-command-files.txt ]; then
+            echo "no command file was applied: the queue produced nothing"
+            cat /tmp/queue-failures.txt 2>/dev/null || true
+            exit 1
+          fi
+          git fetch origin main
+          git show origin/main:chapters.json > /tmp/head-chapters.json
+          node scripts/admin/verify-applied.mjs /tmp/head-chapters.json /tmp/queue-command-files.txt
+          if [ -s /tmp/queue-failures.txt ]; then
+            echo "some queue items failed:"
+            cat /tmp/queue-failures.txt
+            exit 1
+          fi
+          echo "queue verified against HEAD"
