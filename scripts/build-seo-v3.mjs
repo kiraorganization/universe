@@ -53,6 +53,9 @@ async function loadSections() {
         status: row.status ?? null,
         cover: row.cover_url ?? null,
         section: row.section,
+        // The name the reader resolves this row's chapters through. It is the
+        // join key for chapters.json, so it travels with the row.
+        readSlug: row.read_source?.slug ?? null,
         description: row.description_arabic ?? null,
       });
     }
@@ -162,7 +165,11 @@ function pageFor(work, info) {
 ${(info ? info.numbers : [])
   .map(
     (n) =>
-      `<li><a style="color:#8B7CFF" href="${BASE}/#/manga/${esc(work.id)}/stream/${n}?${new URLSearchParams({ src: 'st', slug: info.slug || String(work.id), n: String(n) }).toString()}">الفصل ${n}</a></li>`,
+      `<li><a style="color:#8B7CFF" href="${
+        info.novel
+          ? `${BASE}/#/novels/${esc(work.id)}/read/${n}`
+          : `${BASE}/#/manga/${esc(work.id)}/stream/${n}?${new URLSearchParams({ src: 'st', slug: info.slug || String(work.id), n: String(n) }).toString()}`
+      }">الفصل ${n}</a></li>`,
   )
   .join('\n')}
 </ul>
@@ -182,30 +189,111 @@ const allWorks = await loadSections();
 // Only a work we can actually open gets a page. chapters.json is the file the
 // reader serves from, and an entry carries the site's own work_id, so the set is
 // exact: a work with at least one chapter holding two or more pages.
-const hostedIds = new Set();
-const hostedInfo = new Map();
+// A chapters.json entry is keyed by the work's own slug, and read_source.slug
+// is the name the reader resolves through. The entry's work_id is a second
+// field and it is not reliable: the demonic-emperor entry carries
+// work_id magic-emperor, which names a different work, so joining on work_id
+// gave that work a page and left demonic-emperor, with 954 chapters, a 404.
+// The entry key and its slug decide; work_id is only a fallback.
+// A chapters.json entry is keyed by the work's own slug, and read_source.slug
+// is the name the reader resolves through. The entry's work_id is a second
+// field and it is not reliable: the demonic-emperor entry carries
+// work_id magic-emperor, which names a different work, so joining on work_id
+// gave that work a page and left demonic-emperor, with 954 chapters, a 404.
+// The entry key and its slug decide; work_id is only a fallback for an entry
+// no shelf row claims by name.
+const entries = [];
 try {
   const chapters = JSON.parse(await readFile(path.join(PUBLIC, 'chapters.json'), 'utf8'));
-  for (const entry of Object.values(chapters)) {
-    const pages = entry?.pages ?? {};
-    const numbers = Object.keys(pages)
-      .map(Number)
-      .filter((n) => Number.isFinite(n) && (pages[String(n)] || []).length >= 2)
-      .sort((a, b) => a - b);
+  for (const [key, entry] of Object.entries(chapters)) {
+    // An image work lists its pages per chapter; a novel lists chapter numbers.
+    // Both shapes are served, so both count, and each gets its own kind of link.
+    const pages = entry?.pages;
+    const hasPages = pages && typeof pages === 'object' && Object.keys(pages).length > 0;
+    const isNovel = String(entry?.kind ?? '') === 'novel';
+    let numbers = [];
+    if (isNovel && Array.isArray(entry?.chapters)) {
+      numbers = entry.chapters.map(Number).filter((n) => Number.isFinite(n)).sort((a, b) => a - b);
+    } else if (hasPages) {
+      numbers = Object.keys(pages)
+        .map(Number)
+        .filter((n) => Number.isFinite(n) && (pages[String(n)] || []).length >= 2)
+        .sort((a, b) => a - b);
+    } else if (Array.isArray(entry?.chapters)) {
+      numbers = entry.chapters.map(Number).filter((n) => Number.isFinite(n)).sort((a, b) => a - b);
+    }
     if (!numbers.length) continue;
-    const id = String(entry?.work_id || entry?.slug || '').trim();
-    if (!id) continue;
-    hostedIds.add(id);
-    hostedInfo.set(id, { slug: String(entry?.slug || id), numbers });
+    entries.push({
+      key: String(key).trim(),
+      slug: String(entry?.slug ?? '').trim(),
+      workId: String(entry?.work_id ?? '').trim(),
+      info: { slug: String(entry?.slug || key).trim(), numbers, novel: isNovel },
+    });
   }
 } catch {
   /* a missing chapters.json leaves the set empty rather than inventing works */
 }
-const works = allWorks.filter((work) => hostedIds.has(String(work.id)));
-console.log(`seo: ${hostedIds.size} works have chapters, ${works.length} of them are on a shelf`);
 
-// The id -> cover map the recommendation cards use when the service returns a
-// work without its artwork: the cover comes from our own library, never a letter.
+const hostedBySlug = new Map();
+for (const row of entries) {
+  for (const name of [row.key, row.slug]) {
+    if (name && !hostedBySlug.has(name)) hostedBySlug.set(name, row.info);
+  }
+}
+
+/** The entry a shelf row opens, resolved the same way the reader resolves it. */
+const hostedFor = (work) => {
+  for (const name of [work.readSlug, work.id]) {
+    const key = String(name ?? '').trim();
+    if (key && hostedBySlug.has(key)) return hostedBySlug.get(key);
+  }
+  return null;
+};
+
+const works = [];
+const claimed = new Set();
+for (const work of allWorks) {
+  const info = hostedFor(work);
+  if (!info) continue;
+  claimed.add(info);
+  works.push({ ...work, info });
+}
+
+// The work_id fallback, only for an entry no shelf row already opens by name:
+// otherwise a row whose name happens to be another entry's work_id would show
+// that entry's chapters under its own title.
+const hostedByWorkId = new Map();
+for (const row of entries) {
+  if (!row.workId || claimed.has(row.info) || hostedBySlug.has(row.workId)) continue;
+  if (!hostedByWorkId.has(row.workId)) hostedByWorkId.set(row.workId, row.info);
+}
+const pageIds = new Set(works.map((work) => String(work.id)));
+for (const work of allWorks) {
+  if (pageIds.has(String(work.id))) continue;
+  for (const name of [work.readSlug, work.id]) {
+    const key = String(name ?? '').trim();
+    const info = key ? hostedByWorkId.get(key) : null;
+    if (!info) continue;
+    works.push({ ...work, info });
+    pageIds.add(String(work.id));
+    break;
+  }
+}
+console.log(`seo: ${entries.length} chapter entries, ${works.length} works on a shelf`);
+
+// The guard: a shelf row whose read_source.slug names an entry that serves
+// chapters has to be in the page set. If it is not, the pages and the app
+// disagree and a work the reader can open answers 404 to everyone else.
+const missingPages = allWorks
+  .filter((work) => {
+    const slug = String(work.readSlug ?? '').trim();
+    return slug && hostedBySlug.has(slug) && !pageIds.has(String(work.id));
+  })
+  .map((work) => work.id);
+if (missingPages.length) {
+  throw new Error(`page set omits ${missingPages.length} works whose chapters.json entry serves chapters: ${missingPages.join(', ')}`);
+}
+
 const coverMap = Object.fromEntries(works.filter((work) => work.cover).map((work) => [work.id, work.cover]));
 // The dist directory is a build artifact and is not in the repository, so a run
 // in CI has to create it. Without this the whole job died here with ENOENT and
@@ -224,9 +312,9 @@ for (let i = 0; i < works.length; i += CHUNK) {
     batch.map(async (work) => {
       const dir = path.join(DIST, 'manga', pathFor(work));
       await mkdir(dir, { recursive: true });
-      const info = hostedInfo.get(String(work.id)) ?? null;
+      const info = work.info ?? null;
       const html = pageFor(work, info);
-      if (!/href="[^"]*\/stream\//.test(html)) {
+      if (!/href="[^"]*\/(stream|read)\//.test(html)) {
         throw new Error(`page for ${work.id} has no chapter links; refusing to publish a page that opens empty`);
       }
       await writeFile(path.join(dir, 'index.html'), html, 'utf8');
