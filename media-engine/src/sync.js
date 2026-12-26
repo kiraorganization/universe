@@ -10,7 +10,11 @@ const KITSU = 'https://kitsu.io/api/edge';
 const TVMAZE = 'https://api.tvmaze.com';
 
 const CADENCE_HOURS = { metadata: 24, episodes: 6, covers: 24, availability: 24, repo_state: 6 };
-const BATCH = { metadata: 10, episodes: 15, covers: 20, availability: 20 };
+// The order work is done in, which is not the order it is declared in: the run has
+// one small request budget, so the job that feeds the dashboard goes first and the
+// cosmetic one (covers) goes last and only ever gets a handful of tries.
+const RUN_ORDER = ['repo_state', 'metadata', 'episodes', 'availability', 'covers'];
+const BATCH = { metadata: 10, episodes: 15, covers: 5, availability: 20 };
 
 const REQUEST_BUDGET = 14;
 const MANUAL_BUDGET = 60;
@@ -39,7 +43,8 @@ function budget(limit = REQUEST_BUDGET) {
 
 async function dueKinds(env) {
   const due = [];
-  for (const [kind, hours] of Object.entries(CADENCE_HOURS)) {
+  for (const kind of RUN_ORDER) {
+    const hours = CADENCE_HOURS[kind];
     const last = await env.DB.prepare(
       "SELECT finished_at FROM sync_jobs WHERE kind = ? AND status = 'done' ORDER BY finished_at DESC LIMIT 1"
     ).bind(kind).first();
