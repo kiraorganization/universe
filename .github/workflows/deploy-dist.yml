@@ -1,15 +1,17 @@
-name: Deploy — build and commit in one commit
+name: Deploy — publish a staged build in one commit
 
-# The site points at hashed asset files, and GitHub Pages serves whatever the
-# last commit says. Committing the html first and the assets after it leaves a
-# window where the live html names a file that does not exist yet, and a Pages
-# build cancelled inside that window freezes the window in place. So this job
-# never splits them: it builds dist, proves every asset the html names is in
-# dist, and commits the assets, the html and version.json as one commit.
+# The app's source is not in this repository: this repository is the published
+# site, and the build happens where the source lives. So this job does not build
+# anything. It publishes a build that was staged into incoming/ as one commit:
+# the html, every asset the html names, and version.json land together, so the
+# live site is never pointing at a file that has not been committed.
 #
-# Old hashed files are left alone on purpose: a browser that loaded the page
-# just before the commit still holds the old names in memory, and deleting them
-# in the same commit would break that page mid-read.
+# Staging a build means uploading the bundle and index.html into incoming/ (one
+# upload, one commit), then running this workflow.
+#
+# Old hashed files stay in assets/ on purpose: a reader who loaded the page a
+# moment before the switch still holds the old names, and deleting them in the
+# same commit would break that page mid-read.
 
 on:
   workflow_dispatch:
@@ -18,11 +20,11 @@ permissions:
   contents: write
 
 concurrency:
-  group: deploy-one-commit
+  group: deploy-atomic
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,49 +33,20 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install
-        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
-
-      - name: Build
-        run: |
-          set -e
-          BUILD=$(date -u +%Y%m%d%H%M%S)
-          echo "BUILD=$BUILD" >> "$GITHUB_ENV"
-          npx vite build
-          node scripts/make-hosted.mjs
-          node -e "require('fs').writeFileSync('dist/version.json', JSON.stringify({build: process.env.BUILD}))"
-          if [ -f names.json ]; then cp names.json dist/names.json; fi
-
-      - name: Every asset the html names must exist in dist
-        run: |
-          node -e "
-          const fs = require('fs');
-          const path = require('path');
-          const html = fs.readFileSync('dist/index.html', 'utf8');
-          const refs = [...html.matchAll(/assets\/[A-Za-z0-9._-]+/g)].map((m) => m[0]);
-          const missing = refs.filter((ref) => !fs.existsSync(path.join('dist', ref)));
-          if (missing.length) {
-            console.error('refusing to commit: index.html names assets that were not built: ' + missing.join(', '));
-            process.exit(1);
-          }
-          console.log('index.html names ' + refs.length + ' assets, all present in dist');
-          "
+      - name: Move the staged build into place
+        run: node scripts/apply-incoming.mjs
 
       - name: Commit assets, html and version together
         run: |
           set -e
           git config user.name "kira-build-bot"
           git config user.email "build@kiraorganization.invalid"
-          mkdir -p assets
-          cp -R dist/assets/. assets/
-          cp dist/index.html index.html
-          cp dist/version.json version.json
-          if [ -f dist/hosted.json ]; then cp dist/hosted.json hosted.json; fi
-          git add assets index.html version.json hosted.json
+          git add -A assets index.html version.json hosted.json incoming
           if git diff --cached --quiet; then
-            echo "nothing changed"
+            echo "nothing staged, nothing to publish"
             exit 0
           fi
+          BUILD=$(node -e "process.stdout.write(require('./version.json').build)")
           git commit -m "deploy build $BUILD: assets, html and version in one commit"
           for attempt in 1 2 3; do
             if git push; then exit 0; fi
