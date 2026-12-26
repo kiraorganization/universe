@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: routes
+  group: main-commit   # one writer at a time: two commits close together cancel each other's Pages build
   cancel-in-progress: false
 
 jobs:
