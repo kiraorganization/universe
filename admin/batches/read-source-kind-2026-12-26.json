@@ -1,0 +1,481 @@
+{
+ "generated_at": "2026-12-26T13:42:29+0200",
+ "generator": "code-monitor loop (reader sample follow-up)",
+ "note": "20 works carry read_source with a slug but no kind, so the work page renders no chapter links although chapters.json holds their chapters and pages. Proof: opening the same chapter with a src in the URL paints (black-hole?src=static 37 pages, fx-i-added-all-my-attributes-to-strength?src=fx 16 pages, the-prince-and-the-dressmaker?src=static 31 pages). kind comes from the chapters.json entry's source: fx -> 'fx', starz -> 'static' (their pages are already static URLs on manflah-media2).",
+ "summary": {
+  "works": 20,
+  "fx": 10,
+  "static": 10
+ },
+ "apply": {
+  "command": "patch.batch",
+  "payload": {
+   "file": "admin/batches/read-source-kind-2026-12-26.json",
+   "overwrite": true
+  }
+ },
+ "updates": [
+  {
+   "id": "fx-automated-reincarnation",
+   "section": "korean_manhwa",
+   "after": {
+    "read_source": {
+     "slug": "fx-automated-reincarnation",
+     "kind": "fx"
+    }
+   }
+  },
+  {
+   "id": "fx-albday-ma-baad-alnhay-gasmyn-mn-thmlha-alryah",
+   "section": "korean_manhwa",
+   "after": {
+    "read_source": {
+     "slug": "fx-albday-ma-baad-alnhay-gasmyn-mn-thmlha-alryah",
+     "kind": "fx"
+    }
+   }
+  },
+  {
+   "id": "fx-tzkzgrjk",
+   "section": "korean_manhwa",
+   "after": {
+    "read_source": {
+     "slug": "fx-tzkzgrjk",
+     "kind": "fx"
+    }
+   }
+  },
+  {
+   "id": "the-patron-of-villains",
+   "section": "korean_manhwa",
+   "after": {
+    "read_source": {
+     "slug": "the-patron-of-villains",
+     "kind": "static"
+    }
+   }
+  },
+  {
+   "id": "the-grand-mudang-saga",
+   "section": "korean_manhwa",
+   "after": {
+    "read_source": {
+     "slug": "the-grand-mudang-saga",
+     "kind": "static"
+    }
+   }
+  },
+  {
+   "id": "fx-chi-hun",
+   "section": "chinese_manhua",
+   "after": {
+    "read_source": {
+     "slug": "fx-chi-hun",
+     "kind": "fx"
+    }
+   }
+  },
+  {
+   "id": "fx-i-have-countless-legendary-swords",
+   "section": "chinese_manhua",
+   "after": {
+    "read_source": {
+     "slug": "fx-i-have-countless-legendary-swords",
+     "kind": "fx"
+    }
+   }
+  },
+  {
+   "id": "fx-fighting-again-for-a-lifetime",
+   "section": "chinese_manhua",
+   "after": {
+    "read_source": {
+     "slug": "fx-fighting-again-for-a-lifetime",
+     "kind": "fx"
+    }
+   }
+  },
+  {
+   "id": "fx-advanced-evolution",
+   "section": "chinese_manhua",
+   "after": {
+    "read_source": {
+     "slug": "fx-advanced-evolution",
+     "kind": "fx"
+    }
+   }
+  },
+  {
+   "id": "fx-start-with-the-bird",
+   "section": "chinese_manhua",
+   "after": {
+    "read_source": {
+     "slug": "fx-start-with-the-bird",
+     "kind": "fx"
+    }
+   }
+  },
+  {
+   "id": "fx-high-school-life-of-an-exorcist",
+   "section": "chinese_manhua",
+   "after": {
+    "read_source": {
+     "slug": "fx-high-school-life-of-an-exorcist",
+     "kind": "fx"
+    }
+   }
+  },
+  {
+   "id": "fx-i-added-all-my-attributes-to-strength",
+   "section": "chinese_manhua",
+   "after": {
+    "read_source": {
+     "slug": "fx-i-added-all-my-attributes-to-strength",
+     "kind": "fx"
+    }
+   }
+  },
+  {
+   "id": "master-of-spiritual-sword",
+   "section": "chinese_manhua",
+   "after": {
+    "read_source": {
+     "slug": "master-of-spiritual-sword",
+     "kind": "static"
+    }
+   }
+  },
+  {
+   "id": "i-am-immortal",
+   "section": "chinese_manhua",
+   "after": {
+    "read_source": {
+     "slug": "i-am-immortal",
+     "kind": "static"
+    }
+   }
+  },
+  {
+   "id": "the-amazing-spider-man",
+   "section": "comics",
+   "after": {
+    "read_source": {
+     "slug": "the-amazing-spider-man",
+     "kind": "static"
+    }
+   }
+  },
+  {
+   "id": "the-prince-and-the-dressmaker",
+   "section": "comics",
+   "after": {
+    "read_source": {
+     "slug": "the-prince-and-the-dressmaker",
+     "kind": "static"
+    }
+   }
+  },
+  {
+   "id": "the-rabbi-s-cat",
+   "section": "comics",
+   "after": {
+    "read_source": {
+     "slug": "the-rabbi-s-cat",
+     "kind": "static"
+    }
+   }
+  },
+  {
+   "id": "black-hole",
+   "section": "comics",
+   "after": {
+    "read_source": {
+     "slug": "black-hole",
+     "kind": "static"
+    }
+   }
+  },
+  {
+   "id": "sin-city",
+   "section": "comics",
+   "after": {
+    "read_source": {
+     "slug": "sin-city",
+     "kind": "static"
+    }
+   }
+  },
+  {
+   "id": "dylan-dog",
+   "section": "comics",
+   "after": {
+    "read_source": {
+     "slug": "dylan-dog",
+     "kind": "static"
+    }
+   }
+  }
+ ],
+ "detail": [
+  {
+   "id": "fx-automated-reincarnation",
+   "section": "korean_manhwa",
+   "after": {
+    "read_source": {
+     "slug": "fx-automated-reincarnation",
+     "kind": "fx"
+    }
+   },
+   "chapters": 8,
+   "source": "fx",
+   "kind_set": "fx"
+  },
+  {
+   "id": "fx-albday-ma-baad-alnhay-gasmyn-mn-thmlha-alryah",
+   "section": "korean_manhwa",
+   "after": {
+    "read_source": {
+     "slug": "fx-albday-ma-baad-alnhay-gasmyn-mn-thmlha-alryah",
+     "kind": "fx"
+    }
+   },
+   "chapters": 9,
+   "source": "fx",
+   "kind_set": "fx"
+  },
+  {
+   "id": "fx-tzkzgrjk",
+   "section": "korean_manhwa",
+   "after": {
+    "read_source": {
+     "slug": "fx-tzkzgrjk",
+     "kind": "fx"
+    }
+   },
+   "chapters": 1,
+   "source": "fx",
+   "kind_set": "fx"
+  },
+  {
+   "id": "the-patron-of-villains",
+   "section": "korean_manhwa",
+   "after": {
+    "read_source": {
+     "slug": "the-patron-of-villains",
+     "kind": "static"
+    }
+   },
+   "chapters": 2,
+   "source": "starz",
+   "kind_set": "static"
+  },
+  {
+   "id": "the-grand-mudang-saga",
+   "section": "korean_manhwa",
+   "after": {
+    "read_source": {
+     "slug": "the-grand-mudang-saga",
+     "kind": "static"
+    }
+   },
+   "chapters": 1,
+   "source": "starz",
+   "kind_set": "static"
+  },
+  {
+   "id": "fx-chi-hun",
+   "section": "chinese_manhua",
+   "after": {
+    "read_source": {
+     "slug": "fx-chi-hun",
+     "kind": "fx"
+    }
+   },
+   "chapters": 2,
+   "source": "fx",
+   "kind_set": "fx"
+  },
+  {
+   "id": "fx-i-have-countless-legendary-swords",
+   "section": "chinese_manhua",
+   "after": {
+    "read_source": {
+     "slug": "fx-i-have-countless-legendary-swords",
+     "kind": "fx"
+    }
+   },
+   "chapters": 8,
+   "source": "fx",
+   "kind_set": "fx"
+  },
+  {
+   "id": "fx-fighting-again-for-a-lifetime",
+   "section": "chinese_manhua",
+   "after": {
+    "read_source": {
+     "slug": "fx-fighting-again-for-a-lifetime",
+     "kind": "fx"
+    }
+   },
+   "chapters": 2,
+   "source": "fx",
+   "kind_set": "fx"
+  },
+  {
+   "id": "fx-advanced-evolution",
+   "section": "chinese_manhua",
+   "after": {
+    "read_source": {
+     "slug": "fx-advanced-evolution",
+     "kind": "fx"
+    }
+   },
+   "chapters": 23,
+   "source": "fx",
+   "kind_set": "fx"
+  },
+  {
+   "id": "fx-start-with-the-bird",
+   "section": "chinese_manhua",
+   "after": {
+    "read_source": {
+     "slug": "fx-start-with-the-bird",
+     "kind": "fx"
+    }
+   },
+   "chapters": 8,
+   "source": "fx",
+   "kind_set": "fx"
+  },
+  {
+   "id": "fx-high-school-life-of-an-exorcist",
+   "section": "chinese_manhua",
+   "after": {
+    "read_source": {
+     "slug": "fx-high-school-life-of-an-exorcist",
+     "kind": "fx"
+    }
+   },
+   "chapters": 21,
+   "source": "fx",
+   "kind_set": "fx"
+  },
+  {
+   "id": "fx-i-added-all-my-attributes-to-strength",
+   "section": "chinese_manhua",
+   "after": {
+    "read_source": {
+     "slug": "fx-i-added-all-my-attributes-to-strength",
+     "kind": "fx"
+    }
+   },
+   "chapters": 11,
+   "source": "fx",
+   "kind_set": "fx"
+  },
+  {
+   "id": "master-of-spiritual-sword",
+   "section": "chinese_manhua",
+   "after": {
+    "read_source": {
+     "slug": "master-of-spiritual-sword",
+     "kind": "static"
+    }
+   },
+   "chapters": 2,
+   "source": "starz",
+   "kind_set": "static"
+  },
+  {
+   "id": "i-am-immortal",
+   "section": "chinese_manhua",
+   "after": {
+    "read_source": {
+     "slug": "i-am-immortal",
+     "kind": "static"
+    }
+   },
+   "chapters": 2,
+   "source": "starz",
+   "kind_set": "static"
+  },
+  {
+   "id": "the-amazing-spider-man",
+   "section": "comics",
+   "after": {
+    "read_source": {
+     "slug": "the-amazing-spider-man",
+     "kind": "static"
+    }
+   },
+   "chapters": 1,
+   "source": "starz",
+   "kind_set": "static"
+  },
+  {
+   "id": "the-prince-and-the-dressmaker",
+   "section": "comics",
+   "after": {
+    "read_source": {
+     "slug": "the-prince-and-the-dressmaker",
+     "kind": "static"
+    }
+   },
+   "chapters": 3,
+   "source": "starz",
+   "kind_set": "static"
+  },
+  {
+   "id": "the-rabbi-s-cat",
+   "section": "comics",
+   "after": {
+    "read_source": {
+     "slug": "the-rabbi-s-cat",
+     "kind": "static"
+    }
+   },
+   "chapters": 9,
+   "source": "starz",
+   "kind_set": "static"
+  },
+  {
+   "id": "black-hole",
+   "section": "comics",
+   "after": {
+    "read_source": {
+     "slug": "black-hole",
+     "kind": "static"
+    }
+   },
+   "chapters": 3,
+   "source": "starz",
+   "kind_set": "static"
+  },
+  {
+   "id": "sin-city",
+   "section": "comics",
+   "after": {
+    "read_source": {
+     "slug": "sin-city",
+     "kind": "static"
+    }
+   },
+   "chapters": 13,
+   "source": "starz",
+   "kind_set": "static"
+  },
+  {
+   "id": "dylan-dog",
+   "section": "comics",
+   "after": {
+    "read_source": {
+     "slug": "dylan-dog",
+     "kind": "static"
+    }
+   },
+   "chapters": 9,
+   "source": "starz",
+   "kind_set": "static"
+  }
+ ]
+}
