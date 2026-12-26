@@ -7,6 +7,11 @@
  * that half-exists, so the patch now travels as a file the backend hosts and this script
  * fetches it. It writes /tmp/admin-command.json and prints the sha256 and the command name,
  * so the job log records exactly what was applied.
+ *
+ * Two shapes are accepted:
+ *   {"command":"work.update","payload":{...}}        one command
+ *   {"commands":[{"command":"..."},{"command":"..."}]}  a batch, applied in order
+ * The batch is the shape our page patches come in: one patch, hundreds of chapter.pages.
  */
 import { writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -25,8 +30,21 @@ const sha256 = createHash('sha256').update(body).digest('hex');
 let command;
 try { command = JSON.parse(body.toString('utf8')); } catch (error) { fail(`patch is not valid JSON: ${error.message}`); }
 if (!command || typeof command !== 'object') fail('patch is not a command object');
-const name = String(command.command || '');
-if (!name) fail('patch has no "command" field');
+
+const batch = Array.isArray(command) ? command : Array.isArray(command.commands) ? command.commands : null;
+let label;
+if (batch) {
+  if (!batch.length) fail('patch has an empty "commands" array');
+  for (const [i, item] of batch.entries()) {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) fail(`commands[${i}] is not an object`);
+    if (!String(item.command || '')) fail(`commands[${i}] has no "command" field`);
+  }
+  label = `${batch.length} commands (${[...new Set(batch.map((c) => c.command))].join(', ')})`;
+} else {
+  const name = String(command.command || '');
+  if (!name) fail('patch has no "command" field');
+  label = name;
+}
 
 writeFileSync('/tmp/admin-command.json', JSON.stringify(command));
-console.log(JSON.stringify({ patch_url: url, sha256, command: name, bytes: body.length }, null, 2));
+console.log(JSON.stringify({ patch_url: url, sha256, command: label, bytes: body.length }, null, 2));
