@@ -166,11 +166,34 @@ function pageFor(work) {
 // The sections are the works the site actually presents, so every one of them
 // gets a page. The raw catalogue behind them is a listing, not a shelf: giving
 // each of its eight thousand rows a page would bury the real ones.
-const works = await loadSections();
+const allWorks = await loadSections();
+
+// Only a work we can actually open gets a page. chapters.json is the file the
+// reader serves from, and an entry carries the site's own work_id, so the set is
+// exact: a work with at least one chapter holding two or more pages.
+const hostedIds = new Set();
+try {
+  const chapters = JSON.parse(await readFile(path.join(PUBLIC, 'chapters.json'), 'utf8'));
+  for (const entry of Object.values(chapters)) {
+    const pages = entry?.pages ?? {};
+    const opens = Object.values(pages).some((list) => Array.isArray(list) && list.length >= 2);
+    if (!opens) continue;
+    const id = String(entry?.work_id || entry?.slug || '').trim();
+    if (id) hostedIds.add(id);
+  }
+} catch {
+  /* a missing chapters.json leaves the set empty rather than inventing works */
+}
+const works = allWorks.filter((work) => hostedIds.has(String(work.id)));
+console.log(`seo: ${hostedIds.size} works have chapters, ${works.length} of them are on a shelf`);
 
 // The id -> cover map the recommendation cards use when the service returns a
 // work without its artwork: the cover comes from our own library, never a letter.
 const coverMap = Object.fromEntries(works.filter((work) => work.cover).map((work) => [work.id, work.cover]));
+// The dist directory is a build artifact and is not in the repository, so a run
+// in CI has to create it. Without this the whole job died here with ENOENT and
+// no work page was ever written.
+await mkdir(DIST, { recursive: true });
 await writeFile(path.join(DIST, 'covers.json'), JSON.stringify(coverMap), 'utf8');
 
 const today = new Date().toISOString().slice(0, 10);
