@@ -1,0 +1,158 @@
+{
+ "commands": [
+  {
+   "command": "chapter.pages",
+   "payload": {
+    "id": "bastard",
+    "number": 1,
+    "pages": [
+     "https://manflah-chapters.pages.dev/chapters/bastard/1/001-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/1/002-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/1/003-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/1/004-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/1/005-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/1/006-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/1/007-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/1/008-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/1/009-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/1/010-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/1/011-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/1/012-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/1/013-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/1/014-1.webp"
+    ]
+   }
+  },
+  {
+   "command": "chapter.pages",
+   "payload": {
+    "id": "bastard",
+    "number": 2,
+    "pages": [
+     "https://manflah-chapters.pages.dev/chapters/bastard/2/001-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/2/002-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/2/003-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/2/004-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/2/005-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/2/006-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/2/007-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/2/008-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/2/009-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/2/010-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/2/011-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/2/012-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/2/013-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/2/014-1.webp"
+    ]
+   }
+  },
+  {
+   "command": "chapter.pages",
+   "payload": {
+    "id": "bastard",
+    "number": 3,
+    "pages": [
+     "https://manflah-chapters.pages.dev/chapters/bastard/3/001-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/3/002-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/3/003-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/3/004-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/3/005-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/3/006-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/3/007-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/3/008-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/3/009-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/3/010-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/3/011-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/3/012-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/3/013-1.webp"
+    ]
+   }
+  },
+  {
+   "command": "chapter.pages",
+   "payload": {
+    "id": "bastard",
+    "number": 91,
+    "pages": [
+     "https://manflah-chapters.pages.dev/chapters/bastard/91/001-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/91/002-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/91/003-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/91/004-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/91/005-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/91/006-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/91/007-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/91/008-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/91/009-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/91/010-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/91/011-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/91/012-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/91/013-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/91/014-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/91/015-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/91/016-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/91/017-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/91/018-1.webp"
+    ]
+   }
+  },
+  {
+   "command": "chapter.pages",
+   "payload": {
+    "id": "bastard",
+    "number": 92,
+    "pages": [
+     "https://manflah-chapters.pages.dev/chapters/bastard/92/001-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/92/002-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/92/003-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/92/004-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/92/005-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/92/006-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/92/007-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/92/008-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/92/009-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/92/010-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/92/011-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/92/012-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/92/013-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/92/014-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/92/015-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/92/016-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/92/017-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/92/018-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/92/019-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/92/020-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/92/021-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/92/022-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/92/023-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/92/024-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/92/025-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/92/026-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/92/027-1.webp"
+    ]
+   }
+  },
+  {
+   "command": "chapter.pages",
+   "payload": {
+    "id": "bastard",
+    "number": 93,
+    "pages": [
+     "https://manflah-chapters.pages.dev/chapters/bastard/93/001-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/93/002-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/93/003-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/93/004-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/93/005-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/93/006-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/93/007-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/93/008-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/93/009-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/93/010-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/93/011-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/93/012-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/93/013-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/93/014-1.webp"
+    ]
+   }
+  }
+ ]
+}
