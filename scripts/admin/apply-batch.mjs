@@ -20,8 +20,9 @@
  *   node scripts/admin/apply-batch.mjs --file /tmp/admin-command.json --write
  *   node scripts/admin/apply-batch.mjs --file /tmp/admin-command.json          # dry run
  */
-import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -134,21 +135,32 @@ const label = (command) => {
   return bits.join(' ');
 };
 
+// One command travels as a file, never as an argument. A single argv entry over
+// 131,072 bytes (the kernel's MAX_ARG_STRLEN) makes execve fail and the child
+// never starts, which surfaces as a failure with no output at all — a batch of
+// twelve novels died exactly that way, and the empty stderr looked like a
+// missing log rather than a process that never ran.
+const results = [];
 const run = (command, note) => {
-  const args = [join(here, 'apply-command.mjs'), '--repo-root', ROOT, '--command', JSON.stringify(command)];
+  const bytes = Buffer.byteLength(JSON.stringify(command), 'utf8');
+  const temp = join(tmpdir(), `admin-command-${process.pid}-${results.length}.json`);
+  writeFileSync(temp, JSON.stringify(command));
+  const args = [join(here, 'apply-command.mjs'), '--repo-root', ROOT, '--command-file', temp];
   if (WRITE) args.push('--write');
   const result = spawnSync(process.execPath, args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-  if (result.status !== 0) {
-    console.error(`FAILED ${note}: ${label(command)}`);
-    if (result.stdout) console.error(result.stdout.trim().slice(-4000));
-    if (result.stderr) console.error(result.stderr.trim().slice(-4000));
-    process.exit(result.status || 1);
-  }
-  return result;
+  rmSync(temp, { force: true });
+  const ok = result.status === 0;
+  const error = ok
+    ? null
+    : [result.stderr, result.stdout].filter(Boolean).join(' ').trim().slice(-2000) || `apply-command exited ${result.status}`;
+  results.push({ command: String(command.command || command.cmd || ''), label: label(command), bytes, ok, error });
+  if (!ok) console.error(`FAILED ${note}: ${label(command)} — ${error}`);
+  return { result, ok };
 };
 
 let applied = 0;
 let created = 0;
+const failed = [];
 let missingRow = [];
 for (const [index, command] of list.entries()) {
   const note = `at command ${index + 1} of ${list.length}`;
@@ -165,9 +177,13 @@ for (const [index, command] of list.entries()) {
       console.log(`entry.ensure ${ensure.payload.key} (created before command ${index + 1})`);
     }
   }
-  run(command, note);
-  applied += 1;
-  console.log(`ok ${index + 1}/${list.length} ${label(command)}`);
+  const outcome = run(command, note);
+  if (outcome.ok) {
+    applied += 1;
+    console.log(`ok ${index + 1}/${list.length} ${label(command)}`);
+  } else {
+    failed.push({ index: index + 1, ...results[results.length - 1] });
+  }
 }
 
 if (missingRow.length) {
@@ -175,5 +191,15 @@ if (missingRow.length) {
   console.error('Those pages were not applied. Add the work first, then resend.');
 }
 
-console.log(JSON.stringify({ applied, total: list.length, entries_created: created, dryRun: !WRITE }, null, 2));
+// The result is written whatever happened, so a later step can fail the job
+// honestly: green must mean every command applied, and a batch of twelve with
+// one bad novel must land eleven and say so.
+const summary = { applied, total: list.length, failed: failed.length, entries_created: created, dryRun: !WRITE, commands: results };
+writeFileSync(join(tmpdir(), 'apply-batch-result.json'), `${JSON.stringify(summary, null, 2)}\n`);
+console.log(JSON.stringify({ applied, failed: failed.length, total: list.length, entries_created: created, dryRun: !WRITE }, null, 2));
+if (failed.length) {
+  console.error(`\n${failed.length} of ${list.length} command(s) failed:`);
+  for (const item of failed) console.error(` - ${item.label} (${item.bytes} bytes): ${item.error}`);
+}
 if (missingRow.length) process.exit(4);
+if (failed.length) process.exit(5);
