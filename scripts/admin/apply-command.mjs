@@ -771,6 +771,7 @@ const COMMANDS = {
   'covers.set': (payload) => coversSet(payload),
 
   'novel.zip': (payload) => novelZip(payload),
+  'novel.replace': async (payload) => (await import('./novel-replace.mjs')).novelReplace(payload, { pendingNovelFiles, touched, note, ROOT }),
 
   'quality.report'() {
     return qualityReport();
