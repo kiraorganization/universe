@@ -1,0 +1,33 @@
+name: Admin â novel entries
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: admin-novel-entries
+  cancel-in-progress: false
+jobs:
+  entries:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Give every novels/ folder a chapters.json entry
+        run: node scripts/admin/novel-entries.mjs
+      - name: Guard â refuse a commit that loses data
+        run: node scripts/admin/guard-library.mjs
+      - name: Commit
+        run: |
+          git config user.name "kira-universe-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "novel.entries: a chapters.json entry for every novel folder"
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            sleep $((i * 5))
+          done
+          exit 1
