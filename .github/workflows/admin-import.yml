@@ -35,15 +35,20 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: admin-chapter-sync
-  cancel-in-progress: false
-
+# Two independent slots, not one.
+# An apply (command) and the deep source harvest (sync) used to share a single group,
+# so a queued batch waited behind a seventeen-minute import. They now queue separately:
+# an apply starts as soon as it is dispatched, and a newer sync replaces an older one
+# instead of holding the slot. They can still race on the push; the command job replays
+# its command on origin/main when it loses, so an apply is never lost.
 jobs:
   sync:
     if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.command == '')
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    concurrency:
+      group: admin-sync
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -83,11 +88,20 @@ jobs:
               echo "push attempt $i failed — retrying"
               sleep 3
             done
+            # Losing the race to an apply is not a failure: the harvest is re-derivable
+            # from the sources on the next run, while the apply is not. Say so and stop
+            # instead of turning the run red.
+            if ! git diff --quiet origin/main -- chapters.json library 2>/dev/null; then
+              echo "::warning::sync lost the push race with an apply — nothing committed this run; the next harvest covers it"
+            fi
           fi
 
   command:
     if: github.event_name == 'workflow_dispatch' && inputs.command != ''
     runs-on: ubuntu-latest
+    concurrency:
+      group: admin-apply
+      cancel-in-progress: false
     # a novel.import run fetches one chapter at a time with a gap between fetches, so a
     # whole novel needs more than ten minutes
     timeout-minutes: 40
