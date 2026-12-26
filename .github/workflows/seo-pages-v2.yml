@@ -8,10 +8,20 @@ name: Static work pages v2
 # It runs on a schedule rather than on every push: one run rewrites thousands of
 # files, and that commit should be a single, predictable event. It touches the
 # manga/ tree only - never library, chapters, assets, index.html or version.json.
+#
+# Hourly, because the harvest lands hundreds of chapters an hour and every hour
+# this does not run is another ten or fifteen works the site hides while their
+# chapters are already served. A daily run left the page set a day behind the
+# reader. The run reads whatever chapters.json is on main at that moment, writes
+# the pages and the sitemap from the same page tree in the same pass, and makes
+# one commit; if nothing changed it commits nothing.
+#
+# The concurrency group is its own, so it never queues behind or blocks the
+# atomic deploy job.
 
 on:
   schedule:
-    - cron: '17 3 * * *'
+    - cron: '23 * * * *'
   workflow_dispatch:
 
 permissions:
