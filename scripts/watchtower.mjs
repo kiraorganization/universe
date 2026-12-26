@@ -15,7 +15,7 @@
  *
  * Run: node scripts/watchtower.mjs [batchSize]
  */
-import { readFile, writeFile, readdir } from 'node:fs/promises';
+import { readFile, writeFile, readdir, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 
 // The job runs in the repository, where the site's files sit at the root; a
@@ -222,6 +222,8 @@ async function main() {
   let namesFixed = 0;
   let unreadable = 0;
   const mapped = new Map();
+  // Names and reading sources are proposed here, never written: the library owns them.
+  const proposals = [];
 
   for (const work of batch) {
     const match = byName.get(fold(work.titleAr)) ?? byName.get(fold(work.title));
@@ -259,24 +261,29 @@ async function main() {
     }
     }
 
-    // 2. The Arabic name: only a name written in Arabic counts as one.
+    // 2. The Arabic name: only a name written in Arabic counts as one. The name is
+    // NOT written here any more: the catalogue row is only read. A name worth having
+    // is proposed as a patch for the library, which is the only writer of names.
     const arabicName = (match?.title_arabic ?? '').trim();
     if (!work.titleAr && arabicName && /[\u0600-\u06FF]/.test(arabicName)) {
-      work.titleAr = arabicName;
-      touched.add(work.id);
       namesFixed += 1;
-      repairs.push({ id: work.id, title: arabicName, problem: 'مفيش اسم عربي', action: 'اتكتب الاسم العربي من بيانات المصدر', at: now() });
+      proposals.push({ id: work.id, after: { title_arabic: arabicName }, reason: 'مفيش اسم عربي في الكتالوج' });
+      repairs.push({ id: work.id, title: arabicName, problem: 'مفيش اسم عربي', action: 'اتسجّل باتش باسم عربي للـLMS', at: now() });
     }
 
     // 2b. A work with no reading source gets one looked for, so the reading check
-    // has something real to check on the next pass.
+    // has something real to check on the next pass. The link is proposed as a patch
+    // for the same reason: one writer, and it is the library.
     if (DEEP && !work.readSource && !mapped.has(work.id)) {
       const found = await findReadSource(work);
       if (found) {
-        work.readSource = { kind: 'm9', slug: found.slug, chapter: 1 };
-        touched.add(work.id);
         mapped.set(work.id, { ...found, title: work.titleAr || work.title });
-        repairs.push({ id: work.id, title: work.titleAr || work.title, problem: 'مفيش مصدر قراءة مربوط', action: `اتربط بمصدر ${found.section} (${found.slug})`, at: now() });
+        proposals.push({
+          id: work.id,
+          after: { read_source: { kind: 'm9', slug: found.slug, chapter: 1 } },
+          reason: `مصدر مقترح ${found.section} (${found.slug})`,
+        });
+        repairs.push({ id: work.id, title: work.titleAr || work.title, problem: 'مفيش مصدر قراءة مربوط', action: `اتسجّل باتش بمصدر ${found.section} (${found.slug})`, at: now() });
       }
     }
 
@@ -370,6 +377,22 @@ async function main() {
     entries: status.repairs,
   };
   await writeFile(path.join(PUBLIC, 'watchtower-log.json'), JSON.stringify(log), 'utf8');
+
+  // The proposals leave here as a patch file in the shape the library's own writer
+  // reads: {updates: [{id, after}]}. Nothing is written into the catalogue for a
+  // name or a reading source, so a five-minute run cannot undo the library's work.
+  if (proposals.length) {
+    const patchDir = path.join(PUBLIC, '..', 'admin', 'batches');
+    await mkdir(patchDir, { recursive: true });
+    const stamp = now().replace(/[:.]/g, '-');
+    const patchPath = path.join(patchDir, `watchtower-${stamp}.json`);
+    await writeFile(
+      patchPath,
+      JSON.stringify({ generatedAt: now(), source: 'watchtower', note: 'proposed by the five-minute watchtower run; apply through the library writer', updates: proposals }, null, 2),
+      'utf8',
+    );
+    console.log(JSON.stringify({ patch: `admin/batches/watchtower-${stamp}.json`, updates: proposals.length }));
+  }
 
   console.log(
     JSON.stringify(
