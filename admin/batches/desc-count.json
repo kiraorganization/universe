@@ -1,0 +1,2399 @@
+{
+ "generated_at": "2026-12-26T12:55:57+0200",
+ "generator": "code-monitor loop (A/B population follow-up)",
+ "note": "patch.batch file. Commit as admin/batches/desc-count-2026-12-26.json then run command patch.batch {file:'admin/batches/desc-count-2026-12-26.json', force_description:true}. Every row: chapters==0 and description_arabic ended with '، N فصلًا.'; the fragment is removed, the sentence closed with a full stop, and N is kept in chapters_original (source_declared is NOT in PATCH_FIELDS, so no admin command can write it today).",
+ "population": {
+  "with_read_source_not_in_chapters_json": 1412,
+  "zero_chapter_manga_comics": 944,
+  "with_count_in_description": 260
+ },
+ "summary": {
+  "updates": 260,
+  "left_out": 0,
+  "by_section": {
+   "korean_manhwa": 118,
+   "chinese_manhua": 87,
+   "comics": 55
+  },
+  "declared_min": 62,
+  "declared_max": 923
+ },
+ "apply": {
+  "command": "patch.batch",
+  "payload": {
+   "file": "admin/batches/desc-count-2026-12-26.json",
+   "force_description": true
+  }
+ },
+ "updates": [
+  {
+   "id": "red-storm",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«العاصفة الحمراء» مانهوا كورية من نوع اثاره وأكشن وفنون قتالية، مستمرة.",
+    "chapters_original": 482
+   }
+  },
+  {
+   "id": "survival-story-of-a-sword-king-in-a-fantasy-world",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«قصة بقاء ملك السيف في عالم خيالي» مانهوا كورية من نوع اثاره وأكشن وكوميدى، مستمرة.",
+    "chapters_original": 311
+   }
+  },
+  {
+   "id": "volcanic-age",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«العصر البركاني» مانهوا كورية من نوع أكشن وخيال ورومانسي، مستمرة.",
+    "chapters_original": 298
+   }
+  },
+  {
+   "id": "peerless-dad",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«أب لا مثيل له» مانهوا كورية من نوع أكشن وحياة يومية وفنون قتالية، مستمرة.",
+    "chapters_original": 286
+   }
+  },
+  {
+   "id": "the-long-way-of-the-warrior",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«الطريق الطويل للمحارب» مانهوا كورية من نوع اثاره وأكشن وبطل غير اعتيادى، مستمرة.",
+    "chapters_original": 273
+   }
+  },
+  {
+   "id": "memoir-of-the-king-of-war",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«مذكرات ملك الحرب» مانهوا كورية من نوع أكشن وتاريخى وفنون قتالية، مستمرة.",
+    "chapters_original": 255
+   }
+  },
+  {
+   "id": "the-superhuman-era",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«عصر فوق البشر» مانهوا كورية من نوع اثاره وأكشن، مستمرة.",
+    "chapters_original": 253
+   }
+  },
+  {
+   "id": "the-max-leveled-hero-will-return",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«البطل بأقصى مستوى سيعود! » مانهوا كورية من نوع أكشن وايسكاى وخيال، مستمرة.",
+    "chapters_original": 253
+   }
+  },
+  {
+   "id": "pick-me-up-infinite-gacha",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«اخترني: غاتشا اللانهاية» مانهوا كورية من نوع نظام وفانتازي ومغامرات، مستمرة.",
+    "chapters_original": 235
+   }
+  },
+  {
+   "id": "arcane-sniper",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«القناص السحري» مانهوا كورية من نوع أكشن وخيال ولعبه، مستمرة.",
+    "chapters_original": 219
+   }
+  },
+  {
+   "id": "rankers-return-remake",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«عودة المصنّف (إعادة)» مانهوا كورية من نوع اثاره وأكشن والعاب فيديو، مستمرة.",
+    "chapters_original": 216
+   }
+  },
+  {
+   "id": "reincarnation-of-the-murim-clans-former-ranker",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«تجسد مصنّف عشيرة الموريم السابق» مانهوا كورية من نوع اثاره وأكشن وايسكاى، مستمرة.",
+    "chapters_original": 198
+   }
+  },
+  {
+   "id": "auto-hunting-with-my-clones",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«صيد تلقائي بنسخي» مانهوا كورية من نوع أكشن ودراما وشونين، مستمرة.",
+    "chapters_original": 176
+   }
+  },
+  {
+   "id": "miss-not-so-sidekick",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«الآنسة المساعدة غير المساعدة» مانهوا كورية من نوع تاريخى وخيال ورومانسي، مستمرة.",
+    "chapters_original": 171
+   }
+  },
+  {
+   "id": "worlds-greatest-senior-disciple",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«أعظم تلميذ أكبر في العالم» مانهوا كورية من نوع أكشن ودراما وشونين، مستمرة.",
+    "chapters_original": 167
+   }
+  },
+  {
+   "id": "the-twin-siblings-new-life",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«حياة التوأمين الجديدة» مانهوا كورية من نوع رومانسي وسحر وشوجو، مستمرة.",
+    "chapters_original": 156
+   }
+  },
+  {
+   "id": "reaper-of-the-drifting-moon",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«حاصد القمر التائه» مانهوا كورية من نوع قوى خارقة ونجاة وخيال، مستمرة.",
+    "chapters_original": 145
+   }
+  },
+  {
+   "id": "ill-resign-and-have-a-fresh-start-in-this-world",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«سأستقيل وأبدأ من جديد في هذا العالم» مانهوا كورية من نوع دراما وشريحة من الحياة وشونين، مستمرة.",
+    "chapters_original": 144
+   }
+  },
+  {
+   "id": "how-to-survive-as-the-devils-child",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«كيف تنجو كطفل الشيطان» مانهوا كورية من نوع تجسيد وخيال ورومانسي، مستمرة.",
+    "chapters_original": 143
+   }
+  },
+  {
+   "id": "my-butler-not-lover",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«خادمي، لا حبيبي» مانهوا كورية من نوع خيال ورومانسي وكوميدى، مستمرة.",
+    "chapters_original": 140
+   }
+  },
+  {
+   "id": "be-the-actor",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«كن الممثل» مانهوا كورية من نوع الحياة اليومية وخيال ودراما، مستمرة.",
+    "chapters_original": 140
+   }
+  },
+  {
+   "id": "life-of-a-magic-academy-mage",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«حياة ساحر في أكاديمية السحر» مانهوا كورية من نوع أكشن وحياة مدرسية وسحر، مستمرة.",
+    "chapters_original": 133
+   }
+  },
+  {
+   "id": "revelation-of-youth",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«وحي الشباب» مانهوا كورية من نوع الحياة المدرسيه والحياة اليومية وجوسيه، مستمرة.",
+    "chapters_original": 131
+   }
+  },
+  {
+   "id": "little-rabbit-and-the-big-bad-leopard",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«الأرنب الصغير والفهد الشرير الكبير» مانهوا كورية من نوع خيال ودراما ورومانسي، مستمرة.",
+    "chapters_original": 131
+   }
+  },
+  {
+   "id": "black-killer-whale-baby",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«طفل الحوت القاتل الأسود» مانهوا كورية من نوع ايسكاى وخيال ودراما، مستمرة.",
+    "chapters_original": 131
+   }
+  },
+  {
+   "id": "the-heiresss-double-life",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«حياة الوريثة المزدوجة» مانهوا كورية من نوع خيال ودراما ورومانسي، مستمرة.",
+    "chapters_original": 130
+   }
+  },
+  {
+   "id": "i-was-just-an-ordinary-lady",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«كنت مجرد سيدة عادية» مانهوا كورية من نوع رومانسي وزمكانى وشوجو، مستمرة.",
+    "chapters_original": 129
+   }
+  },
+  {
+   "id": "i-failed-to-abandon-the-villain",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«فشلت في التخلي عن الشرير» مانهوا كورية من نوع تاريخى وتجسيد وتراجيدي، مستمرة.",
+    "chapters_original": 127
+   }
+  },
+  {
+   "id": "i-became-the-despised-granddaughter-of-the-powerful-martial-arts-famil",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«صرت الحفيدة المكروهة في عائلة الفنون القتالية القوية» مانهوا كورية من نوع خيال وسحر وفانتازيا، مستمرة.",
+    "chapters_original": 127
+   }
+  },
+  {
+   "id": "honey-im-going-on-a-strike",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«عزيزي، سأضرب عن العمل» مانهوا كورية من نوع تاريخى وخيال ورومانسي، مستمرة.",
+    "chapters_original": 126
+   }
+  },
+  {
+   "id": "please-throw-me-away",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«أرجوك اتركني» مانهوا كورية من نوع اثاره وخيال ودراما، مستمرة.",
+    "chapters_original": 125
+   }
+  },
+  {
+   "id": "weak-teacher",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«المعلم الضعيف» مانهوا كورية من نوع أكشن ودراما وغموض، مستمرة.",
+    "chapters_original": 124
+   }
+  },
+  {
+   "id": "my-sister-picked-up-the-male-lead",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«أختي التقطت البطل» مانهوا كورية من نوع ايسكاى وتاريخى ورومانسي، مستمرة.",
+    "chapters_original": 122
+   }
+  },
+  {
+   "id": "lets-go-to-work-tomorrow",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«لنذهب للعمل غدًا! » مانهوا كورية من نوع حياة يومية ورومانسي وكوميدى، مستمرة.",
+    "chapters_original": 122
+   }
+  },
+  {
+   "id": "i-was-reincarnated-as-a-baby-fox-god",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«تجسدت إله ثعلب صغير» مانهوا كورية من نوع تناسخ وخيال ورومانسي، مستمرة.",
+    "chapters_original": 122
+   }
+  },
+  {
+   "id": "i-used-to-be-a-boss",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«كنت زعيمًا سابقًا» مانهوا كورية من نوع أكشن وسينين وفانتازيا، مستمرة.",
+    "chapters_original": 122
+   }
+  },
+  {
+   "id": "the-villainess-reverses-the-hourglass",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«الشريرة تقلب الساعة الرملية» مانهوا كورية من نوع تاريخى وخيال ودراما، مستمرة.",
+    "chapters_original": 121
+   }
+  },
+  {
+   "id": "princess-who-hides-her-fandom",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«الأميرة التي تخفي هوسها» مانهوا كورية من نوع دراما ورومانسي وشوجو، مستمرة.",
+    "chapters_original": 121
+   }
+  },
+  {
+   "id": "ill-raise-you-well-in-this-life-your-majesty",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«سأربّيك جيدًا في هذه الحياة، صاحب الجلالة! » مانهوا كورية من نوع أكشن وامرأة شريرة وتاريخى، مستمرة.",
+    "chapters_original": 120
+   }
+  },
+  {
+   "id": "the-returners-road-to-retirement",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«طريق العائد إلى التقاعد» مانهوا كورية من نوع أكشن والسفر عبر الزمن ودراما، مستمرة.",
+    "chapters_original": 117
+   }
+  },
+  {
+   "id": "the-duchess-secret-dressing-room",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«غرفة ملابس الدوقة السرية» مانهوا كورية من نوع تاريخى ودراما ورومانسي، مستمرة.",
+    "chapters_original": 115
+   }
+  },
+  {
+   "id": "the-book-eating-magician",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«الساحر آكل الكتب» مانهوا كورية من نوع اثاره وأكشن وايسكاى، مستمرة.",
+    "chapters_original": 114
+   }
+  },
+  {
+   "id": "matchmaking-baby-sister",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«الأخت الصغيرة الوسيطة» مانهوا كورية من نوع رومانسي وزمكانى وشوجو، مستمرة.",
+    "chapters_original": 113
+   }
+  },
+  {
+   "id": "i-become-a-fool-when-it-comes-to-my-daughter",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«أصبح أحمق حين يتعلق الأمر بابنتي» مانهوا كورية من نوع حياة يومية وسينين وكوميدى، مستمرة.",
+    "chapters_original": 112
+   }
+  },
+  {
+   "id": "like-a-chilling-flame",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«كلهيب قارس» مانهوا كورية من نوع مغامرات وإثارة وموريم، مستمرة.",
+    "chapters_original": 111
+   }
+  },
+  {
+   "id": "how-to-stop-the-tyrants-blackening",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«كيف توقف اسوداد الطاغية» مانهوا كورية من نوع دراما ورومانسي وزمنكاني، مستمرة.",
+    "chapters_original": 110
+   }
+  },
+  {
+   "id": "high-society",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«المجتمع الراقي» مانهوا كورية من نوع خيال ودراما ورومانسي، مستمرة.",
+    "chapters_original": 109
+   }
+  },
+  {
+   "id": "the-heavenly-demon-wants-a-quiet-life",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«الشيطان السماوي يريد حياة هادئة» مانهوا كورية من نوع أكشن وتناسخ وفنون قتالية، مستمرة.",
+    "chapters_original": 107
+   }
+  },
+  {
+   "id": "guard-pass",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«تمريرة الحرس» مانهوا كورية من نوع أكشن والحياة المدرسيه ودراما، مستمرة.",
+    "chapters_original": 107
+   }
+  },
+  {
+   "id": "surviving-as-an-illegitimate-princess",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«النجاة كأميرة غير شرعية» مانهوا كورية من نوع تاريخى وتجسيد وتراجيدي، مستمرة.",
+    "chapters_original": 106
+   }
+  },
+  {
+   "id": "i-raised-my-childhood-friend-as-a-tyrant",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«ربّيت صديق طفولتي ليصبح طاغية» مانهوا كورية من نوع خيال ودراما ورومانسي، مستمرة.",
+    "chapters_original": 106
+   }
+  },
+  {
+   "id": "i-only-came-to-find-my-dad",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«جئت فقط لأجد أبي» مانهوا كورية من نوع رومانسي وشوجو، مستمرة.",
+    "chapters_original": 106
+   }
+  },
+  {
+   "id": "to-those-who-long-for-my-destruction",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«إلى من يتوقون لدماري» مانهوا كورية من نوع جوسى وخيال ودراما، مستمرة.",
+    "chapters_original": 105
+   }
+  },
+  {
+   "id": "royal-marriage",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«زواج ملكي» مانهوا كورية من نوع خيال ودراما ورومانسي، مستمرة.",
+    "chapters_original": 105
+   }
+  },
+  {
+   "id": "glass-wall",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«الجدار الزجاجي» مانهوا كورية من نوع تاريخى ورومانسي ومانهوا، مستمرة.",
+    "chapters_original": 103
+   }
+  },
+  {
+   "id": "yeon-lok-heun",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«يون لوك هون» مانهوا كورية من نوع جوسى وخيال ودراما، مستمرة.",
+    "chapters_original": 102
+   }
+  },
+  {
+   "id": "the-male-leads-were-stolen-by-the-extra",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«البطل سُرق بواسطة الشخصية الثانوية» مانهوا كورية من نوع خيال ودراما ورومانسي، مستمرة.",
+    "chapters_original": 102
+   }
+  },
+  {
+   "id": "genius-grandson-of-the-loan-shark-king",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«حفيد ملك المرابين العبقري» مانهوا كورية من نوع أكشن وخيال ودراما، مستمرة.",
+    "chapters_original": 101
+   }
+  },
+  {
+   "id": "the-male-leads-nephew-loves-me-so-much-2",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«ابن أخ البطل يحبني كثيرًا» مانهوا كورية من نوع خيال ورومانسي وشوجو، مستمرة.",
+    "chapters_original": 100
+   }
+  },
+  {
+   "id": "i-failed-to-divorce-my-husband",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«فشلت في الطلاق من زوجي» مانهوا كورية من نوع خيال ورومانسي وشوجو، مستمرة.",
+    "chapters_original": 100
+   }
+  },
+  {
+   "id": "my-daddy-hides-his-power",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«أبي يخفي قوته» مانهوا كورية من نوع خيال ورومانسي وشوجو، مستمرة.",
+    "chapters_original": 95
+   }
+  },
+  {
+   "id": "what-a-bountiful-harvest-demon-lord",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«يا لحصاد وافر، أيها السيد الشيطان! » مانهوا كورية من نوع اثاره وأكشن وخيال، مستمرة.",
+    "chapters_original": 93
+   }
+  },
+  {
+   "id": "the-tyrants-comfort-doll",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«دمية الطاغية للتعزية» مانهوا كورية من نوع تاريخى وخيال ودراما، مستمرة.",
+    "chapters_original": 93
+   }
+  },
+  {
+   "id": "the-team-leader-is-tired-of-newlyweds",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«قائد الفريق سئم من المتزوجين حديثًا» مانهوا كورية من نوع دراما ورومانسي وشوجو، مستمرة.",
+    "chapters_original": 91
+   }
+  },
+  {
+   "id": "mystical",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«غامض» مانهوا كورية من نوع مغامرة، مستمرة.",
+    "chapters_original": 91
+   }
+  },
+  {
+   "id": "i-will-become-a-poison-detector-in-the-dark-world",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«سأصبح كاشف سموم في العالم المظلم» مانهوا كورية من نوع خيال ودراما ورومانسي، مستمرة.",
+    "chapters_original": 91
+   }
+  },
+  {
+   "id": "emperor-of-solo-play",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«إمبراطور اللعب المنفرد» مانهوا كورية من نوع أكشن وكوميديا ومغامرة، مستمرة.",
+    "chapters_original": 91
+   }
+  },
+  {
+   "id": "a-beloved-existence",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«كائن محبوب» مانهوا كورية من نوع حياة مدرسية وحياة يومية ودراما، مستمرة.",
+    "chapters_original": 91
+   }
+  },
+  {
+   "id": "the-necromancer-familys-young-heir",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«وريث عائلة مستحضري الأموات الصغير» مانهوا كورية من نوع اثاره وأكشن ودموى، مستمرة.",
+    "chapters_original": 89
+   }
+  },
+  {
+   "id": "the-jinxs-lover",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«حبيب المنحوس» مانهوا كورية من نوع دراما ورومانسي وشوجو، مستمرة.",
+    "chapters_original": 88
+   }
+  },
+  {
+   "id": "i-became-the-stepmother-of-an-irrevocable-dark-family",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«صرت زوجة أب لعائلة مظلمة لا رجعة فيها» مانهوا كورية من نوع خيال ورومانسي وعائلى، مستمرة.",
+    "chapters_original": 86
+   }
+  },
+  {
+   "id": "hey-little-duke-only-trust-your-sister",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«يا دوق الصغير، ثق بأختك فقط! » مانهوا كورية من نوع تجسيد وخيال ورومانسي، مستمرة.",
+    "chapters_original": 86
+   }
+  },
+  {
+   "id": "moon-shadow-sword-emperor",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«إمبراطور سيف ظل القمر» مانهوا كورية من نوع اثاره واعادة احياء وأكشن، مستمرة.",
+    "chapters_original": 85
+   }
+  },
+  {
+   "id": "everything-is-under-the-babys-feet",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«كل شيء تحت قدمي الطفل» مانهوا كورية من نوع جوسى وخيال ودراما، مستمرة.",
+    "chapters_original": 85
+   }
+  },
+  {
+   "id": "dont-worry-we-both-agreed-to-this-fraudulent-marriage",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«لا تقلق، كلانا وافق على هذا الزواج المزيف» مانهوا كورية من نوع دراما ورومانسي وكوميدى، مستمرة.",
+    "chapters_original": 84
+   }
+  },
+  {
+   "id": "the-pale-horse",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«الحصان الشاحب» مانهوا كورية من نوع تاريخى وتراجيدي وخيال، مستمرة.",
+    "chapters_original": 83
+   }
+  },
+  {
+   "id": "the-illegitimate-who-devours-weapons",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«غير الشرعي الذي يلتهم الأسلحة» مانهوا كورية من نوع أكشن وتناسخ وخيال، مستمرة.",
+    "chapters_original": 83
+   }
+  },
+  {
+   "id": "one-step-closer-to-the-demon-king",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«خطوة أقرب إلى ملك الشياطين» مانهوا كورية من نوع دراما وقوة خارقة ومانهوا، مستمرة.",
+    "chapters_original": 83
+   }
+  },
+  {
+   "id": "i-was-the-real-owner-of-elheim",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«كنت المالك الحقيقي لإلهايم» مانهوا كورية من نوع دراما ورومانسي وشوجو، مستمرة.",
+    "chapters_original": 83
+   }
+  },
+  {
+   "id": "the-snow-leopard-baby-of-the-black-leopard-family",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«طفل الفهد الثلجي في عائلة الفهد الأسود» مانهوا كورية من نوع دراما ورومانسي وفانتازيا، مستمرة.",
+    "chapters_original": 82
+   }
+  },
+  {
+   "id": "my-childhood-friend-became-an-obsessive-male-lead",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«صديق طفولتي صار بطلًا مهووسًا» مانهوا كورية من نوع جوسيه وخيال ورومانسي، مستمرة.",
+    "chapters_original": 81
+   }
+  },
+  {
+   "id": "silver-demon-king",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«ملك الشياطين الفضي» مانهوا كورية من نوع اثاره وايسكاى وخيال، مستمرة.",
+    "chapters_original": 80
+   }
+  },
+  {
+   "id": "auto-hunting-with-clones",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«صيد تلقائي بالنسخ» مانهوا كورية من نوع اثاره وأكشن وخيال، مستمرة.",
+    "chapters_original": 80
+   }
+  },
+  {
+   "id": "youngest-son-of-the-namgung-clan",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«الابن الأصغر لعشيرة نامغونغ» مانهوا كورية من نوع اثاره وأكشن وفانتازيا، مستمرة.",
+    "chapters_original": 79
+   }
+  },
+  {
+   "id": "second-life-of-a-trash-princess",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«الحياة الثانية لأميرة حثالة» مانهوا كورية من نوع إنتقام وأكشن وتاريخى، مستمرة.",
+    "chapters_original": 79
+   }
+  },
+  {
+   "id": "heavenly-demon-tavern",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«حانة الشيطان السماوي» مانهوا كورية من نوع أكشن وفانتسي وكوميدى، مستمرة.",
+    "chapters_original": 79
+   }
+  },
+  {
+   "id": "couple-breaker",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«كاسر الأزواج» مانهوا كورية من نوع جوسيه ورومانسي وويب تون، مستمرة.",
+    "chapters_original": 79
+   }
+  },
+  {
+   "id": "anz",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«أنز» مانهوا كورية من نوع أكشن وخيال وسحر، مستمرة.",
+    "chapters_original": 79
+   }
+  },
+  {
+   "id": "the-male-leads-boyfriend-is-obsessed-with-me",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«حبيب البطل مهووس بي» مانهوا كورية من نوع رومانسي وشوجو وفانتازيا، مستمرة.",
+    "chapters_original": 77
+   }
+  },
+  {
+   "id": "dear-anonymous-sponsor",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«إلى الراعي المجهول العزيز» مانهوا كورية من نوع خيال ورومانسي وغموض، مستمرة.",
+    "chapters_original": 77
+   }
+  },
+  {
+   "id": "the-terminally-ill-young-master-of-the-baek-clan",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«السيد الشاب المريض مرضًا مميتًا في عشيرة بايك» مانهوا كورية من نوع فنون قتالية ومغامرة وموريم، مستمرة.",
+    "chapters_original": 76
+   }
+  },
+  {
+   "id": "taming-a-munchkin",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«ترويض مونشكين» مانهوا كورية من نوع رومانسي وشوجو وفانتازيا، مستمرة.",
+    "chapters_original": 76
+   }
+  },
+  {
+   "id": "potion-witch",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«ساحرة الجرعات» مانهوا كورية من نوع تاريخى وتحقيق وخيال، مستمرة.",
+    "chapters_original": 76
+   }
+  },
+  {
+   "id": "i-raised-him-modestly-but-he-came-back-obsessed-with-me",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«ربّيته بتواضع، فعاد مهووسًا بي» مانهوا كورية من نوع خيال ورومانسي، مستمرة.",
+    "chapters_original": 76
+   }
+  },
+  {
+   "id": "fake-alliance",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«تحالف مزيف» مانهوا كورية من نوع دراما ورومانسي وشوجو، مستمرة.",
+    "chapters_original": 76
+   }
+  },
+  {
+   "id": "my-sweet-enemy-thy-name-is-husband",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«عدوي الحلو، اسمك زوجي» مانهوا كورية من نوع جوسيه ودراما ورومانسي، مستمرة.",
+    "chapters_original": 75
+   }
+  },
+  {
+   "id": "elegant-aubrey",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«أوبري الأنيقة» مانهوا كورية من نوع دراما ورومانسي، مستمرة.",
+    "chapters_original": 74
+   }
+  },
+  {
+   "id": "say-ah-the-golden-spoon-is-entering",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«قُل آه، الملعقة الذهبية تدخل» مانهوا كورية من نوع خيال ودراما ورومانسي، مستمرة.",
+    "chapters_original": 72
+   }
+  },
+  {
+   "id": "reincarnation-of-the-veteran-soldier",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«تجسد الجندي المحارب القديم» مانهوا كورية من نوع أكشن والنجاة وتجسيد، مستمرة.",
+    "chapters_original": 72
+   }
+  },
+  {
+   "id": "manual-for-using-fierce-beast",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«دليل استخدام الوحش الضاري» مانهوا كورية من نوع دراما وشوجو وويب تون، مستمرة.",
+    "chapters_original": 72
+   }
+  },
+  {
+   "id": "the-male-lead-is-in-charge-of-the-successor",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«البطل مسؤول عن الوريث» مانهوا كورية من نوع رومانسي وكوميدى، مستمرة.",
+    "chapters_original": 71
+   }
+  },
+  {
+   "id": "tower-of-god-urek-mazino",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«برج الإله: أوريك مازينو» مانهوا كورية من نوع اثاره وأكشن وخيال، مستمرة.",
+    "chapters_original": 70
+   }
+  },
+  {
+   "id": "the-duke-picked-up-something-in-the-forest",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«الدوق التقط شيئًا في الغابة» مانهوا كورية من نوع خيال ودراما ورومانسي، مستمرة.",
+    "chapters_original": 70
+   }
+  },
+  {
+   "id": "princess-shu",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«الأميرة شو» مانهوا كورية من نوع خيال ورومانسي وشوجو، مستمرة.",
+    "chapters_original": 70
+   }
+  },
+  {
+   "id": "i-became-the-wife-of-a-tragedys-main-lead",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«صرت زوجة بطل مأساة» مانهوا كورية من نوع خيال ودراما ورومانسي، مستمرة.",
+    "chapters_original": 70
+   }
+  },
+  {
+   "id": "even-if-the-villains-daughter-regresses",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«حتى لو رجعت ابنة الشرير في الزمن» مانهوا كورية من نوع رومانسي وشوجو وفانتازيا، مستمرة.",
+    "chapters_original": 69
+   }
+  },
+  {
+   "id": "concubine-scandal",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«فضيحة المحظية» مانهوا كورية من نوع شوجو وويب تون، مستمرة.",
+    "chapters_original": 69
+   }
+  },
+  {
+   "id": "dukedoms-legendary-prodigy",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«معجزة الدوقية الأسطورية» مانهوا كورية من نوع اثاره وأكشن وسحر، مستمرة.",
+    "chapters_original": 68
+   }
+  },
+  {
+   "id": "the-dukes-teddy-bear",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«دبدوب الدوق» مانهوا كورية من نوع خيال ودراما ورومانسي، مستمرة.",
+    "chapters_original": 66
+   }
+  },
+  {
+   "id": "divorce-strategy",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«استراتيجية الطلاق» مانهوا كورية من نوع تاريخى ودراما ورومانسي، مستمرة.",
+    "chapters_original": 66
+   }
+  },
+  {
+   "id": "william-in-the-closet",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«ويليام في الخزانة» مانهوا كورية من نوع دراما ورومانسي وكوميدى، مستمرة.",
+    "chapters_original": 65
+   }
+  },
+  {
+   "id": "im-the-dying-emperors-doctor",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«أنا طبيب الإمبراطور المحتضر» مانهوا كورية من نوع خيال ورومانسي وكوميدى، مستمرة.",
+    "chapters_original": 65
+   }
+  },
+  {
+   "id": "emilones-temptation-labyrinth",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«متاهة إغراء إميلون» مانهوا كورية من نوع خيال ودراما ورومانسي، مستمرة.",
+    "chapters_original": 65
+   }
+  },
+  {
+   "id": "a-blank-slate-regression-for-the-idol-that-lost-his-original-mindset",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«رجوع من الصفر للأيقونة التي فقدت مبدئه الأول» مانهوا كورية من نوع دراما وفانتازيا، مستمرة.",
+    "chapters_original": 65
+   }
+  },
+  {
+   "id": "i-lost-the-leash-of-the-yandere-male-lead",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«أفلت مني مقود البطل المهووس» مانهوا كورية من نوع ايسكاى وتاريخى وتراجيدي، مستمرة.",
+    "chapters_original": 64
+   }
+  },
+  {
+   "id": "i-ended-up-raising-the-children-of-the-female-lead-and-the-male-lead",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«انتهى بي الأمر أربّي أطفال البطلة والبطل» مانهوا كورية من نوع دراما ورومانسي وشوجو، مستمرة.",
+    "chapters_original": 64
+   }
+  },
+  {
+   "id": "ebony",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«إيبوني» مانهوا كورية من نوع تاريخى ودراما ورومانسي، مستمرة.",
+    "chapters_original": 64
+   }
+  },
+  {
+   "id": "get-out-of-my-way-i-will-decide-the-ending",
+   "section": "korean_manhwa",
+   "after": {
+    "description_arabic": "«ابعد عن طريقي، أنا من سيقرر النهاية» مانهوا كورية من نوع امرأة شريرة وتجسيد وخيال، مستمرة.",
+    "chapters_original": 63
+   }
+  },
+  {
+   "id": "yu-ling-shi",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«سيد الأرواح» مانهوا صينية من نوع أكشن وخيال وشونين، مستمرة.",
+    "chapters_original": 923
+   }
+  },
+  {
+   "id": "strongest-anti-m-e-t-a",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«أقوى مقاوم للـميتا» مانهوا صينية من نوع أكشن وخيال وفنون قتالية، مستمرة.",
+    "chapters_original": 633
+   }
+  },
+  {
+   "id": "martial-inverse",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«انعكاس الفنون القتالية» مانهوا صينية من نوع أكشن وخارق للطبيعه وخيال، مستمرة.",
+    "chapters_original": 550
+   }
+  },
+  {
+   "id": "tong-ling-fei",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«تونغ لينغ فاي» مانهوا صينية من نوع تاريخى وخارق للطبيعه وخيال، مستمرة.",
+    "chapters_original": 381
+   }
+  },
+  {
+   "id": "logging-10-000-years-into-the-future",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«تسجيل الدخول إلى المستقبل بعد 10,000 سنة» مانهوا صينية من نوع أكشن وشونين وفانتازيا، مستمرة.",
+    "chapters_original": 376
+   }
+  },
+  {
+   "id": "i-am-carrying-gold-from-the-post-apocalyptic-world",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«أحمل الذهب من عالم ما بعد الكارثة» مانهوا صينية من نوع أكشن وخارق للطبيعه وكوميدى، مستمرة.",
+    "chapters_original": 371
+   }
+  },
+  {
+   "id": "iron-ladies",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«السيدات الحديديات» مانهوا صينية من نوع أكشن وحريم وسينين، مستمرة.",
+    "chapters_original": 290
+   }
+  },
+  {
+   "id": "cultivator-against-hero-society",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«مزارع ضد مجتمع الأبطال» مانهوا صينية من نوع اثاره وأكشن وخيال علمى، مستمرة.",
+    "chapters_original": 281
+   }
+  },
+  {
+   "id": "i-determine-my-own-destiny",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«أنا أُحدد قدري» مانهوا صينية من نوع أكشن وحريم وخيالي، مستمرة.",
+    "chapters_original": 247
+   }
+  },
+  {
+   "id": "wu-dong-qian-kun",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«وو دونغ تشيان كون» مانهوا صينية من نوع أكشن وخيال وشونين، مستمرة.",
+    "chapters_original": 231
+   }
+  },
+  {
+   "id": "metropolitan-system",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«نظام العاصمة» مانهوا صينية من نوع اثاره وأكشن وخيال، مستمرة.",
+    "chapters_original": 223
+   }
+  },
+  {
+   "id": "this-villain-has-some-conscience-but-not-much",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«هذا الشرير لديه بعض الضمير، لكن قليلاً! » مانهوا صينية من نوع أكشن وتاريخى ودراما، مستمرة.",
+    "chapters_original": 218
+   }
+  },
+  {
+   "id": "my-disciples-are-super-gods",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«تلاميذي آلهة خارقة» مانهوا صينية من نوع حريم ودراما وفانتازيا، مستمرة.",
+    "chapters_original": 218
+   }
+  },
+  {
+   "id": "its-too-hard-to-chase-the-tsundere-prince",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«من الصعب جدًا اللحاق بالأمير المتكبر» مانهوا صينية من نوع أكشن ودراما ورومانسي، مستمرة.",
+    "chapters_original": 212
+   }
+  },
+  {
+   "id": "the-strongest-body-refiner-in-history",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«أقوى مصقول جسد في التاريخ» مانهوا صينية من نوع اعادة احياء وأكشن وزمكانى، مستمرة.",
+    "chapters_original": 205
+   }
+  },
+  {
+   "id": "formless-form",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«شكل بلا شكل» مانهوا صينية من نوع اثاره وأكشن وخارق للطبيعه، مستمرة.",
+    "chapters_original": 204
+   }
+  },
+  {
+   "id": "super-god-system",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«نظام الإله الخارق» مانهوا صينية من نوع اثاره وأكشن وزنزانات، مستمرة.",
+    "chapters_original": 202
+   }
+  },
+  {
+   "id": "ultimate-soldier",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«الجندي الأقصى» مانهوا صينية من نوع اثاره وأكشن وخيال، مستمرة.",
+    "chapters_original": 200
+   }
+  },
+  {
+   "id": "stockpiling-ten-thousand-tons-of-pork-during-the-apocalypse",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«تخزين عشرة آلاف طن من اللحم خلال القيامة» مانهوا صينية من نوع أكشن ودراما وشونين، مستمرة.",
+    "chapters_original": 192
+   }
+  },
+  {
+   "id": "im-really-not-the-demon-gods-lackey",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«أنا حقًا لست تابع إله الشياطين» مانهوا صينية من نوع أكشن وايسكاى وخارق للطبيعه، مستمرة.",
+    "chapters_original": 192
+   }
+  },
+  {
+   "id": "my-female-apprentices-are-all-big-shots-from-the-future",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«تلميذاتي كلهن شخصيات كبيرة من المستقبل» مانهوا صينية من نوع أكشن والسفر عبر الزمن وايسكاى، مستمرة.",
+    "chapters_original": 188
+   }
+  },
+  {
+   "id": "fusion-fantasy-i-can-infinite-epiphany",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«فانتازيا الدمج: أستطيع التنوير اللانهائي» مانهوا صينية من نوع أكشن ودراما وشونين، مستمرة.",
+    "chapters_original": 188
+   }
+  },
+  {
+   "id": "different-kings",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«ملوك مختلفون» مانهوا صينية من نوع الحياة المدرسيه وخيال وفنون قتالية، مستمرة.",
+    "chapters_original": 186
+   }
+  },
+  {
+   "id": "records-of-the-mystic-gardens",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«سجلّ الحدائق الغامضة» مانهوا صينية من نوع اثاره وشونين وفانتازيا، مستمرة.",
+    "chapters_original": 185
+   }
+  },
+  {
+   "id": "the-strong-man-from-the-mental-hospital",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«الرجل القوي من مستشفى الأمراض النفسية» مانهوا صينية من نوع أكشن وخيال وخيال علمى، مستمرة.",
+    "chapters_original": 181
+   }
+  },
+  {
+   "id": "young-master-please-dont-show-off",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«سيدي الشاب، لا تتفاخر» مانهوا صينية من نوع اثاره واعادة احياء وأكشن، مستمرة.",
+    "chapters_original": 180
+   }
+  },
+  {
+   "id": "start-by-signing-in-and-obtaining-the-ancient-divine-body",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«ابدأ بتسجيل الحضور والحصول على الجسد الإلهي القديم» مانهوا صينية من نوع أكشن وفانتازيا وفنون قتالية، مستمرة.",
+    "chapters_original": 179
+   }
+  },
+  {
+   "id": "global-horror-start-with-trillions-of-coins",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«رعب عالمي: ابدأ بتريليونات العملات» مانهوا صينية من نوع أكشن وخارق للطبيعه ودراما، مستمرة.",
+    "chapters_original": 177
+   }
+  },
+  {
+   "id": "my-cute-baby-is-a-wingman",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«طفلي اللطيف يدبر لي الحب» مانهوا صينية من نوع إنتقام واثاره وأكشن، مستمرة.",
+    "chapters_original": 167
+   }
+  },
+  {
+   "id": "apocalyptic-thief",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«لص القيامة» مانهوا صينية من نوع اثاره وأكشن وفانتازيا، مستمرة.",
+    "chapters_original": 163
+   }
+  },
+  {
+   "id": "i-eat-soft-rice-in-another-world",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«آكل على حساب الآخرين في عالم آخر» مانهوا صينية من نوع أكشن وحريم ودراما، مستمرة.",
+    "chapters_original": 160
+   }
+  },
+  {
+   "id": "meng-shi-zai-shang",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«مينغ شي زاي شانغ» مانهوا صينية من نوع أكشن وخيال ورومانسي، مستمرة.",
+    "chapters_original": 159
+   }
+  },
+  {
+   "id": "rogue-of-doom",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«مارق الهلاك» مانهوا صينية من نوع اثاره وأكشن وفانتازيا، مستمرة.",
+    "chapters_original": 158
+   }
+  },
+  {
+   "id": "the-peerless-concubine",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«المحظية التي لا مثيل لها» مانهوا صينية من نوع اثاره وأكشن وخارق للطبيعه، مستمرة.",
+    "chapters_original": 154
+   }
+  },
+  {
+   "id": "tall-girls-can-fall-in-love-too",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«الفتيات الطويلات يمكن أن يقعن في الحب أيضًا» مانهوا صينية من نوع دراما ورومانسي وساموري، مستمرة.",
+    "chapters_original": 152
+   }
+  },
+  {
+   "id": "ta-sui-xian-he",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«تا سوي شيان هي» مانهوا صينية من نوع اثاره وأكشن وخيال، مستمرة.",
+    "chapters_original": 151
+   }
+  },
+  {
+   "id": "rebirth-of-god-level-prodigal-system",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«بعث نظام المُبذّر بمستوى الإله» مانهوا صينية من نوع أكشن وحريم وخيال، مستمرة.",
+    "chapters_original": 150
+   }
+  },
+  {
+   "id": "if-i-dont-die-soon-ill-really-become-invincible",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«إن لم أُقتل قريبًا، سأصبح لا أُقهر فعلاً! » مانهوا صينية من نوع أكشن وتناسخ وزراعة، مستمرة.",
+    "chapters_original": 150
+   }
+  },
+  {
+   "id": "tang-yin-zai-yi-jie",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«تانغ ين زاي يي جيه» مانهوا صينية من نوع أكشن وخارق للطبيعه وخيال، مستمرة.",
+    "chapters_original": 149
+   }
+  },
+  {
+   "id": "i-can-see-the-success-rate",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«أستطيع رؤية نسبة النجاح» مانهوا صينية من نوع أكشن وخيال وخيال علمى، مستمرة.",
+    "chapters_original": 147
+   }
+  },
+  {
+   "id": "satans-bride",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«عروس الشيطان» مانهوا صينية من نوع خيال ورومانسي وشوجو، مستمرة.",
+    "chapters_original": 144
+   }
+  },
+  {
+   "id": "above-the-dome",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«فوق القبة» مانهوا صينية من نوع أكشن وخارق للطبيعه وخيال علمى، مستمرة.",
+    "chapters_original": 139
+   }
+  },
+  {
+   "id": "i-can-have-infinite-epiphanies",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«أستطيع التنوير اللانهائي» مانهوا صينية من نوع أكشن وتاريخى ودراما، مستمرة.",
+    "chapters_original": 132
+   }
+  },
+  {
+   "id": "first-frost",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«الصقيع الأول» مانهوا صينية من نوع جوسيه ودراما ورومانسي، مستمرة.",
+    "chapters_original": 129
+   }
+  },
+  {
+   "id": "i-can-change-the-timeline-of-everything",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«أستطيع تغيير خط زمن كل شيء» مانهوا صينية من نوع أكشن ودراما وشونين، مستمرة.",
+    "chapters_original": 128
+   }
+  },
+  {
+   "id": "my-senior-brother-is-too-steady",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«أخي الأكبر في الطائفة حكيم أكثر من اللازم» مانهوا صينية من نوع أكشن ودراما وفانتازيا، مستمرة.",
+    "chapters_original": 126
+   }
+  },
+  {
+   "id": "the-villainesss-survival-plan",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«خطة بقاء الشريرة» مانهوا صينية من نوع تاريخى وخيال ودراما، مستمرة.",
+    "chapters_original": 123
+   }
+  },
+  {
+   "id": "maxed-strength-stats-necromancer",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«مستحضر الأموات بأقصى إحصائيات القوة» مانهوا صينية من نوع أكشن وخارق للطبيعه ودراما، مستمرة.",
+    "chapters_original": 122
+   }
+  },
+  {
+   "id": "as-i-become-stronger-when-i-meet-a-strong-opponent-my-cultivation-has-",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«بما أنني أقوى عند لقاء خصم قوي، فزراعتي بلا حد أعلى» مانهوا صينية من نوع أكشن وصقل وفنون قتالية، مستمرة.",
+    "chapters_original": 116
+   }
+  },
+  {
+   "id": "overly-ferocious-of-being-cautious",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«شراسة مفرطة في الحذر» مانهوا صينية من نوع أكشن ودراما ورعب، مستمرة.",
+    "chapters_original": 114
+   }
+  },
+  {
+   "id": "my-passive-skills-are-invincible",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«مهاراتي السلبية لا تُقهر» مانهوا صينية من نوع أكشن وتناسخ ودموى، مستمرة.",
+    "chapters_original": 113
+   }
+  },
+  {
+   "id": "global-beast-tamer-i-can-see-the-path-of-evolution",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«مروّض الوحوش العالمي: أرى طريق التطور» مانهوا صينية من نوع اثاره وأكشن وبطل غير اعتيادى، مستمرة.",
+    "chapters_original": 113
+   }
+  },
+  {
+   "id": "serpent-ancestor",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«سلف الأفعى» مانهوا صينية من نوع إنتقام واعاده بحث وأكشن، مستمرة.",
+    "chapters_original": 110
+   }
+  },
+  {
+   "id": "dragon-throne",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«عرش التنين» مانهوا صينية من نوع أكشن وخيال ودراما، مستمرة.",
+    "chapters_original": 110
+   }
+  },
+  {
+   "id": "tycoons-goddess-contract-system",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«نظام عقد الإلهة للثري» مانهوا صينية من نوع أكشن وحريم ودراما، مستمرة.",
+    "chapters_original": 106
+   }
+  },
+  {
+   "id": "the-sect-leaders-odd-journey",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«رحلة زعيم الطائفة الغريبة» مانهوا صينية من نوع أكشن وتاريخى ودراما، مستمرة.",
+    "chapters_original": 105
+   }
+  },
+  {
+   "id": "plundering-the-heavens",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«نهب السماوات» مانهوا صينية من نوع اثاره وأكشن وفانتازيا، مستمرة.",
+    "chapters_original": 104
+   }
+  },
+  {
+   "id": "legacy-of-the-nine-suns",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«إرث الشمس التسع» مانهوا صينية من نوع أكشن وخيال ورومانسي، مستمرة.",
+    "chapters_original": 101
+   }
+  },
+  {
+   "id": "starting-as-the-black-dragon-boss-i-am-invincible",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«بدءًا من زعيم التنين الأسود، أنا لا أُقهر! » مانهوا صينية من نوع أكشن ودراما وشونين، مستمرة.",
+    "chapters_original": 100
+   }
+  },
+  {
+   "id": "i-changed-my-life-by-signing-in",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«غيّرت حياتي بتسجيل الحضور» مانهوا صينية من نوع أكشن وحريم ودراما، مستمرة.",
+    "chapters_original": 100
+   }
+  },
+  {
+   "id": "apocalyptic-super-system",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«النظام الخارق للقيامة» مانهوا صينية من نوع أكشن ورعب وفانتازيا، مستمرة.",
+    "chapters_original": 100
+   }
+  },
+  {
+   "id": "dao-of-the-bizarre-immortal",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«طريق الخالد الغريب» مانهوا صينية من نوع اثاره وأكشن وبطل غير اعتيادي، مستمرة.",
+    "chapters_original": 99
+   }
+  },
+  {
+   "id": "stay-awake-all-night",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«ابقَ مستيقظًا طوال الليل» مانهوا صينية من نوع خيال ورومانسي وشوجو، مستمرة.",
+    "chapters_original": 97
+   }
+  },
+  {
+   "id": "supreme-curse-master",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«سيد اللعنات الأعلى» مانهوا صينية من نوع أكشن وقوة خارقة وكوميدى، مستمرة.",
+    "chapters_original": 96
+   }
+  },
+  {
+   "id": "sinister-immortal-path",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«طريق الخلود الشرير» مانهوا صينية من نوع أكشن وشونين وشياطين، مستمرة.",
+    "chapters_original": 95
+   }
+  },
+  {
+   "id": "eternal-god-emperor",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«الإمبراطور الإلهي الخالد» مانهوا صينية من نوع أكشن وتناسخ وفنون قتالية، مستمرة.",
+    "chapters_original": 95
+   }
+  },
+  {
+   "id": "only-for-love",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«من أجل الحب فقط» مانهوا صينية من نوع جوسى ودراما ورومانسي، مستمرة.",
+    "chapters_original": 92
+   }
+  },
+  {
+   "id": "confession",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«اعتراف» مانهوا صينية من نوع رومانسي وويب تون، مستمرة.",
+    "chapters_original": 92
+   }
+  },
+  {
+   "id": "perfect-supreme",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«الأعلى الكامل» مانهوا صينية من نوع أكشن وشونين وفنون قتالية، مستمرة.",
+    "chapters_original": 89
+   }
+  },
+  {
+   "id": "coming-out-of-seclusion-after-a-hundred-thousand-years",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«الخروج من العزلة بعد مئة ألف سنة» مانهوا صينية من نوع اعادة احياء وأكشن وشياطين، مستمرة.",
+    "chapters_original": 89
+   }
+  },
+  {
+   "id": "back-to-spring",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«عودة إلى الربيع» مانهوا صينية من نوع الحياة اليومية ودراما ورومانسي، مستمرة.",
+    "chapters_original": 89
+   }
+  },
+  {
+   "id": "the-drifting-star",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«النجم التائه» مانهوا صينية من نوع الحياة المدرسيه وخيال ورومانسي، مستمرة.",
+    "chapters_original": 88
+   }
+  },
+  {
+   "id": "the-first-sword-of-earth",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«أول سيف على الأرض» مانهوا صينية من نوع اعادة احياء وأكشن وفنون قتالية، مستمرة.",
+    "chapters_original": 87
+   }
+  },
+  {
+   "id": "king-killer-reborn",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«قاتل الملوك يُبعث» مانهوا صينية من نوع أكشن وتاريخى وخيال، مستمرة.",
+    "chapters_original": 86
+   }
+  },
+  {
+   "id": "trouble-with-the-president-return-of-the-princess",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«مشكلة مع الرئيس: عودة الأميرة» مانهوا صينية من نوع دراما ورومانسي وشوجو، مستمرة.",
+    "chapters_original": 85
+   }
+  },
+  {
+   "id": "protect-my-star",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«احمِ نجمي» مانهوا صينية من نوع دراما ورومانسي وكوميدى، مستمرة.",
+    "chapters_original": 80
+   }
+  },
+  {
+   "id": "i-became-the-king-by-scavenging",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«صرت الملك بالتقاط البقايا» مانهوا صينية من نوع اثاره وأكشن وحديث، مستمرة.",
+    "chapters_original": 80
+   }
+  },
+  {
+   "id": "the-strongest-sect-of-all-times",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«أقوى طائفة في كل العصور» مانهوا صينية من نوع أكشن وخيال وفنون الدفاع عن النفس، مستمرة.",
+    "chapters_original": 77
+   }
+  },
+  {
+   "id": "a-billion-stars-cant-amount-to-you",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«مليار نجمة لا تعادل شيئًا أمامك» مانهوا صينية من نوع جوسيه ودراما ورومانسي، مستمرة.",
+    "chapters_original": 74
+   }
+  },
+  {
+   "id": "the-butcher-blade-that-pierces-all-realms",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«نصل الجزار الذي يخترق كل العوالم» مانهوا صينية من نوع أكشن ودراما وفانتازيا، مستمرة.",
+    "chapters_original": 72
+   }
+  },
+  {
+   "id": "second-to-none-adoration",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«عبادة لا مثيل لها» مانهوا صينية من نوع تاريخى وخيال ورومانسي، مستمرة.",
+    "chapters_original": 71
+   }
+  },
+  {
+   "id": "devils-luck",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«حظ الشيطان» مانهوا صينية من نوع دراما ورومانسي وشياطين، مستمرة.",
+    "chapters_original": 70
+   }
+  },
+  {
+   "id": "after-ten-years-of-chopping-wood-immortals-begged-to-become-my-discipl",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«بعد عشر سنين من تقطيع الحطب، توسلت الخالدون لأصبح معلمهم» مانهوا صينية من نوع اعادة احياء وأكشن وحريم، مستمرة.",
+    "chapters_original": 68
+   }
+  },
+  {
+   "id": "worthless-profession-dragon-tamer",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«مهنة بلا قيمة: مروّض التنانين» مانهوا صينية من نوع أكشن وخارق للطبيعه ومغامرة، مستمرة.",
+    "chapters_original": 66
+   }
+  },
+  {
+   "id": "from-six-to-sovereignty-the-girl-who-ruled",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«من السادسة إلى السيادة: الفتاة التي حكمت» مانهوا صينية من نوع تاريخى ودراما وسحر، مستمرة.",
+    "chapters_original": 65
+   }
+  },
+  {
+   "id": "brothers-sick-love",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«حب الأخ المريض» مانهوا صينية من نوع تجسيد ورومانسي وشوجو، مستمرة.",
+    "chapters_original": 64
+   }
+  },
+  {
+   "id": "building-the-strongest-shaolin-temple-in-another-world",
+   "section": "chinese_manhua",
+   "after": {
+    "description_arabic": "«بناء أقوى معبد شاولين في عالم آخر» مانهوا صينية من نوع اثاره وأكشن وتاريخى، مستمرة.",
+    "chapters_original": 62
+   }
+  },
+  {
+   "id": "chi-no-wadachi",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«أثر الدم» مانجا يابانية من نوع دراما وسينين وشريحة من الحياة، مستمرة.",
+    "chapters_original": 150
+   }
+  },
+  {
+   "id": "ron-kamonohashi-deranged-detective",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«رون كامونوهاشي: المحقق المجنون» مانجا يابانية من نوع أكشن وشونين وغموض، مستمرة.",
+    "chapters_original": 143
+   }
+  },
+  {
+   "id": "tensei-shitara-slime-datta-ken",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«عندما تجسدت صرت سلايم» مانجا يابانية من نوع أكشن وخيال ودراما، مستمرة.",
+    "chapters_original": 133
+   }
+  },
+  {
+   "id": "kimi-wa-houkago-insomnia",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«أرق ما بعد المدرسة» مانجا يابانية من نوع الحياة المدرسيه ورومانسي وسينين، مستمرة.",
+    "chapters_original": 122
+   }
+  },
+  {
+   "id": "jibaku-shounen-hanako-kun",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«هاناكو-كن الشبح» مانجا يابانية من نوع حياة مدرسية ودراما ورومانسي، مستمرة.",
+    "chapters_original": 116
+   }
+  },
+  {
+   "id": "sukinako-ga-megane-wo-wasureta",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«سوكينا نسيت نظارتها» مانجا يابانية من نوع حياة مدرسية وحياة يومية ورومانسي، مستمرة.",
+    "chapters_original": 106
+   }
+  },
+  {
+   "id": "ranma-1-2",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«رانما نصف» مانجا يابانية من نوع أكشن والحياة المدرسيه وحريم، مستمرة.",
+    "chapters_original": 106
+   }
+  },
+  {
+   "id": "kimi-wa-yotsuba-no-clover",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«أنت برسيم يوتسوبا» مانجا يابانية من نوع دراما وسينين وغموض، مستمرة.",
+    "chapters_original": 106
+   }
+  },
+  {
+   "id": "basara",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«باسارا» مانجا يابانية من نوع أكشن وخيال ودراما، مستمرة.",
+    "chapters_original": 105
+   }
+  },
+  {
+   "id": "oushitsu-kyoushi-haine",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«المعلم الملكي هاينه» مانجا يابانية من نوع تاريخى وحياة يومية ودموى، مستمرة.",
+    "chapters_original": 103
+   }
+  },
+  {
+   "id": "ashita-no-joe",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«جو الغد» مانجا يابانية من نوع أكشن ودراما ورياضه، مستمرة.",
+    "chapters_original": 99
+   }
+  },
+  {
+   "id": "07-ghost",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«07-شبح» مانجا يابانية من نوع أكشن وتراجيدي وجوسيه، مستمرة.",
+    "chapters_original": 99
+   }
+  },
+  {
+   "id": "monkey-peak",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«قمة القرد» مانجا يابانية من نوع أكشن وراشد ورعب، مستمرة.",
+    "chapters_original": 95
+   }
+  },
+  {
+   "id": "jojo-no-kimyou-na-bouken-part-7-steel-ball-run",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«مغامرة جوجو الغريبة الجزء 7: سباق الكرة الفولاذية» مانجا يابانية من نوع أكشن وتاريخى وشونين، مستمرة.",
+    "chapters_original": 94
+   }
+  },
+  {
+   "id": "the-killer-inside",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«القاتل في الداخل» مانجا يابانية من نوع بالغ ودراما وراشد، مستمرة.",
+    "chapters_original": 92
+   }
+  },
+  {
+   "id": "kanojo-mo-kanojo",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«صديقتها أيضًا صديقتي» مانجا يابانية من نوع الحياة المدرسيه والعاب فيديو وحريم، مستمرة.",
+    "chapters_original": 92
+   }
+  },
+  {
+   "id": "my-deepest-secret",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«أعمق سر لي» مانجا يابانية من نوع نفسى، مستمرة.",
+    "chapters_original": 91
+   }
+  },
+  {
+   "id": "eyeshield-21",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«إي شيلد 21» مانجا يابانية من نوع دراما ورياضه وشونين، مستمرة.",
+    "chapters_original": 87
+   }
+  },
+  {
+   "id": "hitomi-chan-wa-hitomishiri",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«هيتومي-تشان خجولة» مانجا يابانية من نوع حياة مدرسية وحياة يومية وكوميدى، مستمرة.",
+    "chapters_original": 86
+   }
+  },
+  {
+   "id": "kaichou-wa-maid-sama",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«رئيسة المجلس خادمة! » مانجا يابانية من نوع الحياة المدرسيه ودراما ورومانسي، مستمرة.",
+    "chapters_original": 85
+   }
+  },
+  {
+   "id": "the-reversal-of-my-life-as-a-side-character",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«انقلاب حياتي كشخصية ثانوية» مانجا يابانية من نوع أكشن وخارق للطبيعه ودراما، مستمرة.",
+    "chapters_original": 83
+   }
+  },
+  {
+   "id": "akumetsu",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«أكوميتسو» مانجا يابانية من نوع أكشن ودراما وراشد، مستمرة.",
+    "chapters_original": 83
+   }
+  },
+  {
+   "id": "ijimeru-yabai-yatsu",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«الفتى الذي يتنمر خطير» مانجا يابانية من نوع حياة مدرسية وشونين وعنف، مستمرة.",
+    "chapters_original": 82
+   }
+  },
+  {
+   "id": "grand-blue",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«الأزرق الكبير» مانجا يابانية من نوع الحياة المدرسيه وحياة مدرسية وحياة يومية، مستمرة.",
+    "chapters_original": 82
+   }
+  },
+  {
+   "id": "death-penalty",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«حكم الإعدام» مانجا يابانية من نوع أكشن ودراما وشونين، مستمرة.",
+    "chapters_original": 82
+   }
+  },
+  {
+   "id": "liar-satsuki-can-see-death",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«الكاذبة ساتسوكي ترى الموت» مانجا يابانية من نوع تحقيق وحياة مدرسية ودموى، مستمرة.",
+    "chapters_original": 81
+   }
+  },
+  {
+   "id": "lord-of-goblins",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«سيد العفاريت» مانجا يابانية من نوع أكشن وايسكاى وخيال، مستمرة.",
+    "chapters_original": 80
+   }
+  },
+  {
+   "id": "hirunaka-no-ryuusei",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«شهاب النهار» مانجا يابانية من نوع الحياة المدرسيه ورومانسي وشوجو، مستمرة.",
+    "chapters_original": 78
+   }
+  },
+  {
+   "id": "freaking-romance",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«رومانسية لعينة» مانجا يابانية من نوع جوسيه وخيال ورومانسي، مستمرة.",
+    "chapters_original": 78
+   }
+  },
+  {
+   "id": "billy-bat",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«بيلي بات» مانجا يابانية من نوع تاريخى ودراما وسينين، مستمرة.",
+    "chapters_original": 78
+   }
+  },
+  {
+   "id": "arte",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«أرتي» مانجا يابانية من نوع تاريخى ودراما ورومانسي، مستمرة.",
+    "chapters_original": 78
+   }
+  },
+  {
+   "id": "the-fragrant-flower-blooms-with-dignity",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«الزهرة العطرة تزهر بكرامة» مانجا يابانية من نوع الحياة المدرسيه والحياة اليومية ودراما، مستمرة.",
+    "chapters_original": 77
+   }
+  },
+  {
+   "id": "kurosaki-kun-no-iinari-ni-nante-naranai",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«لن أستسلم لكوروساكي» مانجا يابانية من نوع الحياة المدرسيه وحياة يومية ودراما، مستمرة.",
+    "chapters_original": 77
+   }
+  },
+  {
+   "id": "honey-lemon-soda",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«صودا الليمون بالعسل» مانجا يابانية من نوع حياة مدرسية ودراما ورومانسي، مستمرة.",
+    "chapters_original": 77
+   }
+  },
+  {
+   "id": "spiral-suiri-no-kizuna",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«الحلزون: رباط الاستدلال» مانجا يابانية من نوع أكشن والحياة المدرسيه وتراجيدي، مستمرة.",
+    "chapters_original": 76
+   }
+  },
+  {
+   "id": "hoshi-furu-oukoku-no-nina",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«نينا ومملكة النجوم المتساقطة» مانجا يابانية من نوع جوسيه وخيال ودراما، مستمرة.",
+    "chapters_original": 76
+   }
+  },
+  {
+   "id": "bungou-stray-dogs-wan",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«كلاب الأدباء الضالة وان! » مانجا يابانية من نوع حياة يومية وشونين وقوة خارقة، مستمرة.",
+    "chapters_original": 76
+   }
+  },
+  {
+   "id": "veil",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«حجاب» مانجا يابانية من نوع تاريخى وحياة يومية ودراما، مستمرة.",
+    "chapters_original": 75
+   }
+  },
+  {
+   "id": "tsuki-ga-michibiku-isekai-douchuu",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«الرحلة إلى العالم الآخر برعاية القمر» مانجا يابانية من نوع أكشن وخيال ودراما، مستمرة.",
+    "chapters_original": 74
+   }
+  },
+  {
+   "id": "my-new-wife-is-forcing-herself-to-smile",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«زوجتي الجديدة تجبر نفسها على الابتسام» مانجا يابانية من نوع تاريخى ورومانسي وساموري، مستمرة.",
+    "chapters_original": 74
+   }
+  },
+  {
+   "id": "amagami-san-chi-no-enmusubi",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«رباط الحب في عائلة أماغامي» مانجا يابانية من نوع ايتشى وحريم وخارق للطبيعه، مستمرة.",
+    "chapters_original": 74
+   }
+  },
+  {
+   "id": "boruto-naruto-next-generations",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«بوروتو: الجيل التالي من ناروتو» مانجا يابانية من نوع أكشن وخيال وخيال علمى، مستمرة.",
+    "chapters_original": 70
+   }
+  },
+  {
+   "id": "tengoku-daimakyou",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«المتاهة السماوية» مانجا يابانية من نوع اثاره ودراما وسينين، مستمرة.",
+    "chapters_original": 70
+   }
+  },
+  {
+   "id": "nine-peaks",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«القمم التسع» مانجا يابانية من نوع أكشن والحياة المدرسيه وجانحون، مستمرة.",
+    "chapters_original": 68
+   }
+  },
+  {
+   "id": "hells-paradise-jigokuraku",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«جنة الجحيم» مانجا يابانية من نوع أكشن وتاريخى ودراما، مستمرة.",
+    "chapters_original": 68
+   }
+  },
+  {
+   "id": "hachimitsu-to-clover",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«العسل والبرسيم» مانجا يابانية من نوع الحياة المدرسيه والحياة اليومية وجوسيه، مستمرة.",
+    "chapters_original": 68
+   }
+  },
+  {
+   "id": "namida-ame-to-serenade",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«مطر الدموع وسيرينادة» مانجا يابانية من نوع تاريخى وجوسيه ودراما، مستمرة.",
+    "chapters_original": 67
+   }
+  },
+  {
+   "id": "the-reincarnation-of-the-forbidden-archmage",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«تجسد الساحر الأعظم المحرم» مانجا يابانية من نوع أكشن وزمنكاني وشونين، مستمرة.",
+    "chapters_original": 66
+   }
+  },
+  {
+   "id": "savior-of-divine-blood",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«منقذ الدم الإلهي» مانجا يابانية من نوع أكشن ودراما وشونين، مستمرة.",
+    "chapters_original": 64
+   }
+  },
+  {
+   "id": "reincarnated-as-a-son-of-an-aristocrat",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«تجسدت ابنًا لأرستقراطي» مانجا يابانية من نوع أكشن ودراما وشونين، مستمرة.",
+    "chapters_original": 64
+   }
+  },
+  {
+   "id": "hananoi-kun-to-koi-no-yamai",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«هانانوي ومرض الحب» مانجا يابانية من نوع الحياة المدرسيه ودراما ورومانسي، مستمرة.",
+    "chapters_original": 64
+   }
+  },
+  {
+   "id": "doraemon",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«دوريمون» مانجا يابانية من نوع الحياة المدرسيه والحياة اليومية وخيال، مستمرة.",
+    "chapters_original": 64
+   }
+  },
+  {
+   "id": "shaman",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«الشامان» مانجا يابانية من نوع أكشن وخيال ورومانسي، مستمرة.",
+    "chapters_original": 63
+   }
+  },
+  {
+   "id": "wotaku-ni-koi-wa-muzukashii",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«الحب صعب على المهووسين» مانجا يابانية من نوع جوسيه وحياة يومية ورومانسي، مستمرة.",
+    "chapters_original": 62
+   }
+  },
+  {
+   "id": "vanitas-no-carte",
+   "section": "comics",
+   "after": {
+    "description_arabic": "«مذكرة فانيتاس» مانجا يابانية من نوع خارق للطبيعه وخيال وغموض، مستمرة.",
+    "chapters_original": 62
+   }
+  }
+ ],
+ "left_out": [],
+ "declared_map": {
+  "red-storm": 482,
+  "survival-story-of-a-sword-king-in-a-fantasy-world": 311,
+  "volcanic-age": 298,
+  "peerless-dad": 286,
+  "the-long-way-of-the-warrior": 273,
+  "memoir-of-the-king-of-war": 255,
+  "the-superhuman-era": 253,
+  "the-max-leveled-hero-will-return": 253,
+  "pick-me-up-infinite-gacha": 235,
+  "arcane-sniper": 219,
+  "rankers-return-remake": 216,
+  "reincarnation-of-the-murim-clans-former-ranker": 198,
+  "auto-hunting-with-my-clones": 176,
+  "miss-not-so-sidekick": 171,
+  "worlds-greatest-senior-disciple": 167,
+  "the-twin-siblings-new-life": 156,
+  "reaper-of-the-drifting-moon": 145,
+  "ill-resign-and-have-a-fresh-start-in-this-world": 144,
+  "how-to-survive-as-the-devils-child": 143,
+  "my-butler-not-lover": 140,
+  "be-the-actor": 140,
+  "life-of-a-magic-academy-mage": 133,
+  "revelation-of-youth": 131,
+  "little-rabbit-and-the-big-bad-leopard": 131,
+  "black-killer-whale-baby": 131,
+  "the-heiresss-double-life": 130,
+  "i-was-just-an-ordinary-lady": 129,
+  "i-failed-to-abandon-the-villain": 127,
+  "i-became-the-despised-granddaughter-of-the-powerful-martial-arts-famil": 127,
+  "honey-im-going-on-a-strike": 126,
+  "please-throw-me-away": 125,
+  "weak-teacher": 124,
+  "my-sister-picked-up-the-male-lead": 122,
+  "lets-go-to-work-tomorrow": 122,
+  "i-was-reincarnated-as-a-baby-fox-god": 122,
+  "i-used-to-be-a-boss": 122,
+  "the-villainess-reverses-the-hourglass": 121,
+  "princess-who-hides-her-fandom": 121,
+  "ill-raise-you-well-in-this-life-your-majesty": 120,
+  "the-returners-road-to-retirement": 117,
+  "the-duchess-secret-dressing-room": 115,
+  "the-book-eating-magician": 114,
+  "matchmaking-baby-sister": 113,
+  "i-become-a-fool-when-it-comes-to-my-daughter": 112,
+  "like-a-chilling-flame": 111,
+  "how-to-stop-the-tyrants-blackening": 110,
+  "high-society": 109,
+  "the-heavenly-demon-wants-a-quiet-life": 107,
+  "guard-pass": 107,
+  "surviving-as-an-illegitimate-princess": 106,
+  "i-raised-my-childhood-friend-as-a-tyrant": 106,
+  "i-only-came-to-find-my-dad": 106,
+  "to-those-who-long-for-my-destruction": 105,
+  "royal-marriage": 105,
+  "glass-wall": 103,
+  "yeon-lok-heun": 102,
+  "the-male-leads-were-stolen-by-the-extra": 102,
+  "genius-grandson-of-the-loan-shark-king": 101,
+  "the-male-leads-nephew-loves-me-so-much-2": 100,
+  "i-failed-to-divorce-my-husband": 100,
+  "my-daddy-hides-his-power": 95,
+  "what-a-bountiful-harvest-demon-lord": 93,
+  "the-tyrants-comfort-doll": 93,
+  "the-team-leader-is-tired-of-newlyweds": 91,
+  "mystical": 91,
+  "i-will-become-a-poison-detector-in-the-dark-world": 91,
+  "emperor-of-solo-play": 91,
+  "a-beloved-existence": 91,
+  "the-necromancer-familys-young-heir": 89,
+  "the-jinxs-lover": 88,
+  "i-became-the-stepmother-of-an-irrevocable-dark-family": 86,
+  "hey-little-duke-only-trust-your-sister": 86,
+  "moon-shadow-sword-emperor": 85,
+  "everything-is-under-the-babys-feet": 85,
+  "dont-worry-we-both-agreed-to-this-fraudulent-marriage": 84,
+  "the-pale-horse": 83,
+  "the-illegitimate-who-devours-weapons": 83,
+  "one-step-closer-to-the-demon-king": 83,
+  "i-was-the-real-owner-of-elheim": 83,
+  "the-snow-leopard-baby-of-the-black-leopard-family": 82,
+  "my-childhood-friend-became-an-obsessive-male-lead": 81,
+  "silver-demon-king": 80,
+  "auto-hunting-with-clones": 80,
+  "youngest-son-of-the-namgung-clan": 79,
+  "second-life-of-a-trash-princess": 79,
+  "heavenly-demon-tavern": 79,
+  "couple-breaker": 79,
+  "anz": 79,
+  "the-male-leads-boyfriend-is-obsessed-with-me": 77,
+  "dear-anonymous-sponsor": 77,
+  "the-terminally-ill-young-master-of-the-baek-clan": 76,
+  "taming-a-munchkin": 76,
+  "potion-witch": 76,
+  "i-raised-him-modestly-but-he-came-back-obsessed-with-me": 76,
+  "fake-alliance": 76,
+  "my-sweet-enemy-thy-name-is-husband": 75,
+  "elegant-aubrey": 74,
+  "say-ah-the-golden-spoon-is-entering": 72,
+  "reincarnation-of-the-veteran-soldier": 72,
+  "manual-for-using-fierce-beast": 72,
+  "the-male-lead-is-in-charge-of-the-successor": 71,
+  "tower-of-god-urek-mazino": 70,
+  "the-duke-picked-up-something-in-the-forest": 70,
+  "princess-shu": 70,
+  "i-became-the-wife-of-a-tragedys-main-lead": 70,
+  "even-if-the-villains-daughter-regresses": 69,
+  "concubine-scandal": 69,
+  "dukedoms-legendary-prodigy": 68,
+  "the-dukes-teddy-bear": 66,
+  "divorce-strategy": 66,
+  "william-in-the-closet": 65,
+  "im-the-dying-emperors-doctor": 65,
+  "emilones-temptation-labyrinth": 65,
+  "a-blank-slate-regression-for-the-idol-that-lost-his-original-mindset": 65,
+  "i-lost-the-leash-of-the-yandere-male-lead": 64,
+  "i-ended-up-raising-the-children-of-the-female-lead-and-the-male-lead": 64,
+  "ebony": 64,
+  "get-out-of-my-way-i-will-decide-the-ending": 63,
+  "yu-ling-shi": 923,
+  "strongest-anti-m-e-t-a": 633,
+  "martial-inverse": 550,
+  "tong-ling-fei": 381,
+  "logging-10-000-years-into-the-future": 376,
+  "i-am-carrying-gold-from-the-post-apocalyptic-world": 371,
+  "iron-ladies": 290,
+  "cultivator-against-hero-society": 281,
+  "i-determine-my-own-destiny": 247,
+  "wu-dong-qian-kun": 231,
+  "metropolitan-system": 223,
+  "this-villain-has-some-conscience-but-not-much": 218,
+  "my-disciples-are-super-gods": 218,
+  "its-too-hard-to-chase-the-tsundere-prince": 212,
+  "the-strongest-body-refiner-in-history": 205,
+  "formless-form": 204,
+  "super-god-system": 202,
+  "ultimate-soldier": 200,
+  "stockpiling-ten-thousand-tons-of-pork-during-the-apocalypse": 192,
+  "im-really-not-the-demon-gods-lackey": 192,
+  "my-female-apprentices-are-all-big-shots-from-the-future": 188,
+  "fusion-fantasy-i-can-infinite-epiphany": 188,
+  "different-kings": 186,
+  "records-of-the-mystic-gardens": 185,
+  "the-strong-man-from-the-mental-hospital": 181,
+  "young-master-please-dont-show-off": 180,
+  "start-by-signing-in-and-obtaining-the-ancient-divine-body": 179,
+  "global-horror-start-with-trillions-of-coins": 177,
+  "my-cute-baby-is-a-wingman": 167,
+  "apocalyptic-thief": 163,
+  "i-eat-soft-rice-in-another-world": 160,
+  "meng-shi-zai-shang": 159,
+  "rogue-of-doom": 158,
+  "the-peerless-concubine": 154,
+  "tall-girls-can-fall-in-love-too": 152,
+  "ta-sui-xian-he": 151,
+  "rebirth-of-god-level-prodigal-system": 150,
+  "if-i-dont-die-soon-ill-really-become-invincible": 150,
+  "tang-yin-zai-yi-jie": 149,
+  "i-can-see-the-success-rate": 147,
+  "satans-bride": 144,
+  "above-the-dome": 139,
+  "i-can-have-infinite-epiphanies": 132,
+  "first-frost": 129,
+  "i-can-change-the-timeline-of-everything": 128,
+  "my-senior-brother-is-too-steady": 126,
+  "the-villainesss-survival-plan": 123,
+  "maxed-strength-stats-necromancer": 122,
+  "as-i-become-stronger-when-i-meet-a-strong-opponent-my-cultivation-has-": 116,
+  "overly-ferocious-of-being-cautious": 114,
+  "my-passive-skills-are-invincible": 113,
+  "global-beast-tamer-i-can-see-the-path-of-evolution": 113,
+  "serpent-ancestor": 110,
+  "dragon-throne": 110,
+  "tycoons-goddess-contract-system": 106,
+  "the-sect-leaders-odd-journey": 105,
+  "plundering-the-heavens": 104,
+  "legacy-of-the-nine-suns": 101,
+  "starting-as-the-black-dragon-boss-i-am-invincible": 100,
+  "i-changed-my-life-by-signing-in": 100,
+  "apocalyptic-super-system": 100,
+  "dao-of-the-bizarre-immortal": 99,
+  "stay-awake-all-night": 97,
+  "supreme-curse-master": 96,
+  "sinister-immortal-path": 95,
+  "eternal-god-emperor": 95,
+  "only-for-love": 92,
+  "confession": 92,
+  "perfect-supreme": 89,
+  "coming-out-of-seclusion-after-a-hundred-thousand-years": 89,
+  "back-to-spring": 89,
+  "the-drifting-star": 88,
+  "the-first-sword-of-earth": 87,
+  "king-killer-reborn": 86,
+  "trouble-with-the-president-return-of-the-princess": 85,
+  "protect-my-star": 80,
+  "i-became-the-king-by-scavenging": 80,
+  "the-strongest-sect-of-all-times": 77,
+  "a-billion-stars-cant-amount-to-you": 74,
+  "the-butcher-blade-that-pierces-all-realms": 72,
+  "second-to-none-adoration": 71,
+  "devils-luck": 70,
+  "after-ten-years-of-chopping-wood-immortals-begged-to-become-my-discipl": 68,
+  "worthless-profession-dragon-tamer": 66,
+  "from-six-to-sovereignty-the-girl-who-ruled": 65,
+  "brothers-sick-love": 64,
+  "building-the-strongest-shaolin-temple-in-another-world": 62,
+  "chi-no-wadachi": 150,
+  "ron-kamonohashi-deranged-detective": 143,
+  "tensei-shitara-slime-datta-ken": 133,
+  "kimi-wa-houkago-insomnia": 122,
+  "jibaku-shounen-hanako-kun": 116,
+  "sukinako-ga-megane-wo-wasureta": 106,
+  "ranma-1-2": 106,
+  "kimi-wa-yotsuba-no-clover": 106,
+  "basara": 105,
+  "oushitsu-kyoushi-haine": 103,
+  "ashita-no-joe": 99,
+  "07-ghost": 99,
+  "monkey-peak": 95,
+  "jojo-no-kimyou-na-bouken-part-7-steel-ball-run": 94,
+  "the-killer-inside": 92,
+  "kanojo-mo-kanojo": 92,
+  "my-deepest-secret": 91,
+  "eyeshield-21": 87,
+  "hitomi-chan-wa-hitomishiri": 86,
+  "kaichou-wa-maid-sama": 85,
+  "the-reversal-of-my-life-as-a-side-character": 83,
+  "akumetsu": 83,
+  "ijimeru-yabai-yatsu": 82,
+  "grand-blue": 82,
+  "death-penalty": 82,
+  "liar-satsuki-can-see-death": 81,
+  "lord-of-goblins": 80,
+  "hirunaka-no-ryuusei": 78,
+  "freaking-romance": 78,
+  "billy-bat": 78,
+  "arte": 78,
+  "the-fragrant-flower-blooms-with-dignity": 77,
+  "kurosaki-kun-no-iinari-ni-nante-naranai": 77,
+  "honey-lemon-soda": 77,
+  "spiral-suiri-no-kizuna": 76,
+  "hoshi-furu-oukoku-no-nina": 76,
+  "bungou-stray-dogs-wan": 76,
+  "veil": 75,
+  "tsuki-ga-michibiku-isekai-douchuu": 74,
+  "my-new-wife-is-forcing-herself-to-smile": 74,
+  "amagami-san-chi-no-enmusubi": 74,
+  "boruto-naruto-next-generations": 70,
+  "tengoku-daimakyou": 70,
+  "nine-peaks": 68,
+  "hells-paradise-jigokuraku": 68,
+  "hachimitsu-to-clover": 68,
+  "namida-ame-to-serenade": 67,
+  "the-reincarnation-of-the-forbidden-archmage": 66,
+  "savior-of-divine-blood": 64,
+  "reincarnated-as-a-son-of-an-aristocrat": 64,
+  "hananoi-kun-to-koi-no-yamai": 64,
+  "doraemon": 64,
+  "shaman": 63,
+  "wotaku-ni-koi-wa-muzukashii": 62,
+  "vanitas-no-carte": 62
+ },
+ "before_after_sample": [
+  {
+   "id": "red-storm",
+   "before": "«العاصفة الحمراء» مانهوا كورية من نوع اثاره وأكشن وفنون قتالية، مستمرة، 482 فصلًا.",
+   "after": "«العاصفة الحمراء» مانهوا كورية من نوع اثاره وأكشن وفنون قتالية، مستمرة.",
+   "count": 482
+  },
+  {
+   "id": "survival-story-of-a-sword-king-in-a-fantasy-world",
+   "before": "«قصة بقاء ملك السيف في عالم خيالي» مانهوا كورية من نوع اثاره وأكشن وكوميدى، مستمرة، 311 فصلًا.",
+   "after": "«قصة بقاء ملك السيف في عالم خيالي» مانهوا كورية من نوع اثاره وأكشن وكوميدى، مستمرة.",
+   "count": 311
+  },
+  {
+   "id": "volcanic-age",
+   "before": "«العصر البركاني» مانهوا كورية من نوع أكشن وخيال ورومانسي، مستمرة، 298 فصلًا.",
+   "after": "«العصر البركاني» مانهوا كورية من نوع أكشن وخيال ورومانسي، مستمرة.",
+   "count": 298
+  },
+  {
+   "id": "peerless-dad",
+   "before": "«أب لا مثيل له» مانهوا كورية من نوع أكشن وحياة يومية وفنون قتالية، مستمرة، 286 فصلًا.",
+   "after": "«أب لا مثيل له» مانهوا كورية من نوع أكشن وحياة يومية وفنون قتالية، مستمرة.",
+   "count": 286
+  }
+ ]
+}
