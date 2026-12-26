@@ -1,0 +1,63 @@
+name: Static work pages
+
+# Every work with chapters gets a real page at /manga/<slug>/ that answers 200
+# with its title and chapter list already in the HTML. The client router covers
+# a visitor either way; this is for search engines and for anything that checks
+# a link's status before following it.
+#
+# It runs on a schedule rather than on every push: one run rewrites thousands of
+# files, and that commit should be a single, predictable event. It touches the
+# manga/ tree only - never library, chapters, assets, index.html or version.json.
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: seo-pages
+  cancel-in-progress: false
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build the work pages
+        env:
+          SEO_PUBLIC: .
+          SEO_SHARDS: catalog
+        run: node scripts/build-seo.mjs
+
+      - name: Publish only the work pages
+        run: |
+          set -e
+          git config user.name "kira-seo-bot"
+          git config user.email "seo@kiraorganization.invalid"
+          # The generator writes into dist/. Only manga/ and sitemap.xml are
+          # carried across; everything else in dist stays where it is.
+          rm -rf manga
+          mkdir -p manga
+          if [ -d dist/manga ]; then cp -R dist/manga/. manga/; fi
+          if [ -f dist/sitemap.xml ]; then cp dist/sitemap.xml sitemap.xml; fi
+          git add manga sitemap.xml
+          if git diff --cached --quiet; then
+            echo "nothing changed"
+            exit 0
+          fi
+          git commit -m "Static work pages: $(find manga -name index.html | wc -l) addresses"
+          for attempt in 1 2 3; do
+            if git push; then exit 0; fi
+            sleep $((attempt * 10))
+            git pull --rebase --autostash || true
+          done
+          echo "push failed after 3 attempts" >&2
+          exit 1
