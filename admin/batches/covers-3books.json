@@ -1,0 +1,25 @@
+{
+ "commands": [
+  {
+   "command": "work.cover",
+   "payload": {
+    "id": "a-study-in-scarlet",
+    "cover_url": "https://manflah-covers.pages.dev/covers/thumb/a-study-in-scarlet.webp"
+   }
+  },
+  {
+   "command": "work.cover",
+   "payload": {
+    "id": "boyhood",
+    "cover_url": "https://manflah-covers.pages.dev/covers/thumb/boyhood.webp"
+   }
+  },
+  {
+   "command": "work.cover",
+   "payload": {
+    "id": "where-angels-fear-to-tread",
+    "cover_url": "https://manflah-covers.pages.dev/covers/thumb/where-angels-fear-to-tread.webp"
+   }
+  }
+ ]
+}
