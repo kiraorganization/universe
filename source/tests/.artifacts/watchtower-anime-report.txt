@@ -1,7 +1,0 @@
-PASS AniList search returns anime from the live API 
-PASS The anime is tracked after adding it 
-PASS A check detects new episodes and offers to add them 3 new
-PASS Publishing puts the episode into the library work 
-PASS The work created by Watchtower appears in the manga library 
-PASS The work page lists the published chapter 
-PASS No uncaught page errors in the Watchtower anime cycle 

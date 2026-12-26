@@ -1,4 +1,0 @@
-PASS A real mp4 plays in the anime player 10s
-PASS Playback position advances 5.5s
-PASS Watch position is restored after reload 5.0s
-PASS No uncaught page errors in the video flow 

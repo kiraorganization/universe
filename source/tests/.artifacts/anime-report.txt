@@ -1,7 +1,0 @@
-PASS An anime work is added to the anime library 
-PASS Anime detail opens with its own screen 
-PASS Episodes are added and listed in order 2 rows
-PASS Watched state survives a reload أنمي اختبار2 حلقة · 1 متفرجبتتفرجأضف حلقةالمواسمأضف موسمبدون
-PASS A note is saved on the anime work 
-PASS Rating control is present 
-PASS No uncaught page errors on the anime screen 
