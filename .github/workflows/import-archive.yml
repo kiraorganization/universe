@@ -1,0 +1,42 @@
+name: Admin — import archive
+on:
+  workflow_dispatch:
+    inputs:
+      archive_url:
+        description: "https URL of a .tgz or .tar.gz"
+        required: true
+      target_dir:
+        description: "repo path, novels/<id> or text/<id>"
+        required: true
+      strip_prefix:
+        description: "top-level folder inside the archive to strip"
+        required: false
+      allow_replace:
+        description: "replace files that already exist with different content (true/false)"
+        required: false
+        default: "false"
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Import archive
+        env:
+          ARCHIVE_URL: ${{ inputs.archive_url }}
+          TARGET_DIR: ${{ inputs.target_dir }}
+          STRIP_PREFIX: ${{ inputs.strip_prefix }}
+          ALLOW_REPLACE: ${{ inputs.allow_replace }}
+        run: node scripts/admin/import-archive.mjs
+      - name: Commit
+        run: |
+          git config user.name "kira-universe-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "import-archive: ${{ inputs.target_dir }}"
+          git push origin HEAD:main
