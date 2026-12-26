@@ -46,6 +46,7 @@ jobs:
           cat /tmp/batches.txt
           if [ ! -s /tmp/batches.txt ]; then
             echo "this push carried no batch file; nothing to apply"
+            : > /tmp/nothing-to-apply
             exit 0
           fi
           node -e '
@@ -68,6 +69,10 @@ jobs:
         continue-on-error: true
         run: |
           set -e
+          if [ -f /tmp/nothing-to-apply ]; then
+            echo "no batch in this push; the apply step has nothing to do"
+            exit 0
+          fi
           if [ -s /tmp/batches.txt ]; then
             while IFS= read -r file; do
               [ -n "$file" ] || continue
@@ -110,6 +115,10 @@ jobs:
         run: |
           node -e '
           const fs = require("fs");
+          if (fs.existsSync("/tmp/nothing-to-apply")) {
+            console.log("no batch in this push; nothing to apply, so nothing to report");
+            process.exit(0);
+          }
           const path = "/tmp/apply-batch-result.json";
           if (!fs.existsSync(path)) {
             console.error("no apply result was written: the apply step never ran");
