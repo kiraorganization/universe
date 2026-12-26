@@ -1,10 +1,19 @@
 name: Admin — apply hosted patch
+# A batch is applied by existing, not by someone remembering to press a button.
+# Manual dispatch is still here as a fallback, but it is no longer the way work
+# arrives: three dispatches were lost in one afternoon, one of them because an
+# empty field silently ran something else. Committing admin/batches/<name>.json
+# now applies it, and a push that is not a batch shape is refused before a single
+# command runs.
 on:
   workflow_dispatch:
     inputs:
       patch_url:
         description: "https URL of a command JSON (see admin/README.md)"
         required: true
+  push:
+    paths:
+      - 'admin/batches/**.json'
 permissions:
   contents: write
 concurrency:
@@ -16,16 +25,58 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The batches that arrived are the difference between the pushed commit
+          # and the one before it, so the job needs both.
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: 20
       - name: Fetch the patch
+        if: github.event_name == 'workflow_dispatch'
         env:
           PATCH_URL: ${{ inputs.patch_url }}
         run: node scripts/admin/fetch-command.mjs
+
+      - name: Take the batches that were just committed
+        if: github.event_name == 'push'
+        run: |
+          set -e
+          git diff --name-only --diff-filter=AM HEAD^ HEAD -- 'admin/batches/*.json' > /tmp/batches.txt
+          cat /tmp/batches.txt
+          if [ ! -s /tmp/batches.txt ]; then
+            echo "this push carried no batch file; nothing to apply"
+            exit 0
+          fi
+          node -e '
+          const fs = require("fs");
+          const files = fs.readFileSync("/tmp/batches.txt", "utf8").split("\n").map((s) => s.trim()).filter(Boolean);
+          for (const file of files) {
+            const doc = JSON.parse(fs.readFileSync(file, "utf8"));
+            const list = Array.isArray(doc) ? doc : Array.isArray(doc.commands) ? doc.commands : [doc];
+            if (!list.length) { console.error("refusing " + file + ": an empty batch"); process.exit(1); }
+            for (const [i, item] of list.entries()) {
+              if (!item || typeof item !== "object" || Array.isArray(item) || !String(item.command || "")) {
+                console.error("refusing " + file + ": commands[" + i + "] is not a command");
+                process.exit(1);
+              }
+            }
+            console.log(file + ": " + list.length + " command(s)");
+          }
+          '
       - name: Apply it
         continue-on-error: true
-        run: node scripts/admin/apply-batch.mjs --file /tmp/admin-command.json --write
+        run: |
+          set -e
+          if [ -s /tmp/batches.txt ]; then
+            while IFS= read -r file; do
+              [ -n "$file" ] || continue
+              echo "applying $file"
+              node scripts/admin/apply-batch.mjs --file "$file" --write || echo "apply-batch reported failures for $file"
+            done < /tmp/batches.txt
+          else
+            node scripts/admin/apply-batch.mjs --file /tmp/admin-command.json --write || echo "apply-batch reported failures"
+          fi
       - name: Guard — refuse a commit that loses data
         run: node scripts/admin/guard-library.mjs
       - name: Commit
@@ -36,7 +87,11 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
-          git commit -m "admin: apply hosted patch"
+          if [ -s /tmp/batches.txt ]; then
+            git commit -m "admin: apply batch $(tr '\n' ' ' < /tmp/batches.txt)"
+          else
+            git commit -m "admin: apply hosted patch"
+          fi
           # Another job can commit while this one runs - the harvest does it all
           # day. A bare push loses that race and throws the patch away, which is
           # what happened to run #47, so the push rebases and retries instead.
