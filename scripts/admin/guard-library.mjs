@@ -104,7 +104,14 @@ function excusedCounts() {
     if (!node || typeof node !== 'object') return;
     if (Array.isArray(node)) return node.forEach(walk);
     const payload = node.payload || node.data || {};
+    const name = String(node.command || node.cmd || '');
     if (payload.count_verified === true && payload.id) excused.add(String(payload.id));
+    // chapter.reconcile lowers a declared list on purpose: the chapters it drops were never
+    // openable, and their number is kept in source_declared. Name the works it may lower.
+    if (name === 'chapter.reconcile') {
+      if (payload.all) excused.add('*');
+      else for (const k of [payload.id, payload.key, payload.slug]) if (k) excused.add(String(k));
+    }
     if (Array.isArray(payload.commands)) payload.commands.forEach(walk);
     if (Array.isArray(node.commands)) node.commands.forEach(walk);
   };
@@ -149,7 +156,7 @@ for (const section of SECTIONS) {
 
     const oldChapters = count(oldRow?.chapters);
     const newChapters = count(newRow?.chapters);
-    if (newChapters < oldChapters && !countExcused.has(id)) report(path, id, 'chapters', oldChapters, newChapters);
+    if (newChapters < oldChapters && !countExcused.has(id) && !countExcused.has('*')) report(path, id, 'chapters', oldChapters, newChapters);
 
     const oldDescription = oldRow?.description_arabic;
     const newDescription = newRow?.description_arabic;

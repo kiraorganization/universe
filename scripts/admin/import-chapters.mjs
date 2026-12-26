@@ -283,7 +283,7 @@ for (const item of work) {
   }
 
   const known = new Set([...(item.entry.chapters || []).map(Number), ...(item.entry.unavailable || []).map(Number)]);
-  const parked = new Set((item.entry.unavailable || []).map(Number)); // numbers waiting for a page source
+  const parked = new Set([...(item.entry.pending_pages || []), ...(item.entry.unavailable || [])].map(Number)); // numbers waiting for a page source
   const fresh = [...merged].filter((n) => !known.has(n) && !item.entry.pages?.[String(n)]).sort((a, b) => a - b);
   const retry = [...parked].filter((n) => !item.entry.pages?.[String(n)]).sort((a, b) => a - b);
   if (!fresh.length) {
@@ -310,8 +310,11 @@ for (const item of work) {
       if (numberSource) {
         // the number exists but no source serves its images: it stays visible as
         // "chapter listed, images unavailable" and a later run retries it
-        const parkedSet = new Set([...(item.entry.unavailable || []).map(Number), Number(number)]);
-        item.entry.unavailable = [...parkedSet].sort((a, b) => a - b);
+        // Waiting for pages is internal: the number is not declared and not shown, so it
+        // cannot produce «الفصل ده مش متاح» on a chapter nobody can open.
+        const parkedSet = new Set([...(item.entry.pending_pages || []).map(Number), Number(number)]);
+        item.entry.pending_pages = [...parkedSet].sort((a, b) => a - b);
+        if (Array.isArray(item.entry.unavailable) && item.entry.unavailable.length) item.entry.unavailable = [];
         meta[String(number)] = { source: numberSource, pages: null, availability: 'images-unavailable', at: now(), note: reason.slice(0, 200) };
         item.entry.chapter_meta = meta;
         run.unavailable += 1;
@@ -325,6 +328,9 @@ for (const item of work) {
       continue;
     }
     if (state.failures) delete state.failures[key];
+    if (item.entry.pending_pages?.includes(Number(number))) {
+      item.entry.pending_pages = item.entry.pending_pages.filter((n) => Number(n) !== Number(number));
+    }
     if (item.entry.unavailable?.includes(Number(number))) {
       item.entry.unavailable = item.entry.unavailable.filter((n) => Number(n) !== Number(number));
     }
@@ -335,6 +341,9 @@ for (const item of work) {
   if (!added.length) continue;
 
   item.entry.chapters = [...new Set([...(item.entry.chapters || []).map(Number), ...added.map((c) => c.number)])].sort((a, b) => a - b);
+  // Kira's rule: what the source claims stays in source_declared, what we can open is the
+  // declared list. Nothing is lost, nothing unopenable is advertised.
+  item.entry.source_declared = Math.max(Number(item.entry.source_declared) || 0, merged.size, item.entry.chapters.length);
   for (const chapter of added) {
     item.entry.pages = { ...(item.entry.pages || {}), [String(chapter.number)]: chapter.pages };
     meta[String(chapter.number)] = { source: chapter.source, pages: chapter.pageCount, at: now(), alternates: chapter.attempts.filter((a) => a.result !== 'external-link') };

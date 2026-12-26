@@ -30,7 +30,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { inflateRawSync } from 'node:zlib';
 import { dirname, join } from 'node:path';
-import { adapterFor } from './sources.mjs';
+import { adapterFor, sourceFromUrl, seriesFor, imageSize } from './sources.mjs';
 
 const argv = process.argv.slice(2);
 const arg = (name, fallback) => {
@@ -134,6 +134,32 @@ function findEntry({ id, slug }) {
  * bad day, not a work that lost 169 chapters, so a shorter list is refused instead
  * of overwriting the record. A longer list is merged, so no number is ever dropped.
  */
+/**
+ * Kira's rule, 2026-12-26: a chapter is declared only when its pages are on our hosts.
+ *
+ * A source that claims 3,855 chapters and serves none of them used to put 3,855 numbers
+ * on the page, and every one of them answered «الفصل ده مش متاح». The declared list is now
+ * exactly the chapters we can open, and the number the source claims is kept in
+ * `source_declared` so the page can still say «من أصل Y» instead of looking dead.
+ */
+const servedOf = (entry) =>
+  Object.entries(entry?.pages || {})
+    .filter(([, list]) => Array.isArray(list) && list.length)
+    .map(([n]) => Number(n))
+    .filter((n) => Number.isFinite(n))
+    .sort((a, b) => a - b);
+
+function applyDeclaredRule(entry, sourceNumbers) {
+  const served = servedOf(entry);
+  const declaredBefore = (entry.chapters || []).map(Number);
+  const incoming = Array.isArray(sourceNumbers) ? [...new Set(sourceNumbers.map(Number).filter((n) => Number.isFinite(n) && n >= 0))] : [];
+  const sourceMax = Math.max(Number(entry.source_declared) || 0, declaredBefore.length, incoming.length);
+  entry.source_declared = Math.max(sourceMax, served.length);
+  entry.chapters = served;
+  entry.unavailable = [];
+  return { before: declaredBefore.length, after: served.length, source_declared: entry.source_declared };
+}
+
 function mergeChapterList(existing, incoming) {
   const clean = (list) =>
     [...new Set((list || []).map(Number))].filter((n) => Number.isFinite(n) && n >= 0).sort((a, b) => a - b);
@@ -165,17 +191,18 @@ function syncLibraryCounts(key) {
   if (!entry) return;
   const numbers = (entry.chapters || []).map(Number);
   const max = numbers.length ? Math.max(...numbers) : 0;
+  // The row shows what the reader can open, and what the source claims beside it:
+  // a work of 3,855 chapters we cannot serve reads as «0 من أصل 3855», not «3855».
+  const sourceDeclared = Math.max(Number(entry.source_declared) || 0, numbers.length);
+  entry.source_declared = sourceDeclared;
   for (const [section, rows] of Object.entries(library)) {
     const index = rows.findIndex((w) => String(w.read_source?.slug || '') === String(key));
     if (index === -1) continue;
-    // A counter only goes up: a source that lists fewer chapters for a moment must
-    // not make a work of 172 chapters claim three.
-    const currentCount = Number(rows[index].chapters) || 0;
-    const currentLatest = Number(rows[index].latest_chapter) || 0;
     rows[index] = {
       ...rows[index],
-      latest_chapter: Math.max(currentLatest, max),
-      chapters: Math.max(currentCount, numbers.length),
+      latest_chapter: max,
+      chapters: numbers.length,
+      source_declared: Math.max(Number(rows[index].source_declared) || 0, sourceDeclared),
     };
     touched.files.add(`library/${section}.json`);
     return;
@@ -526,17 +553,14 @@ const COMMANDS = {
   'chapter.add'({ id, slug, numbers }) {
     const found = findEntry({ id, slug });
     if (!found) throw new Error(`no chapters.json entry for ${id || slug}`);
-    // Chapter 0 is the prologue some sources publish; it is a real chapter, so it is kept
-    // and sorted first instead of being dropped.
-    const list = [...new Set([...(found.entry.chapters || []).map(Number), ...numbers.map(Number)].filter((n) => Number.isFinite(n) && n >= 0))].sort((a, b) => a - b);
-    found.entry.chapters = list;
-    if (list.includes(0)) {
-      found.entry.chapter_meta = { ...(found.entry.chapter_meta || {}), 0: { ...((found.entry.chapter_meta || {})[0] || {}), title: ((found.entry.chapter_meta || {})[0]?.title) || 'مقدمة' } };
-    }
+    // The numbers a source lists are a claim, not a chapter: they are recorded as the
+    // source's own count and only the ones we can actually serve enter the declared list.
+    const incoming = (Array.isArray(numbers) ? numbers : []).map(Number).filter((n) => Number.isFinite(n) && n >= 0);
+    const r = applyDeclaredRule(found.entry, incoming);
     touched.files.add('chapters.json');
     syncLibraryCounts(found.key);
-    note(`${found.key}: chapters now ${list.length}`);
-    return { key: found.key, chapters: list.length };
+    note(`${found.key}: source claims ${r.source_declared}, declaring ${r.after}`);
+    return { key: found.key, chapters: r.after, source_declared: r.source_declared, before: r.before };
   },
 
   'chapter.delete'({ id, slug, numbers }) {
@@ -648,16 +672,12 @@ const COMMANDS = {
       if (entryKey && Array.isArray(item?.chapters)) {
         const entry = chapters[entryKey];
         if (!entry) { failed.push({ id: entryKey, reason: 'no-chapters-entry' }); continue; }
-        const next = mergeChapterList(entry.chapters, item.chapters);
-        if (!next.length) { failed.push({ id: entryKey, reason: 'empty-chapters' }); continue; }
-        if (next.length < (entry.chapters || []).length) {
-          failed.push({ id: entryKey, reason: 'shorter-than-existing' });
-          continue;
-        }
-        entry.chapters = next;
+        // A {key, chapters} row carries the source's chapter numbers: they become the
+        // source count, and the declared list stays what we can serve.
+        const r = applyDeclaredRule(entry, item.chapters);
         touched.files.add('chapters.json');
         syncLibraryCounts(entryKey);
-        applied.push(entryKey);
+        applied.push(`${entryKey}:${r.after}/${r.source_declared}`);
         continue;
       }
       const id = String(item?.id || '').trim();
@@ -775,6 +795,246 @@ const COMMANDS = {
 
   'novel.zip': (payload) => novelZip(payload),
   'novel.replace': async (payload) => (await import('./novel-replace.mjs')).novelReplace(payload, { pendingNovelFiles, touched, note, ROOT }),
+
+
+  /**
+   * Paste a link, get a work.
+   *
+   * The panel posts one URL and reads the answer back from admin/source-add-log.json,
+   * because the worker only ever returns 202 (the run has not happened yet). Everything
+   * that could make a blank card is checked here, before a single file is staged:
+   * the source must list chapters, and the cover must be a real image of usable size.
+   * A host we do not support is not a failure, it is a row in source-requests.json.
+   */
+  async 'source.add'(payload) {
+    const rawUrl = String((payload && payload.url) || '').trim();
+    const log = readJson('admin/source-add-log.json', { entries: [] });
+    if (!Array.isArray(log.entries)) log.entries = [];
+    const stamp = () => now();
+    const entryId = `add-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+    const finish = (fields) => {
+      const record = { id: entryId, at: stamp(), url: rawUrl, ...fields };
+      log.entries = [record, ...log.entries].slice(0, 200);
+      sourceLogWrite = log;
+      touched.files.add('admin/source-add-log.json');
+      return record;
+    };
+
+    if (!/^https?:\/\//i.test(rawUrl)) {
+      return finish({ ok: false, reason: 'الرابط غير صالح: يجب أن يبدأ بـ http أو https', reason_code: 'bad-url' });
+    }
+
+    const info = sourceFromUrl(rawUrl);
+    if (!info || info.known === false) {
+      const requests = readJson('admin/source-requests.json', { requests: [] });
+      if (!Array.isArray(requests.requests)) requests.requests = [];
+      const host = (info && info.host) || new URL(rawUrl).host;
+      const already = requests.requests.find((r) => r.url === rawUrl && r.status === 'pending');
+      if (!already) {
+        requests.requests = [
+          { id: `req-${Date.now().toString(36)}`, at: stamp(), url: rawUrl, host, status: 'pending', note: '' },
+          ...requests.requests,
+        ].slice(0, 500);
+      }
+      sourceRequestsWrite = requests;
+      touched.files.add('admin/source-requests.json');
+      return finish({
+        ok: false,
+        host,
+        reason: `المضيف ${host} غير مدعوم بعد. سُجّل الطلب في قائمة المصادر المطلوبة.`,
+        reason_code: 'unsupported-host',
+      });
+    }
+    if (!info.slug) {
+      return finish({ ok: false, host: info.host, source: info.key, reason: info.pathError || 'الرابط لا يشير إلى عمل', reason_code: 'no-work-in-url' });
+    }
+
+    const series = seriesFor(info.key);
+    if (!series) {
+      return finish({ ok: false, host: info.host, source: info.key, reason: `لا يوجد محوّل للمصدر ${info.key}`, reason_code: 'no-adapter' });
+    }
+
+    let work;
+    try {
+      work = await series(info.slug);
+    } catch (error) {
+      return finish({ ok: false, host: info.host, source: info.key, slug: info.slug, reason: `المصدر لم يعطِ عملاً بفصول: ${error.message}`, reason_code: 'source-no-work' });
+    }
+    const chapterNumbers = (work.chapters || []).map((c) => Number(c.number)).filter((n) => Number.isFinite(n) && n > 0);
+    if (!chapterNumbers.length) {
+      return finish({ ok: false, host: info.host, source: info.key, slug: info.slug, reason: 'المصدر لم يعلن أي فصل لهذا العمل', reason_code: 'no-chapters' });
+    }
+
+    // The cover is checked here, not trusted: a row without a working cover is a blank card.
+    let coverCheck = { ok: false, why: 'missing', url: work.cover || '' };
+    if (!work.cover) {
+      coverCheck = { ok: false, why: 'المصدر لا يعطي رابط غلاف', url: '' };
+    } else {
+      try {
+        const res = await fetch(work.cover, { headers: { 'user-agent': 'KiraWatchtower/1.0', accept: 'image/*' }, signal: AbortSignal.timeout(20000) });
+        if (!res.ok) coverCheck = { ok: false, why: `الغلاف غير قابل للوصول (HTTP ${res.status})`, url: work.cover };
+        else {
+          const type = String(res.headers.get('content-type') || '');
+          const buf = Buffer.from(await res.arrayBuffer());
+          const size = imageSize(buf);
+          if (!type.startsWith('image/') || !size) coverCheck = { ok: false, why: `الرابط لا يعطي صورة (${type || 'بلا نوع'})`, url: work.cover };
+          else if (size.width < 200 || size.height < 300) coverCheck = { ok: false, why: `الغلاف صغير جداً للبطاقة (${size.width}×${size.height})`, url: work.cover };
+          else coverCheck = { ok: true, width: size.width, height: size.height, url: work.cover, bytes: buf.length };
+        }
+      } catch (error) {
+        coverCheck = { ok: false, why: `تعذّر تحميل الغلاف: ${error.message}`, url: work.cover };
+      }
+    }
+    if (!coverCheck.ok) {
+      return finish({ ok: false, host: info.host, source: info.key, slug: info.slug, title: work.title, chapters: chapterNumbers.length, reason: `لم يُضف: ${coverCheck.why}`, reason_code: 'cover-failed', cover: coverCheck });
+    }
+
+    // Already in the catalogue? Say so instead of adding a second row.
+    const existing = findWork(info.slug) || findWork(info.slug, '') || null;
+    const bySource = (() => {
+      for (const section of SECTIONS) {
+        const row = (library[section] || []).find((r) => r && String(r.read_source?.slug || '') === info.slug && String(r.read_source?.kind || '') === info.key);
+        if (row) return { section, row };
+      }
+      return null;
+    })();
+    if (existing || bySource) {
+      const row = bySource ? bySource.row : existing;
+      return finish({ ok: true, already: true, host: info.host, source: info.key, slug: info.slug, work_id: row.id, title: row.title_arabic || row.title_english || row.id, chapters: chapterNumbers.length, reason: 'العمل موجود في الكتالوج بالفعل' });
+    }
+
+    const slugify = (text) => String(text || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9\u0600-\u06FF]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .replace(/[\u0600-\u06FF]+/g, '')
+      .replace(/-+/g, '-')
+      .replace(/^-+|-+$/g, '');
+    let id = slugify(work.titleLatin || work.titleEnglish || work.title || '');
+    if (!id || id.length < 3) id = `${info.key}-${info.slug}`.toLowerCase().replace(/[^a-z0-9._-]+/g, '-');
+    let candidate = id;
+    for (let n = 2; findWork(candidate) && n < 50; n += 1) candidate = `${id}-${n}`;
+    id = candidate;
+
+    const arabicTitle = /[\u0600-\u06FF]/.test(String(work.title || '')) ? String(work.title).trim() : '';
+    const row = {
+      section: work.section || 'korean_manhwa',
+      id,
+      title_original: work.titleLatin || work.title || id,
+      title_english: work.titleLatin || work.title || id,
+      title_arabic: arabicTitle || work.titleLatin || work.title || id,
+      description_arabic: '',
+      author: [],
+      artist: [],
+      genres: [],
+      country: '',
+      year: (work.meta && work.meta.year) || null,
+      status: (work.meta && work.meta.status) || 'ongoing',
+      chapters: chapterNumbers.length,
+      volumes: null,
+      rating: null,
+      rating_source: null,
+      rating_count: null,
+      language: 'ar',
+      source_url: rawUrl,
+      kind: 'manga',
+      read_source: { kind: info.key, slug: info.slug },
+      source_label: info.label || info.host,
+      cover_url: coverCheck.url,
+    };
+    COMMANDS['work.add']({ section: row.section, work: row });
+    COMMANDS['entry.ensure']({
+      key: info.slug,
+      entry: {
+        title: arabicTitle || work.titleLatin || work.title || id,
+        source: info.key,
+        slug: info.slug,
+        kind: 'manhwa',
+        chapters: chapterNumbers,
+      },
+    });
+    COMMANDS['covers.set']({ id, cover_url: coverCheck.url });
+
+    // Front of the harvest queue: the importer reads admin/import-state.json.
+    const state = readJson('admin/import-state.json', { cursor: 0, failures: {} });
+    state.priority = [...new Set([info.slug, ...(Array.isArray(state.priority) ? state.priority : [])])].slice(0, 50);
+    state.updatedAt = now();
+    writeJson('admin/import-state.json', state);
+    touched.files.add('admin/import-state.json');
+
+    return finish({
+      ok: true,
+      host: info.host,
+      source: info.key,
+      slug: info.slug,
+      work_id: id,
+      title: row.title_arabic,
+      title_is_latin: !arabicTitle,
+      chapters: chapterNumbers.length,
+      cover: { width: coverCheck.width, height: coverCheck.height },
+      reason: arabicTitle
+        ? `أُضيف: ${row.title_arabic}`
+        : `أُضيف بالاسم اللاتيني «${row.title_arabic}»: المصدر لا يعطي عنواناً عربياً، ويحتاج تسمية`,
+      reason_code: arabicTitle ? 'added' : 'added-no-arabic-title',
+    });
+  },
+
+  /**
+   * chapter.reconcile — declared equals served.
+   *
+   * Payload: {all:true} for the whole catalogue, or {id|slug|key} for one work.
+   * Every entry keeps the number its source claims in `source_declared`, so nothing is
+   * forgotten and the page can show «من أصل Y». Run it with no --write for a dry run.
+   */
+  'chapter.reconcile'({ all, id, slug, key }) {
+    const targets = [];
+    if (all) targets.push(...Object.keys(chapters));
+    else {
+      const found = findEntry({ id, slug });
+      const target = String(key || found?.key || '').trim();
+      if (!target || !chapters[target]) throw new Error(`no chapters.json entry for ${key || id || slug}`);
+      targets.push(target);
+    }
+    const items = [];
+    let advertisedBefore = 0;
+    let declaredAfter = 0;
+    let moreThanServed = 0;
+    let clearedUnavailable = 0;
+    for (const target of targets) {
+      const entry = chapters[target];
+      const hadUnavailable = Array.isArray(entry.unavailable) && entry.unavailable.length ? entry.unavailable.length : 0;
+      const r = applyDeclaredRule(entry, []);
+      advertisedBefore += r.before;
+      declaredAfter += r.after;
+      clearedUnavailable += hadUnavailable;
+      if (r.before > r.after) moreThanServed += 1;
+      if (r.before !== r.after || hadUnavailable) items.push({ key: target, before: r.before, after: r.after, source_declared: r.source_declared, unavailable_cleared: hadUnavailable });
+      touched.files.add('chapters.json');
+      syncLibraryCounts(target);
+    }
+    const report = {
+      at: now(),
+      works: targets.length,
+      works_declaring_more_than_served: moreThanServed,
+      advertised_before: advertisedBefore,
+      declared_after: declaredAfter,
+      chapters_withheld: Math.max(0, advertisedBefore - declaredAfter),
+      unavailable_rows_cleared: clearedUnavailable,
+      items: items.slice(0, 2000),
+    };
+    declaredReportWrite = report;
+    touched.files.add('admin/declared-report.json');
+    note(`chapter.reconcile: ${targets.length} works, declared ${advertisedBefore} -> ${declaredAfter}, ${moreThanServed} were declaring more than they serve`);
+    return {
+      works: targets.length,
+      works_declaring_more_than_served: moreThanServed,
+      advertised_before: advertisedBefore,
+      declared_after: declaredAfter,
+      chapters_withheld: report.chapters_withheld,
+      unavailable_rows_cleared: clearedUnavailable,
+      changed: items.length,
+    };
+  },
 
   'quality.report'() {
     return qualityReport();
@@ -1137,6 +1397,9 @@ async function novelZip(payload) {
 
 /* -------------------------------------------------------------- quality report */
 let lastQualityItems = [];
+let sourceLogWrite = null;
+let declaredReportWrite = null; // admin/declared-report.json (declared vs served, before/after)      // admin/source-add-log.json  (what the panel reads back)
+let sourceRequestsWrite = null; // admin/source-requests.json (hosts we do not support yet)
 let mergeLogWrite = null;
 let probeWrite = null;
 let coversWrite = null;
@@ -1235,6 +1498,9 @@ if (WRITE) {
     else if (file === 'admin/merge-log.json' && mergeLogWrite) writeJson('admin/merge-log.json', mergeLogWrite);
     else if (file === 'admin/source-probe.json' && probeWrite) writeJson('admin/source-probe.json', probeWrite);
     else if (file === 'covers.json' && coversWrite) writeJson('covers.json', coversWrite);
+    else if (file === 'admin/source-add-log.json' && sourceLogWrite) writeJson('admin/source-add-log.json', sourceLogWrite);
+    else if (file === 'admin/source-requests.json' && sourceRequestsWrite) writeJson('admin/source-requests.json', sourceRequestsWrite);
+    else if (file === 'admin/declared-report.json' && declaredReportWrite) writeJson('admin/declared-report.json', declaredReportWrite);
     else if (file === 'admin/export.json') writeJson('admin/export.json', { app: 'kira-universe', exportedAt: now(), library: Object.fromEntries(Object.entries(library)), chapters });
     else if (file.startsWith('library/') && file !== 'library/index.json') {
       const section = file.replace('library/', '').replace('.json', '');
