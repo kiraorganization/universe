@@ -60,7 +60,9 @@ function nameFrom(row) {
   const parts = [row.title_arabic, row.title_english, row.title_original, row.title]
     .map((value) => String(value ?? '').trim())
     .filter(Boolean)
-    .flatMap((value) => value.split(/\s*[–—|]\s*|\s+-\s+|…+/))
+    // Only the separators a source heading uses. A hyphen inside a name stays:
+    // "بلاك كلوفر - الموسم الثاني" is one title, not two.
+    .flatMap((value) => value.split(/\s*[–—|]\s*|…+/))
     .map(stripJunk)
     .filter(Boolean)
     .filter((part) => !JUNK_PART.some((re) => re.test(part)));
