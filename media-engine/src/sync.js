@@ -16,6 +16,10 @@ const CADENCE_HOURS = { metadata: 24, episodes: 6, covers: 24, availability: 24,
 const RUN_ORDER = ['repo_state', 'metadata', 'episodes', 'availability', 'covers'];
 const BATCH = { metadata: 10, episodes: 15, covers: 5, availability: 20 };
 
+// A cron that fires a few seconds before a job's due time must not skip the whole
+// cycle: a job counts as due when it is within this window of its due time.
+const DUE_GRACE_MS = 15 * 60 * 1000;
+
 const REQUEST_BUDGET = 14;
 const MANUAL_BUDGET = 60;
 
@@ -48,7 +52,8 @@ async function dueKinds(env) {
     const last = await env.DB.prepare(
       "SELECT finished_at FROM sync_jobs WHERE kind = ? AND status = 'done' ORDER BY finished_at DESC LIMIT 1"
     ).bind(kind).first();
-    if (!last?.finished_at || last.finished_at < hoursAgo(hours)) due.push(kind);
+    const dueAt = last?.finished_at ? new Date(last.finished_at).getTime() + hours * 3600 * 1000 : 0;
+    if (!last?.finished_at || dueAt - DUE_GRACE_MS <= Date.now()) due.push(kind);
   }
   return due;
 }
