@@ -1,6 +1,11 @@
 <!-- KIRA Universe home-page text fragment.
      Injected into index.html by scripts/inject-home-text.mjs on every deploy.
-     Do not delete: without it the home page has no text for a search engine to read. -->
+     Do not delete: without it the home page has no text for a search engine to read.
+
+     Placeholders filled at deploy time from sitemap.xml + chapters.json:
+       {{WORKS_COUNT}}  number of work pages in the sitemap
+       {{WORKS_LIST}}   <li> links to works that actually serve chapters
+-->
 <style id="home-text-style">
   html,body{background:#09090D;color:#EDEDF2;margin:0}
   .sf{max-width:760px;margin:0 auto;padding:28px 20px 64px;font:16px/1.9 system-ui,"Segoe UI",Tahoma,sans-serif;direction:rtl;text-align:right}
@@ -25,31 +30,8 @@
     <li>تدوّر على عمل بالاسم وتوصله على طول.</li>
   </ul>
   <h2>أعمال على الموقع</h2>
-  <p>على الموقع أكثر من ٥٠٠ عمل. دي مجموعة منهم:</p>
+  <p>على الموقع {{WORKS_COUNT}} عمل، ولكل عمل صفحة مستقلة. دي مجموعة منهم:</p>
   <ul>
-    <li><a href="https://kiraorganization.github.io/universe/manga/sunan-al-tirmidhi/">سنن الترمذي</a></li>
-    <li><a href="https://kiraorganization.github.io/universe/manga/i-am-the-fated-villain/">أنا الشرير المقدر</a></li>
-    <li><a href="https://kiraorganization.github.io/universe/manga/feng-shen-ji-ii/">فنغ شين جي الثاني</a></li>
-    <li><a href="https://kiraorganization.github.io/universe/manga/the-eternal-supreme/">الأسمى الأبدي</a></li>
-    <li><a href="https://kiraorganization.github.io/universe/manga/legendary-car-hailing-system/">نظام طلب السيارات الأسطوري</a></li>
-    <li><a href="https://kiraorganization.github.io/universe/manga/the-queen-starts-from-the-top/">الملكة تبدأ من القمة</a></li>
-    <li><a href="https://kiraorganization.github.io/universe/manga/east-of-west/">شرق الغرب</a></li>
-    <li><a href="https://kiraorganization.github.io/universe/manga/tsubasa-reservoir-chronicle/">تسوباسا: سجل الخزان</a></li>
-    <li><a href="https://kiraorganization.github.io/universe/manga/hand-jumper/">قافز اليد</a></li>
-    <li><a href="https://kiraorganization.github.io/universe/manga/tomb-raider-king/">ملك نهب المقابر</a></li>
-    <li><a href="https://kiraorganization.github.io/universe/manga/legend-of-an-asura-the-poison-dragon/">أسطورة الأسورا: التنين السام</a></li>
-    <li><a href="https://kiraorganization.github.io/universe/manga/tower-of-god-s1/">برج الإله — الجزء الأول</a></li>
-    <li><a href="https://kiraorganization.github.io/universe/manga/in-this-life-i-will-be-the-lord/">في هذه الحياة سأكون السيد</a></li>
-    <li><a href="https://kiraorganization.github.io/universe/manga/emperor-and-the-female-knight/">الإمبراطور والفارسة</a></li>
-    <li><a href="https://kiraorganization.github.io/universe/manga/build-up/">البناء</a></li>
-    <li><a href="https://kiraorganization.github.io/universe/manga/the-price-is-your-everything/">الثمن هو كل شيء لديك</a></li>
-    <li><a href="https://kiraorganization.github.io/universe/manga/behind-the-laughter-of-the-surviving-princess/">خلف ضحك الأميرة الناجية</a></li>
-    <li><a href="https://kiraorganization.github.io/universe/manga/i-raised-the-beast-well/">ربّيت الوحش جيدًا</a></li>
-    <li><a href="https://kiraorganization.github.io/universe/manga/a-spys-survival-in-the-demonic-cult/">بقاء جاسوس في الطائفة الشيطانية</a></li>
-    <li><a href="https://kiraorganization.github.io/universe/manga/powerful-confession/">اعتراف قوي</a></li>
-    <li><a href="https://kiraorganization.github.io/universe/manga/betrayal-of-dignity/">خيانة الكرامة</a></li>
-    <li><a href="https://kiraorganization.github.io/universe/manga/i-raised-an-obsessive-servant/">ربّيت خادمًا مهووسًا</a></li>
-    <li><a href="https://kiraorganization.github.io/universe/manga/the-dukes-daughter-is-going-on-strike/">ابنة الدوق تضرب عن العمل</a></li>
-    <li><a href="https://kiraorganization.github.io/universe/manga/wild-girl-shakes-up-the-chill-duke-house/">فتاة جسورة تقلب بيت الدوق الهادئ</a></li>
+{{WORKS_LIST}}
   </ul>
 </main>
