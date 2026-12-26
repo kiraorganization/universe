@@ -1,0 +1,4182 @@
+{
+ "generated_at": "2026-12-26T13:30:29+0200",
+ "generator": "code-monitor loop (follow-up to patch-desc-count-2026-12-26.json)",
+ "note": "source_declared is now in PATCH_FIELDS (scripts/admin/apply-command.mjs, commit at ~13:07 EET), so the count that was removed from description_arabic can live in the field the UI reads for «من أصل Y». chapters_original already holds the same number from the first patch; this only adds source_declared. Nothing else changes.",
+ "summary": {
+  "updates": 260,
+  "by_section": {
+   "korean_manhwa": 118,
+   "chinese_manhua": 87,
+   "comics": 55
+  }
+ },
+ "apply": {
+  "command": "batch",
+  "payload": {
+   "commands": [
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "red-storm",
+      "fields": {
+       "source_declared": 482
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "survival-story-of-a-sword-king-in-a-fantasy-world",
+      "fields": {
+       "source_declared": 311
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "volcanic-age",
+      "fields": {
+       "source_declared": 298
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "peerless-dad",
+      "fields": {
+       "source_declared": 286
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-long-way-of-the-warrior",
+      "fields": {
+       "source_declared": 273
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "memoir-of-the-king-of-war",
+      "fields": {
+       "source_declared": 255
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-superhuman-era",
+      "fields": {
+       "source_declared": 253
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-max-leveled-hero-will-return",
+      "fields": {
+       "source_declared": 253
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "pick-me-up-infinite-gacha",
+      "fields": {
+       "source_declared": 235
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "arcane-sniper",
+      "fields": {
+       "source_declared": 219
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "rankers-return-remake",
+      "fields": {
+       "source_declared": 216
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "reincarnation-of-the-murim-clans-former-ranker",
+      "fields": {
+       "source_declared": 198
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "auto-hunting-with-my-clones",
+      "fields": {
+       "source_declared": 176
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "miss-not-so-sidekick",
+      "fields": {
+       "source_declared": 171
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "worlds-greatest-senior-disciple",
+      "fields": {
+       "source_declared": 167
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-twin-siblings-new-life",
+      "fields": {
+       "source_declared": 156
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "reaper-of-the-drifting-moon",
+      "fields": {
+       "source_declared": 145
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "ill-resign-and-have-a-fresh-start-in-this-world",
+      "fields": {
+       "source_declared": 144
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "how-to-survive-as-the-devils-child",
+      "fields": {
+       "source_declared": 143
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "my-butler-not-lover",
+      "fields": {
+       "source_declared": 140
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "be-the-actor",
+      "fields": {
+       "source_declared": 140
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "life-of-a-magic-academy-mage",
+      "fields": {
+       "source_declared": 133
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "revelation-of-youth",
+      "fields": {
+       "source_declared": 131
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "little-rabbit-and-the-big-bad-leopard",
+      "fields": {
+       "source_declared": 131
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "black-killer-whale-baby",
+      "fields": {
+       "source_declared": 131
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-heiresss-double-life",
+      "fields": {
+       "source_declared": 130
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "i-was-just-an-ordinary-lady",
+      "fields": {
+       "source_declared": 129
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "i-failed-to-abandon-the-villain",
+      "fields": {
+       "source_declared": 127
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "i-became-the-despised-granddaughter-of-the-powerful-martial-arts-famil",
+      "fields": {
+       "source_declared": 127
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "honey-im-going-on-a-strike",
+      "fields": {
+       "source_declared": 126
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "please-throw-me-away",
+      "fields": {
+       "source_declared": 125
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "weak-teacher",
+      "fields": {
+       "source_declared": 124
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "my-sister-picked-up-the-male-lead",
+      "fields": {
+       "source_declared": 122
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "lets-go-to-work-tomorrow",
+      "fields": {
+       "source_declared": 122
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "i-was-reincarnated-as-a-baby-fox-god",
+      "fields": {
+       "source_declared": 122
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "i-used-to-be-a-boss",
+      "fields": {
+       "source_declared": 122
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-villainess-reverses-the-hourglass",
+      "fields": {
+       "source_declared": 121
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "princess-who-hides-her-fandom",
+      "fields": {
+       "source_declared": 121
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "ill-raise-you-well-in-this-life-your-majesty",
+      "fields": {
+       "source_declared": 120
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-returners-road-to-retirement",
+      "fields": {
+       "source_declared": 117
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-duchess-secret-dressing-room",
+      "fields": {
+       "source_declared": 115
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-book-eating-magician",
+      "fields": {
+       "source_declared": 114
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "matchmaking-baby-sister",
+      "fields": {
+       "source_declared": 113
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "i-become-a-fool-when-it-comes-to-my-daughter",
+      "fields": {
+       "source_declared": 112
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "like-a-chilling-flame",
+      "fields": {
+       "source_declared": 111
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "how-to-stop-the-tyrants-blackening",
+      "fields": {
+       "source_declared": 110
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "high-society",
+      "fields": {
+       "source_declared": 109
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-heavenly-demon-wants-a-quiet-life",
+      "fields": {
+       "source_declared": 107
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "guard-pass",
+      "fields": {
+       "source_declared": 107
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "surviving-as-an-illegitimate-princess",
+      "fields": {
+       "source_declared": 106
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "i-raised-my-childhood-friend-as-a-tyrant",
+      "fields": {
+       "source_declared": 106
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "i-only-came-to-find-my-dad",
+      "fields": {
+       "source_declared": 106
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "to-those-who-long-for-my-destruction",
+      "fields": {
+       "source_declared": 105
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "royal-marriage",
+      "fields": {
+       "source_declared": 105
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "glass-wall",
+      "fields": {
+       "source_declared": 103
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "yeon-lok-heun",
+      "fields": {
+       "source_declared": 102
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-male-leads-were-stolen-by-the-extra",
+      "fields": {
+       "source_declared": 102
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "genius-grandson-of-the-loan-shark-king",
+      "fields": {
+       "source_declared": 101
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-male-leads-nephew-loves-me-so-much-2",
+      "fields": {
+       "source_declared": 100
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "i-failed-to-divorce-my-husband",
+      "fields": {
+       "source_declared": 100
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "my-daddy-hides-his-power",
+      "fields": {
+       "source_declared": 95
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "what-a-bountiful-harvest-demon-lord",
+      "fields": {
+       "source_declared": 93
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-tyrants-comfort-doll",
+      "fields": {
+       "source_declared": 93
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-team-leader-is-tired-of-newlyweds",
+      "fields": {
+       "source_declared": 91
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "mystical",
+      "fields": {
+       "source_declared": 91
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "i-will-become-a-poison-detector-in-the-dark-world",
+      "fields": {
+       "source_declared": 91
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "emperor-of-solo-play",
+      "fields": {
+       "source_declared": 91
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "a-beloved-existence",
+      "fields": {
+       "source_declared": 91
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-necromancer-familys-young-heir",
+      "fields": {
+       "source_declared": 89
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-jinxs-lover",
+      "fields": {
+       "source_declared": 88
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "i-became-the-stepmother-of-an-irrevocable-dark-family",
+      "fields": {
+       "source_declared": 86
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "hey-little-duke-only-trust-your-sister",
+      "fields": {
+       "source_declared": 86
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "moon-shadow-sword-emperor",
+      "fields": {
+       "source_declared": 85
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "everything-is-under-the-babys-feet",
+      "fields": {
+       "source_declared": 85
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "dont-worry-we-both-agreed-to-this-fraudulent-marriage",
+      "fields": {
+       "source_declared": 84
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-pale-horse",
+      "fields": {
+       "source_declared": 83
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-illegitimate-who-devours-weapons",
+      "fields": {
+       "source_declared": 83
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "one-step-closer-to-the-demon-king",
+      "fields": {
+       "source_declared": 83
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "i-was-the-real-owner-of-elheim",
+      "fields": {
+       "source_declared": 83
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-snow-leopard-baby-of-the-black-leopard-family",
+      "fields": {
+       "source_declared": 82
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "my-childhood-friend-became-an-obsessive-male-lead",
+      "fields": {
+       "source_declared": 81
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "silver-demon-king",
+      "fields": {
+       "source_declared": 80
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "auto-hunting-with-clones",
+      "fields": {
+       "source_declared": 80
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "youngest-son-of-the-namgung-clan",
+      "fields": {
+       "source_declared": 79
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "second-life-of-a-trash-princess",
+      "fields": {
+       "source_declared": 79
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "heavenly-demon-tavern",
+      "fields": {
+       "source_declared": 79
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "couple-breaker",
+      "fields": {
+       "source_declared": 79
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "anz",
+      "fields": {
+       "source_declared": 79
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-male-leads-boyfriend-is-obsessed-with-me",
+      "fields": {
+       "source_declared": 77
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "dear-anonymous-sponsor",
+      "fields": {
+       "source_declared": 77
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-terminally-ill-young-master-of-the-baek-clan",
+      "fields": {
+       "source_declared": 76
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "taming-a-munchkin",
+      "fields": {
+       "source_declared": 76
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "potion-witch",
+      "fields": {
+       "source_declared": 76
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "i-raised-him-modestly-but-he-came-back-obsessed-with-me",
+      "fields": {
+       "source_declared": 76
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "fake-alliance",
+      "fields": {
+       "source_declared": 76
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "my-sweet-enemy-thy-name-is-husband",
+      "fields": {
+       "source_declared": 75
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "elegant-aubrey",
+      "fields": {
+       "source_declared": 74
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "say-ah-the-golden-spoon-is-entering",
+      "fields": {
+       "source_declared": 72
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "reincarnation-of-the-veteran-soldier",
+      "fields": {
+       "source_declared": 72
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "manual-for-using-fierce-beast",
+      "fields": {
+       "source_declared": 72
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-male-lead-is-in-charge-of-the-successor",
+      "fields": {
+       "source_declared": 71
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "tower-of-god-urek-mazino",
+      "fields": {
+       "source_declared": 70
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-duke-picked-up-something-in-the-forest",
+      "fields": {
+       "source_declared": 70
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "princess-shu",
+      "fields": {
+       "source_declared": 70
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "i-became-the-wife-of-a-tragedys-main-lead",
+      "fields": {
+       "source_declared": 70
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "even-if-the-villains-daughter-regresses",
+      "fields": {
+       "source_declared": 69
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "concubine-scandal",
+      "fields": {
+       "source_declared": 69
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "dukedoms-legendary-prodigy",
+      "fields": {
+       "source_declared": 68
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-dukes-teddy-bear",
+      "fields": {
+       "source_declared": 66
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "divorce-strategy",
+      "fields": {
+       "source_declared": 66
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "william-in-the-closet",
+      "fields": {
+       "source_declared": 65
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "im-the-dying-emperors-doctor",
+      "fields": {
+       "source_declared": 65
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "emilones-temptation-labyrinth",
+      "fields": {
+       "source_declared": 65
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "a-blank-slate-regression-for-the-idol-that-lost-his-original-mindset",
+      "fields": {
+       "source_declared": 65
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "i-lost-the-leash-of-the-yandere-male-lead",
+      "fields": {
+       "source_declared": 64
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "i-ended-up-raising-the-children-of-the-female-lead-and-the-male-lead",
+      "fields": {
+       "source_declared": 64
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "ebony",
+      "fields": {
+       "source_declared": 64
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "get-out-of-my-way-i-will-decide-the-ending",
+      "fields": {
+       "source_declared": 63
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "yu-ling-shi",
+      "fields": {
+       "source_declared": 923
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "strongest-anti-m-e-t-a",
+      "fields": {
+       "source_declared": 633
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "martial-inverse",
+      "fields": {
+       "source_declared": 550
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "tong-ling-fei",
+      "fields": {
+       "source_declared": 381
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "logging-10-000-years-into-the-future",
+      "fields": {
+       "source_declared": 376
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "i-am-carrying-gold-from-the-post-apocalyptic-world",
+      "fields": {
+       "source_declared": 371
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "iron-ladies",
+      "fields": {
+       "source_declared": 290
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "cultivator-against-hero-society",
+      "fields": {
+       "source_declared": 281
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "i-determine-my-own-destiny",
+      "fields": {
+       "source_declared": 247
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "wu-dong-qian-kun",
+      "fields": {
+       "source_declared": 231
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "metropolitan-system",
+      "fields": {
+       "source_declared": 223
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "this-villain-has-some-conscience-but-not-much",
+      "fields": {
+       "source_declared": 218
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "my-disciples-are-super-gods",
+      "fields": {
+       "source_declared": 218
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "its-too-hard-to-chase-the-tsundere-prince",
+      "fields": {
+       "source_declared": 212
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-strongest-body-refiner-in-history",
+      "fields": {
+       "source_declared": 205
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "formless-form",
+      "fields": {
+       "source_declared": 204
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "super-god-system",
+      "fields": {
+       "source_declared": 202
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "ultimate-soldier",
+      "fields": {
+       "source_declared": 200
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "stockpiling-ten-thousand-tons-of-pork-during-the-apocalypse",
+      "fields": {
+       "source_declared": 192
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "im-really-not-the-demon-gods-lackey",
+      "fields": {
+       "source_declared": 192
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "my-female-apprentices-are-all-big-shots-from-the-future",
+      "fields": {
+       "source_declared": 188
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "fusion-fantasy-i-can-infinite-epiphany",
+      "fields": {
+       "source_declared": 188
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "different-kings",
+      "fields": {
+       "source_declared": 186
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "records-of-the-mystic-gardens",
+      "fields": {
+       "source_declared": 185
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-strong-man-from-the-mental-hospital",
+      "fields": {
+       "source_declared": 181
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "young-master-please-dont-show-off",
+      "fields": {
+       "source_declared": 180
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "start-by-signing-in-and-obtaining-the-ancient-divine-body",
+      "fields": {
+       "source_declared": 179
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "global-horror-start-with-trillions-of-coins",
+      "fields": {
+       "source_declared": 177
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "my-cute-baby-is-a-wingman",
+      "fields": {
+       "source_declared": 167
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "apocalyptic-thief",
+      "fields": {
+       "source_declared": 163
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "i-eat-soft-rice-in-another-world",
+      "fields": {
+       "source_declared": 160
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "meng-shi-zai-shang",
+      "fields": {
+       "source_declared": 159
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "rogue-of-doom",
+      "fields": {
+       "source_declared": 158
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-peerless-concubine",
+      "fields": {
+       "source_declared": 154
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "tall-girls-can-fall-in-love-too",
+      "fields": {
+       "source_declared": 152
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "ta-sui-xian-he",
+      "fields": {
+       "source_declared": 151
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "rebirth-of-god-level-prodigal-system",
+      "fields": {
+       "source_declared": 150
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "if-i-dont-die-soon-ill-really-become-invincible",
+      "fields": {
+       "source_declared": 150
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "tang-yin-zai-yi-jie",
+      "fields": {
+       "source_declared": 149
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "i-can-see-the-success-rate",
+      "fields": {
+       "source_declared": 147
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "satans-bride",
+      "fields": {
+       "source_declared": 144
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "above-the-dome",
+      "fields": {
+       "source_declared": 139
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "i-can-have-infinite-epiphanies",
+      "fields": {
+       "source_declared": 132
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "first-frost",
+      "fields": {
+       "source_declared": 129
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "i-can-change-the-timeline-of-everything",
+      "fields": {
+       "source_declared": 128
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "my-senior-brother-is-too-steady",
+      "fields": {
+       "source_declared": 126
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-villainesss-survival-plan",
+      "fields": {
+       "source_declared": 123
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "maxed-strength-stats-necromancer",
+      "fields": {
+       "source_declared": 122
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "as-i-become-stronger-when-i-meet-a-strong-opponent-my-cultivation-has-",
+      "fields": {
+       "source_declared": 116
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "overly-ferocious-of-being-cautious",
+      "fields": {
+       "source_declared": 114
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "my-passive-skills-are-invincible",
+      "fields": {
+       "source_declared": 113
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "global-beast-tamer-i-can-see-the-path-of-evolution",
+      "fields": {
+       "source_declared": 113
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "serpent-ancestor",
+      "fields": {
+       "source_declared": 110
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "dragon-throne",
+      "fields": {
+       "source_declared": 110
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "tycoons-goddess-contract-system",
+      "fields": {
+       "source_declared": 106
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-sect-leaders-odd-journey",
+      "fields": {
+       "source_declared": 105
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "plundering-the-heavens",
+      "fields": {
+       "source_declared": 104
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "legacy-of-the-nine-suns",
+      "fields": {
+       "source_declared": 101
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "starting-as-the-black-dragon-boss-i-am-invincible",
+      "fields": {
+       "source_declared": 100
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "i-changed-my-life-by-signing-in",
+      "fields": {
+       "source_declared": 100
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "apocalyptic-super-system",
+      "fields": {
+       "source_declared": 100
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "dao-of-the-bizarre-immortal",
+      "fields": {
+       "source_declared": 99
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "stay-awake-all-night",
+      "fields": {
+       "source_declared": 97
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "supreme-curse-master",
+      "fields": {
+       "source_declared": 96
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "sinister-immortal-path",
+      "fields": {
+       "source_declared": 95
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "eternal-god-emperor",
+      "fields": {
+       "source_declared": 95
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "only-for-love",
+      "fields": {
+       "source_declared": 92
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "confession",
+      "fields": {
+       "source_declared": 92
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "perfect-supreme",
+      "fields": {
+       "source_declared": 89
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "coming-out-of-seclusion-after-a-hundred-thousand-years",
+      "fields": {
+       "source_declared": 89
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "back-to-spring",
+      "fields": {
+       "source_declared": 89
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-drifting-star",
+      "fields": {
+       "source_declared": 88
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-first-sword-of-earth",
+      "fields": {
+       "source_declared": 87
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "king-killer-reborn",
+      "fields": {
+       "source_declared": 86
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "trouble-with-the-president-return-of-the-princess",
+      "fields": {
+       "source_declared": 85
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "protect-my-star",
+      "fields": {
+       "source_declared": 80
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "i-became-the-king-by-scavenging",
+      "fields": {
+       "source_declared": 80
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-strongest-sect-of-all-times",
+      "fields": {
+       "source_declared": 77
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "a-billion-stars-cant-amount-to-you",
+      "fields": {
+       "source_declared": 74
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-butcher-blade-that-pierces-all-realms",
+      "fields": {
+       "source_declared": 72
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "second-to-none-adoration",
+      "fields": {
+       "source_declared": 71
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "devils-luck",
+      "fields": {
+       "source_declared": 70
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "after-ten-years-of-chopping-wood-immortals-begged-to-become-my-discipl",
+      "fields": {
+       "source_declared": 68
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "worthless-profession-dragon-tamer",
+      "fields": {
+       "source_declared": 66
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "from-six-to-sovereignty-the-girl-who-ruled",
+      "fields": {
+       "source_declared": 65
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "brothers-sick-love",
+      "fields": {
+       "source_declared": 64
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "building-the-strongest-shaolin-temple-in-another-world",
+      "fields": {
+       "source_declared": 62
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "chi-no-wadachi",
+      "fields": {
+       "source_declared": 150
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "ron-kamonohashi-deranged-detective",
+      "fields": {
+       "source_declared": 143
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "tensei-shitara-slime-datta-ken",
+      "fields": {
+       "source_declared": 133
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "kimi-wa-houkago-insomnia",
+      "fields": {
+       "source_declared": 122
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "jibaku-shounen-hanako-kun",
+      "fields": {
+       "source_declared": 116
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "sukinako-ga-megane-wo-wasureta",
+      "fields": {
+       "source_declared": 106
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "ranma-1-2",
+      "fields": {
+       "source_declared": 106
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "kimi-wa-yotsuba-no-clover",
+      "fields": {
+       "source_declared": 106
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "basara",
+      "fields": {
+       "source_declared": 105
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "oushitsu-kyoushi-haine",
+      "fields": {
+       "source_declared": 103
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "ashita-no-joe",
+      "fields": {
+       "source_declared": 99
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "07-ghost",
+      "fields": {
+       "source_declared": 99
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "monkey-peak",
+      "fields": {
+       "source_declared": 95
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "jojo-no-kimyou-na-bouken-part-7-steel-ball-run",
+      "fields": {
+       "source_declared": 94
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-killer-inside",
+      "fields": {
+       "source_declared": 92
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "kanojo-mo-kanojo",
+      "fields": {
+       "source_declared": 92
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "my-deepest-secret",
+      "fields": {
+       "source_declared": 91
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "eyeshield-21",
+      "fields": {
+       "source_declared": 87
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "hitomi-chan-wa-hitomishiri",
+      "fields": {
+       "source_declared": 86
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "kaichou-wa-maid-sama",
+      "fields": {
+       "source_declared": 85
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-reversal-of-my-life-as-a-side-character",
+      "fields": {
+       "source_declared": 83
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "akumetsu",
+      "fields": {
+       "source_declared": 83
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "ijimeru-yabai-yatsu",
+      "fields": {
+       "source_declared": 82
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "grand-blue",
+      "fields": {
+       "source_declared": 82
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "death-penalty",
+      "fields": {
+       "source_declared": 82
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "liar-satsuki-can-see-death",
+      "fields": {
+       "source_declared": 81
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "lord-of-goblins",
+      "fields": {
+       "source_declared": 80
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "hirunaka-no-ryuusei",
+      "fields": {
+       "source_declared": 78
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "freaking-romance",
+      "fields": {
+       "source_declared": 78
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "billy-bat",
+      "fields": {
+       "source_declared": 78
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "arte",
+      "fields": {
+       "source_declared": 78
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-fragrant-flower-blooms-with-dignity",
+      "fields": {
+       "source_declared": 77
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "kurosaki-kun-no-iinari-ni-nante-naranai",
+      "fields": {
+       "source_declared": 77
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "honey-lemon-soda",
+      "fields": {
+       "source_declared": 77
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "spiral-suiri-no-kizuna",
+      "fields": {
+       "source_declared": 76
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "hoshi-furu-oukoku-no-nina",
+      "fields": {
+       "source_declared": 76
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "bungou-stray-dogs-wan",
+      "fields": {
+       "source_declared": 76
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "veil",
+      "fields": {
+       "source_declared": 75
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "tsuki-ga-michibiku-isekai-douchuu",
+      "fields": {
+       "source_declared": 74
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "my-new-wife-is-forcing-herself-to-smile",
+      "fields": {
+       "source_declared": 74
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "amagami-san-chi-no-enmusubi",
+      "fields": {
+       "source_declared": 74
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "boruto-naruto-next-generations",
+      "fields": {
+       "source_declared": 70
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "tengoku-daimakyou",
+      "fields": {
+       "source_declared": 70
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "nine-peaks",
+      "fields": {
+       "source_declared": 68
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "hells-paradise-jigokuraku",
+      "fields": {
+       "source_declared": 68
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "hachimitsu-to-clover",
+      "fields": {
+       "source_declared": 68
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "namida-ame-to-serenade",
+      "fields": {
+       "source_declared": 67
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "the-reincarnation-of-the-forbidden-archmage",
+      "fields": {
+       "source_declared": 66
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "savior-of-divine-blood",
+      "fields": {
+       "source_declared": 64
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "reincarnated-as-a-son-of-an-aristocrat",
+      "fields": {
+       "source_declared": 64
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "hananoi-kun-to-koi-no-yamai",
+      "fields": {
+       "source_declared": 64
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "doraemon",
+      "fields": {
+       "source_declared": 64
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "shaman",
+      "fields": {
+       "source_declared": 63
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "wotaku-ni-koi-wa-muzukashii",
+      "fields": {
+       "source_declared": 62
+      }
+     }
+    },
+    {
+     "command": "work.update",
+     "payload": {
+      "id": "vanitas-no-carte",
+      "fields": {
+       "source_declared": 62
+      }
+     }
+    }
+   ]
+  }
+ },
+ "updates": [
+  {
+   "id": "red-storm",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 482
+   }
+  },
+  {
+   "id": "survival-story-of-a-sword-king-in-a-fantasy-world",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 311
+   }
+  },
+  {
+   "id": "volcanic-age",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 298
+   }
+  },
+  {
+   "id": "peerless-dad",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 286
+   }
+  },
+  {
+   "id": "the-long-way-of-the-warrior",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 273
+   }
+  },
+  {
+   "id": "memoir-of-the-king-of-war",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 255
+   }
+  },
+  {
+   "id": "the-superhuman-era",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 253
+   }
+  },
+  {
+   "id": "the-max-leveled-hero-will-return",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 253
+   }
+  },
+  {
+   "id": "pick-me-up-infinite-gacha",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 235
+   }
+  },
+  {
+   "id": "arcane-sniper",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 219
+   }
+  },
+  {
+   "id": "rankers-return-remake",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 216
+   }
+  },
+  {
+   "id": "reincarnation-of-the-murim-clans-former-ranker",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 198
+   }
+  },
+  {
+   "id": "auto-hunting-with-my-clones",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 176
+   }
+  },
+  {
+   "id": "miss-not-so-sidekick",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 171
+   }
+  },
+  {
+   "id": "worlds-greatest-senior-disciple",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 167
+   }
+  },
+  {
+   "id": "the-twin-siblings-new-life",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 156
+   }
+  },
+  {
+   "id": "reaper-of-the-drifting-moon",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 145
+   }
+  },
+  {
+   "id": "ill-resign-and-have-a-fresh-start-in-this-world",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 144
+   }
+  },
+  {
+   "id": "how-to-survive-as-the-devils-child",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 143
+   }
+  },
+  {
+   "id": "my-butler-not-lover",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 140
+   }
+  },
+  {
+   "id": "be-the-actor",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 140
+   }
+  },
+  {
+   "id": "life-of-a-magic-academy-mage",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 133
+   }
+  },
+  {
+   "id": "revelation-of-youth",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 131
+   }
+  },
+  {
+   "id": "little-rabbit-and-the-big-bad-leopard",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 131
+   }
+  },
+  {
+   "id": "black-killer-whale-baby",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 131
+   }
+  },
+  {
+   "id": "the-heiresss-double-life",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 130
+   }
+  },
+  {
+   "id": "i-was-just-an-ordinary-lady",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 129
+   }
+  },
+  {
+   "id": "i-failed-to-abandon-the-villain",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 127
+   }
+  },
+  {
+   "id": "i-became-the-despised-granddaughter-of-the-powerful-martial-arts-famil",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 127
+   }
+  },
+  {
+   "id": "honey-im-going-on-a-strike",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 126
+   }
+  },
+  {
+   "id": "please-throw-me-away",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 125
+   }
+  },
+  {
+   "id": "weak-teacher",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 124
+   }
+  },
+  {
+   "id": "my-sister-picked-up-the-male-lead",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 122
+   }
+  },
+  {
+   "id": "lets-go-to-work-tomorrow",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 122
+   }
+  },
+  {
+   "id": "i-was-reincarnated-as-a-baby-fox-god",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 122
+   }
+  },
+  {
+   "id": "i-used-to-be-a-boss",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 122
+   }
+  },
+  {
+   "id": "the-villainess-reverses-the-hourglass",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 121
+   }
+  },
+  {
+   "id": "princess-who-hides-her-fandom",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 121
+   }
+  },
+  {
+   "id": "ill-raise-you-well-in-this-life-your-majesty",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 120
+   }
+  },
+  {
+   "id": "the-returners-road-to-retirement",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 117
+   }
+  },
+  {
+   "id": "the-duchess-secret-dressing-room",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 115
+   }
+  },
+  {
+   "id": "the-book-eating-magician",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 114
+   }
+  },
+  {
+   "id": "matchmaking-baby-sister",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 113
+   }
+  },
+  {
+   "id": "i-become-a-fool-when-it-comes-to-my-daughter",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 112
+   }
+  },
+  {
+   "id": "like-a-chilling-flame",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 111
+   }
+  },
+  {
+   "id": "how-to-stop-the-tyrants-blackening",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 110
+   }
+  },
+  {
+   "id": "high-society",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 109
+   }
+  },
+  {
+   "id": "the-heavenly-demon-wants-a-quiet-life",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 107
+   }
+  },
+  {
+   "id": "guard-pass",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 107
+   }
+  },
+  {
+   "id": "surviving-as-an-illegitimate-princess",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 106
+   }
+  },
+  {
+   "id": "i-raised-my-childhood-friend-as-a-tyrant",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 106
+   }
+  },
+  {
+   "id": "i-only-came-to-find-my-dad",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 106
+   }
+  },
+  {
+   "id": "to-those-who-long-for-my-destruction",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 105
+   }
+  },
+  {
+   "id": "royal-marriage",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 105
+   }
+  },
+  {
+   "id": "glass-wall",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 103
+   }
+  },
+  {
+   "id": "yeon-lok-heun",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 102
+   }
+  },
+  {
+   "id": "the-male-leads-were-stolen-by-the-extra",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 102
+   }
+  },
+  {
+   "id": "genius-grandson-of-the-loan-shark-king",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 101
+   }
+  },
+  {
+   "id": "the-male-leads-nephew-loves-me-so-much-2",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 100
+   }
+  },
+  {
+   "id": "i-failed-to-divorce-my-husband",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 100
+   }
+  },
+  {
+   "id": "my-daddy-hides-his-power",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 95
+   }
+  },
+  {
+   "id": "what-a-bountiful-harvest-demon-lord",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 93
+   }
+  },
+  {
+   "id": "the-tyrants-comfort-doll",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 93
+   }
+  },
+  {
+   "id": "the-team-leader-is-tired-of-newlyweds",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 91
+   }
+  },
+  {
+   "id": "mystical",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 91
+   }
+  },
+  {
+   "id": "i-will-become-a-poison-detector-in-the-dark-world",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 91
+   }
+  },
+  {
+   "id": "emperor-of-solo-play",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 91
+   }
+  },
+  {
+   "id": "a-beloved-existence",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 91
+   }
+  },
+  {
+   "id": "the-necromancer-familys-young-heir",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 89
+   }
+  },
+  {
+   "id": "the-jinxs-lover",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 88
+   }
+  },
+  {
+   "id": "i-became-the-stepmother-of-an-irrevocable-dark-family",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 86
+   }
+  },
+  {
+   "id": "hey-little-duke-only-trust-your-sister",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 86
+   }
+  },
+  {
+   "id": "moon-shadow-sword-emperor",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 85
+   }
+  },
+  {
+   "id": "everything-is-under-the-babys-feet",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 85
+   }
+  },
+  {
+   "id": "dont-worry-we-both-agreed-to-this-fraudulent-marriage",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 84
+   }
+  },
+  {
+   "id": "the-pale-horse",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 83
+   }
+  },
+  {
+   "id": "the-illegitimate-who-devours-weapons",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 83
+   }
+  },
+  {
+   "id": "one-step-closer-to-the-demon-king",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 83
+   }
+  },
+  {
+   "id": "i-was-the-real-owner-of-elheim",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 83
+   }
+  },
+  {
+   "id": "the-snow-leopard-baby-of-the-black-leopard-family",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 82
+   }
+  },
+  {
+   "id": "my-childhood-friend-became-an-obsessive-male-lead",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 81
+   }
+  },
+  {
+   "id": "silver-demon-king",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 80
+   }
+  },
+  {
+   "id": "auto-hunting-with-clones",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 80
+   }
+  },
+  {
+   "id": "youngest-son-of-the-namgung-clan",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 79
+   }
+  },
+  {
+   "id": "second-life-of-a-trash-princess",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 79
+   }
+  },
+  {
+   "id": "heavenly-demon-tavern",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 79
+   }
+  },
+  {
+   "id": "couple-breaker",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 79
+   }
+  },
+  {
+   "id": "anz",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 79
+   }
+  },
+  {
+   "id": "the-male-leads-boyfriend-is-obsessed-with-me",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 77
+   }
+  },
+  {
+   "id": "dear-anonymous-sponsor",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 77
+   }
+  },
+  {
+   "id": "the-terminally-ill-young-master-of-the-baek-clan",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 76
+   }
+  },
+  {
+   "id": "taming-a-munchkin",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 76
+   }
+  },
+  {
+   "id": "potion-witch",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 76
+   }
+  },
+  {
+   "id": "i-raised-him-modestly-but-he-came-back-obsessed-with-me",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 76
+   }
+  },
+  {
+   "id": "fake-alliance",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 76
+   }
+  },
+  {
+   "id": "my-sweet-enemy-thy-name-is-husband",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 75
+   }
+  },
+  {
+   "id": "elegant-aubrey",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 74
+   }
+  },
+  {
+   "id": "say-ah-the-golden-spoon-is-entering",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 72
+   }
+  },
+  {
+   "id": "reincarnation-of-the-veteran-soldier",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 72
+   }
+  },
+  {
+   "id": "manual-for-using-fierce-beast",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 72
+   }
+  },
+  {
+   "id": "the-male-lead-is-in-charge-of-the-successor",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 71
+   }
+  },
+  {
+   "id": "tower-of-god-urek-mazino",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 70
+   }
+  },
+  {
+   "id": "the-duke-picked-up-something-in-the-forest",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 70
+   }
+  },
+  {
+   "id": "princess-shu",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 70
+   }
+  },
+  {
+   "id": "i-became-the-wife-of-a-tragedys-main-lead",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 70
+   }
+  },
+  {
+   "id": "even-if-the-villains-daughter-regresses",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 69
+   }
+  },
+  {
+   "id": "concubine-scandal",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 69
+   }
+  },
+  {
+   "id": "dukedoms-legendary-prodigy",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 68
+   }
+  },
+  {
+   "id": "the-dukes-teddy-bear",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 66
+   }
+  },
+  {
+   "id": "divorce-strategy",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 66
+   }
+  },
+  {
+   "id": "william-in-the-closet",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 65
+   }
+  },
+  {
+   "id": "im-the-dying-emperors-doctor",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 65
+   }
+  },
+  {
+   "id": "emilones-temptation-labyrinth",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 65
+   }
+  },
+  {
+   "id": "a-blank-slate-regression-for-the-idol-that-lost-his-original-mindset",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 65
+   }
+  },
+  {
+   "id": "i-lost-the-leash-of-the-yandere-male-lead",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 64
+   }
+  },
+  {
+   "id": "i-ended-up-raising-the-children-of-the-female-lead-and-the-male-lead",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 64
+   }
+  },
+  {
+   "id": "ebony",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 64
+   }
+  },
+  {
+   "id": "get-out-of-my-way-i-will-decide-the-ending",
+   "section": "korean_manhwa",
+   "after": {
+    "source_declared": 63
+   }
+  },
+  {
+   "id": "yu-ling-shi",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 923
+   }
+  },
+  {
+   "id": "strongest-anti-m-e-t-a",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 633
+   }
+  },
+  {
+   "id": "martial-inverse",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 550
+   }
+  },
+  {
+   "id": "tong-ling-fei",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 381
+   }
+  },
+  {
+   "id": "logging-10-000-years-into-the-future",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 376
+   }
+  },
+  {
+   "id": "i-am-carrying-gold-from-the-post-apocalyptic-world",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 371
+   }
+  },
+  {
+   "id": "iron-ladies",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 290
+   }
+  },
+  {
+   "id": "cultivator-against-hero-society",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 281
+   }
+  },
+  {
+   "id": "i-determine-my-own-destiny",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 247
+   }
+  },
+  {
+   "id": "wu-dong-qian-kun",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 231
+   }
+  },
+  {
+   "id": "metropolitan-system",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 223
+   }
+  },
+  {
+   "id": "this-villain-has-some-conscience-but-not-much",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 218
+   }
+  },
+  {
+   "id": "my-disciples-are-super-gods",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 218
+   }
+  },
+  {
+   "id": "its-too-hard-to-chase-the-tsundere-prince",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 212
+   }
+  },
+  {
+   "id": "the-strongest-body-refiner-in-history",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 205
+   }
+  },
+  {
+   "id": "formless-form",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 204
+   }
+  },
+  {
+   "id": "super-god-system",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 202
+   }
+  },
+  {
+   "id": "ultimate-soldier",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 200
+   }
+  },
+  {
+   "id": "stockpiling-ten-thousand-tons-of-pork-during-the-apocalypse",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 192
+   }
+  },
+  {
+   "id": "im-really-not-the-demon-gods-lackey",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 192
+   }
+  },
+  {
+   "id": "my-female-apprentices-are-all-big-shots-from-the-future",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 188
+   }
+  },
+  {
+   "id": "fusion-fantasy-i-can-infinite-epiphany",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 188
+   }
+  },
+  {
+   "id": "different-kings",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 186
+   }
+  },
+  {
+   "id": "records-of-the-mystic-gardens",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 185
+   }
+  },
+  {
+   "id": "the-strong-man-from-the-mental-hospital",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 181
+   }
+  },
+  {
+   "id": "young-master-please-dont-show-off",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 180
+   }
+  },
+  {
+   "id": "start-by-signing-in-and-obtaining-the-ancient-divine-body",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 179
+   }
+  },
+  {
+   "id": "global-horror-start-with-trillions-of-coins",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 177
+   }
+  },
+  {
+   "id": "my-cute-baby-is-a-wingman",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 167
+   }
+  },
+  {
+   "id": "apocalyptic-thief",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 163
+   }
+  },
+  {
+   "id": "i-eat-soft-rice-in-another-world",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 160
+   }
+  },
+  {
+   "id": "meng-shi-zai-shang",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 159
+   }
+  },
+  {
+   "id": "rogue-of-doom",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 158
+   }
+  },
+  {
+   "id": "the-peerless-concubine",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 154
+   }
+  },
+  {
+   "id": "tall-girls-can-fall-in-love-too",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 152
+   }
+  },
+  {
+   "id": "ta-sui-xian-he",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 151
+   }
+  },
+  {
+   "id": "rebirth-of-god-level-prodigal-system",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 150
+   }
+  },
+  {
+   "id": "if-i-dont-die-soon-ill-really-become-invincible",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 150
+   }
+  },
+  {
+   "id": "tang-yin-zai-yi-jie",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 149
+   }
+  },
+  {
+   "id": "i-can-see-the-success-rate",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 147
+   }
+  },
+  {
+   "id": "satans-bride",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 144
+   }
+  },
+  {
+   "id": "above-the-dome",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 139
+   }
+  },
+  {
+   "id": "i-can-have-infinite-epiphanies",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 132
+   }
+  },
+  {
+   "id": "first-frost",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 129
+   }
+  },
+  {
+   "id": "i-can-change-the-timeline-of-everything",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 128
+   }
+  },
+  {
+   "id": "my-senior-brother-is-too-steady",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 126
+   }
+  },
+  {
+   "id": "the-villainesss-survival-plan",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 123
+   }
+  },
+  {
+   "id": "maxed-strength-stats-necromancer",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 122
+   }
+  },
+  {
+   "id": "as-i-become-stronger-when-i-meet-a-strong-opponent-my-cultivation-has-",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 116
+   }
+  },
+  {
+   "id": "overly-ferocious-of-being-cautious",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 114
+   }
+  },
+  {
+   "id": "my-passive-skills-are-invincible",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 113
+   }
+  },
+  {
+   "id": "global-beast-tamer-i-can-see-the-path-of-evolution",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 113
+   }
+  },
+  {
+   "id": "serpent-ancestor",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 110
+   }
+  },
+  {
+   "id": "dragon-throne",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 110
+   }
+  },
+  {
+   "id": "tycoons-goddess-contract-system",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 106
+   }
+  },
+  {
+   "id": "the-sect-leaders-odd-journey",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 105
+   }
+  },
+  {
+   "id": "plundering-the-heavens",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 104
+   }
+  },
+  {
+   "id": "legacy-of-the-nine-suns",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 101
+   }
+  },
+  {
+   "id": "starting-as-the-black-dragon-boss-i-am-invincible",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 100
+   }
+  },
+  {
+   "id": "i-changed-my-life-by-signing-in",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 100
+   }
+  },
+  {
+   "id": "apocalyptic-super-system",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 100
+   }
+  },
+  {
+   "id": "dao-of-the-bizarre-immortal",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 99
+   }
+  },
+  {
+   "id": "stay-awake-all-night",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 97
+   }
+  },
+  {
+   "id": "supreme-curse-master",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 96
+   }
+  },
+  {
+   "id": "sinister-immortal-path",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 95
+   }
+  },
+  {
+   "id": "eternal-god-emperor",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 95
+   }
+  },
+  {
+   "id": "only-for-love",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 92
+   }
+  },
+  {
+   "id": "confession",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 92
+   }
+  },
+  {
+   "id": "perfect-supreme",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 89
+   }
+  },
+  {
+   "id": "coming-out-of-seclusion-after-a-hundred-thousand-years",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 89
+   }
+  },
+  {
+   "id": "back-to-spring",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 89
+   }
+  },
+  {
+   "id": "the-drifting-star",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 88
+   }
+  },
+  {
+   "id": "the-first-sword-of-earth",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 87
+   }
+  },
+  {
+   "id": "king-killer-reborn",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 86
+   }
+  },
+  {
+   "id": "trouble-with-the-president-return-of-the-princess",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 85
+   }
+  },
+  {
+   "id": "protect-my-star",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 80
+   }
+  },
+  {
+   "id": "i-became-the-king-by-scavenging",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 80
+   }
+  },
+  {
+   "id": "the-strongest-sect-of-all-times",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 77
+   }
+  },
+  {
+   "id": "a-billion-stars-cant-amount-to-you",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 74
+   }
+  },
+  {
+   "id": "the-butcher-blade-that-pierces-all-realms",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 72
+   }
+  },
+  {
+   "id": "second-to-none-adoration",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 71
+   }
+  },
+  {
+   "id": "devils-luck",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 70
+   }
+  },
+  {
+   "id": "after-ten-years-of-chopping-wood-immortals-begged-to-become-my-discipl",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 68
+   }
+  },
+  {
+   "id": "worthless-profession-dragon-tamer",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 66
+   }
+  },
+  {
+   "id": "from-six-to-sovereignty-the-girl-who-ruled",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 65
+   }
+  },
+  {
+   "id": "brothers-sick-love",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 64
+   }
+  },
+  {
+   "id": "building-the-strongest-shaolin-temple-in-another-world",
+   "section": "chinese_manhua",
+   "after": {
+    "source_declared": 62
+   }
+  },
+  {
+   "id": "chi-no-wadachi",
+   "section": "comics",
+   "after": {
+    "source_declared": 150
+   }
+  },
+  {
+   "id": "ron-kamonohashi-deranged-detective",
+   "section": "comics",
+   "after": {
+    "source_declared": 143
+   }
+  },
+  {
+   "id": "tensei-shitara-slime-datta-ken",
+   "section": "comics",
+   "after": {
+    "source_declared": 133
+   }
+  },
+  {
+   "id": "kimi-wa-houkago-insomnia",
+   "section": "comics",
+   "after": {
+    "source_declared": 122
+   }
+  },
+  {
+   "id": "jibaku-shounen-hanako-kun",
+   "section": "comics",
+   "after": {
+    "source_declared": 116
+   }
+  },
+  {
+   "id": "sukinako-ga-megane-wo-wasureta",
+   "section": "comics",
+   "after": {
+    "source_declared": 106
+   }
+  },
+  {
+   "id": "ranma-1-2",
+   "section": "comics",
+   "after": {
+    "source_declared": 106
+   }
+  },
+  {
+   "id": "kimi-wa-yotsuba-no-clover",
+   "section": "comics",
+   "after": {
+    "source_declared": 106
+   }
+  },
+  {
+   "id": "basara",
+   "section": "comics",
+   "after": {
+    "source_declared": 105
+   }
+  },
+  {
+   "id": "oushitsu-kyoushi-haine",
+   "section": "comics",
+   "after": {
+    "source_declared": 103
+   }
+  },
+  {
+   "id": "ashita-no-joe",
+   "section": "comics",
+   "after": {
+    "source_declared": 99
+   }
+  },
+  {
+   "id": "07-ghost",
+   "section": "comics",
+   "after": {
+    "source_declared": 99
+   }
+  },
+  {
+   "id": "monkey-peak",
+   "section": "comics",
+   "after": {
+    "source_declared": 95
+   }
+  },
+  {
+   "id": "jojo-no-kimyou-na-bouken-part-7-steel-ball-run",
+   "section": "comics",
+   "after": {
+    "source_declared": 94
+   }
+  },
+  {
+   "id": "the-killer-inside",
+   "section": "comics",
+   "after": {
+    "source_declared": 92
+   }
+  },
+  {
+   "id": "kanojo-mo-kanojo",
+   "section": "comics",
+   "after": {
+    "source_declared": 92
+   }
+  },
+  {
+   "id": "my-deepest-secret",
+   "section": "comics",
+   "after": {
+    "source_declared": 91
+   }
+  },
+  {
+   "id": "eyeshield-21",
+   "section": "comics",
+   "after": {
+    "source_declared": 87
+   }
+  },
+  {
+   "id": "hitomi-chan-wa-hitomishiri",
+   "section": "comics",
+   "after": {
+    "source_declared": 86
+   }
+  },
+  {
+   "id": "kaichou-wa-maid-sama",
+   "section": "comics",
+   "after": {
+    "source_declared": 85
+   }
+  },
+  {
+   "id": "the-reversal-of-my-life-as-a-side-character",
+   "section": "comics",
+   "after": {
+    "source_declared": 83
+   }
+  },
+  {
+   "id": "akumetsu",
+   "section": "comics",
+   "after": {
+    "source_declared": 83
+   }
+  },
+  {
+   "id": "ijimeru-yabai-yatsu",
+   "section": "comics",
+   "after": {
+    "source_declared": 82
+   }
+  },
+  {
+   "id": "grand-blue",
+   "section": "comics",
+   "after": {
+    "source_declared": 82
+   }
+  },
+  {
+   "id": "death-penalty",
+   "section": "comics",
+   "after": {
+    "source_declared": 82
+   }
+  },
+  {
+   "id": "liar-satsuki-can-see-death",
+   "section": "comics",
+   "after": {
+    "source_declared": 81
+   }
+  },
+  {
+   "id": "lord-of-goblins",
+   "section": "comics",
+   "after": {
+    "source_declared": 80
+   }
+  },
+  {
+   "id": "hirunaka-no-ryuusei",
+   "section": "comics",
+   "after": {
+    "source_declared": 78
+   }
+  },
+  {
+   "id": "freaking-romance",
+   "section": "comics",
+   "after": {
+    "source_declared": 78
+   }
+  },
+  {
+   "id": "billy-bat",
+   "section": "comics",
+   "after": {
+    "source_declared": 78
+   }
+  },
+  {
+   "id": "arte",
+   "section": "comics",
+   "after": {
+    "source_declared": 78
+   }
+  },
+  {
+   "id": "the-fragrant-flower-blooms-with-dignity",
+   "section": "comics",
+   "after": {
+    "source_declared": 77
+   }
+  },
+  {
+   "id": "kurosaki-kun-no-iinari-ni-nante-naranai",
+   "section": "comics",
+   "after": {
+    "source_declared": 77
+   }
+  },
+  {
+   "id": "honey-lemon-soda",
+   "section": "comics",
+   "after": {
+    "source_declared": 77
+   }
+  },
+  {
+   "id": "spiral-suiri-no-kizuna",
+   "section": "comics",
+   "after": {
+    "source_declared": 76
+   }
+  },
+  {
+   "id": "hoshi-furu-oukoku-no-nina",
+   "section": "comics",
+   "after": {
+    "source_declared": 76
+   }
+  },
+  {
+   "id": "bungou-stray-dogs-wan",
+   "section": "comics",
+   "after": {
+    "source_declared": 76
+   }
+  },
+  {
+   "id": "veil",
+   "section": "comics",
+   "after": {
+    "source_declared": 75
+   }
+  },
+  {
+   "id": "tsuki-ga-michibiku-isekai-douchuu",
+   "section": "comics",
+   "after": {
+    "source_declared": 74
+   }
+  },
+  {
+   "id": "my-new-wife-is-forcing-herself-to-smile",
+   "section": "comics",
+   "after": {
+    "source_declared": 74
+   }
+  },
+  {
+   "id": "amagami-san-chi-no-enmusubi",
+   "section": "comics",
+   "after": {
+    "source_declared": 74
+   }
+  },
+  {
+   "id": "boruto-naruto-next-generations",
+   "section": "comics",
+   "after": {
+    "source_declared": 70
+   }
+  },
+  {
+   "id": "tengoku-daimakyou",
+   "section": "comics",
+   "after": {
+    "source_declared": 70
+   }
+  },
+  {
+   "id": "nine-peaks",
+   "section": "comics",
+   "after": {
+    "source_declared": 68
+   }
+  },
+  {
+   "id": "hells-paradise-jigokuraku",
+   "section": "comics",
+   "after": {
+    "source_declared": 68
+   }
+  },
+  {
+   "id": "hachimitsu-to-clover",
+   "section": "comics",
+   "after": {
+    "source_declared": 68
+   }
+  },
+  {
+   "id": "namida-ame-to-serenade",
+   "section": "comics",
+   "after": {
+    "source_declared": 67
+   }
+  },
+  {
+   "id": "the-reincarnation-of-the-forbidden-archmage",
+   "section": "comics",
+   "after": {
+    "source_declared": 66
+   }
+  },
+  {
+   "id": "savior-of-divine-blood",
+   "section": "comics",
+   "after": {
+    "source_declared": 64
+   }
+  },
+  {
+   "id": "reincarnated-as-a-son-of-an-aristocrat",
+   "section": "comics",
+   "after": {
+    "source_declared": 64
+   }
+  },
+  {
+   "id": "hananoi-kun-to-koi-no-yamai",
+   "section": "comics",
+   "after": {
+    "source_declared": 64
+   }
+  },
+  {
+   "id": "doraemon",
+   "section": "comics",
+   "after": {
+    "source_declared": 64
+   }
+  },
+  {
+   "id": "shaman",
+   "section": "comics",
+   "after": {
+    "source_declared": 63
+   }
+  },
+  {
+   "id": "wotaku-ni-koi-wa-muzukashii",
+   "section": "comics",
+   "after": {
+    "source_declared": 62
+   }
+  },
+  {
+   "id": "vanitas-no-carte",
+   "section": "comics",
+   "after": {
+    "source_declared": 62
+   }
+  }
+ ]
+}
