@@ -97,13 +97,17 @@ jobs:
                 ;;
             esac
             if [ -n "$effective" ]; then
+              # Keep a copy of the command file. The commit step deletes the pending file, and the
+              # verify step has to read the same commands back at the end of the run: pointing it at
+              # the pending path made every batch run fail its own verification with "unreadable"
+              # (2026-12-26 21:00, four runs) even though the writes had landed.
+              cp "$effective" "/tmp/cmd-$n.json"
               if node scripts/admin/apply-batch.mjs --file "$effective" --write; then
                 echo "ok $file" >> /tmp/queue-applied.txt
-                echo "$effective" >> /tmp/queue-command-files.txt
               else
                 echo "failed $file: apply-batch reported failures (see the log above)" | tee -a /tmp/queue-failures.txt
-                echo "$effective" >> /tmp/queue-command-files.txt
               fi
+              echo "/tmp/cmd-$n.json" >> /tmp/queue-command-files.txt
               cp /tmp/apply-batch-result.json "/tmp/apply-batch-result-$n.json" 2>/dev/null || true
             fi
           done < /tmp/queue.txt
