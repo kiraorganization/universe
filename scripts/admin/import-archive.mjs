@@ -1,21 +1,24 @@
 #!/usr/bin/env node
 /**
- * import-archive — put a novel tree in the repo from a hosted .tgz, with the counts.
+ * import-archive — put novel trees in the repo from a hosted .tgz, with their counts.
  *
- * The extractor can only hand us files through an editor one at a time, and a novel is
- * hundreds of files. So the archive is hosted on a Pages project and this script pulls it,
- * checks it, unpacks it and commits it, then sets the row's and the entry's chapter count
- * from the index it just wrote — one action instead of three, and no second source of truth.
+ * target_dir may be one work (novels/<id>) or a whole tree (novels), because the extractor
+ * ships three works at a time. Every work found under the target that has an index.json gets
+ * its row and its chapters.json entry set from that index, so a novel never lands with a
+ * catalogue count that disagrees with the text a reader can open.
  *
  * Refused outright, before anything is written:
  *   - a non-https URL, or anything not ending .tgz/.tar.gz
- *   - a target_dir that is not under novels/ or text/, or that contains .. or a leading slash
+ *   - a target_dir outside novels/ or text/, or containing .. or a leading slash
  *   - any entry with an absolute path, a .. segment, a symlink or a hardlink
  *   - an index.json that is not valid JSON with a chapters array
  *   - a tree whose chapter files and index entries do not match exactly
  *   - any file that already exists with different content, unless allow_replace is true
+ *
+ * A chapter number is read from the index entry's n, number, num, chapter or id: the
+ * extractor writes {n, title, paras, chars} and a reader that only knows "number" sees none.
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname, posix } from 'node:path';
 import { createHash } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
@@ -30,13 +33,14 @@ const ROOT = process.cwd();
 const fail = (message) => { console.error(`REFUSED: ${message}`); process.exit(3); };
 
 if (!/^https:\/\/[^\s]+\.(tgz|tar\.gz)$/i.test(URL_IN)) fail(`archive_url must be an https .tgz or .tar.gz, got "${URL_IN}"`);
-if (!/^(novels|text)\/[A-Za-z0-9._-]+$/.test(TARGET)) fail(`target_dir must be novels/<id> or text/<id>, got "${TARGET}"`);
+if (!/^(novels|text)(\/[A-Za-z0-9._-]+)?$/.test(TARGET)) fail(`target_dir must be novels, novels/<id>, text or text/<id>, got "${TARGET}"`);
 
-const buffer = Buffer.from(await (await fetch(URL_IN)).arrayBuffer());
+const response = await fetch(URL_IN);
+if (!response.ok) fail(`fetch failed: HTTP ${response.status}`);
+const buffer = Buffer.from(await response.arrayBuffer());
 const sha256 = createHash('sha256').update(buffer).digest('hex');
 const tar = gunzipSync(buffer);
 
-/** Minimal tar reader: regular files and directories only. */
 function readTar(buf) {
   const files = new Map();
   let off = 0;
@@ -53,10 +57,7 @@ function readTar(buf) {
     const dataEnd = dataStart + size;
     off = dataStart + Math.ceil(size / 512) * 512;
     if (type === '5') continue;
-    if (type === '0' || type === '\0' || type === '') {
-      files.set(full, buf.subarray(dataStart, dataEnd));
-      continue;
-    }
+    if (type === '0' || type === '\0' || type === '') { files.set(full, buf.subarray(dataStart, dataEnd)); continue; }
     if (type === 'L' || type === 'K') continue;
     fail(`archive holds an entry of type "${type}" at ${full}; only files and directories are allowed`);
   }
@@ -79,18 +80,26 @@ for (const [name, data] of entries) {
   clean.set(resolved, data);
 }
 
-const indexPath = [...clean.keys()].find((p) => p === 'index.json' || p.endsWith('/index.json'));
-if (!indexPath) fail('archive has no index.json');
-let index;
-try { index = JSON.parse(clean.get(indexPath).toString('utf8')); } catch (error) { fail(`index.json is not valid JSON: ${error.message}`); }
-const numbers = Array.isArray(index) ? index : index?.chapters;
-if (!Array.isArray(numbers)) fail('index.json has no chapters array');
+const numOf = (n) => (typeof n === 'object' && n !== null ? (n.n ?? n.number ?? n.num ?? n.chapter ?? n.id) : n);
+const indexes = [...clean.keys()].filter((p) => p === 'index.json' || p.endsWith('/index.json'));
+if (!indexes.length) fail('archive has no index.json');
 
-const files = [...clean.keys()].filter((p) => p.endsWith('.json') && p !== indexPath).map((p) => posix.basename(p, '.json'));
-const want = new Set(numbers.map((n) => String(typeof n === 'object' ? n.number ?? n.id ?? n.chapter : n)));
-const missing = [...want].filter((n) => !files.includes(n));
-const extra = files.filter((f) => !want.has(f));
-if (missing.length || extra.length) fail(`index and files disagree: ${missing.length} listed without a file (${missing.slice(0, 5).join(', ')}), ${extra.length} files without an entry (${extra.slice(0, 5).join(', ')})`);
+const works = [];
+for (const indexPath of indexes) {
+  const dir = indexPath === 'index.json' ? '' : indexPath.slice(0, -'index.json'.length - 1);
+  const workId = dir ? posix.basename(dir) : TARGET.split('/').pop();
+  let index;
+  try { index = JSON.parse(clean.get(indexPath).toString('utf8')); } catch (error) { fail(`${indexPath} is not valid JSON: ${error.message}`); }
+  const numbers = Array.isArray(index) ? index : index?.chapters;
+  if (!Array.isArray(numbers)) fail(`${indexPath} has no chapters array`);
+  const prefix = dir ? `${dir}/` : '';
+  const files = [...clean.keys()].filter((p) => p.startsWith(prefix) && p.endsWith('.json') && p !== indexPath && !p.slice(prefix.length).includes('/')).map((p) => posix.basename(p, '.json'));
+  const want = numbers.map((n) => String(numOf(n)));
+  const missing = want.filter((n) => !files.includes(n));
+  const extra = files.filter((f) => !want.includes(f));
+  if (missing.length || extra.length) fail(`${indexPath}: ${missing.length} listed without a file (${missing.slice(0, 5).join(', ')}), ${extra.length} files without an entry (${extra.slice(0, 5).join(', ')})`);
+  works.push({ workId, numbers, title: index?.title || workId });
+}
 
 const added = [];
 const skipped = [];
@@ -98,8 +107,7 @@ const conflicts = [];
 for (const [rel, data] of clean) {
   const dest = join(ROOT, TARGET, rel);
   if (existsSync(dest)) {
-    const same = readFileSync(dest).equals(data);
-    if (same) { skipped.push(rel); continue; }
+    if (readFileSync(dest).equals(data)) { skipped.push(rel); continue; }
     conflicts.push(rel);
     continue;
   }
@@ -108,44 +116,43 @@ for (const [rel, data] of clean) {
   added.push(rel);
 }
 if (conflicts.length && !ALLOW_REPLACE) fail(`${conflicts.length} file(s) already exist with different content: ${conflicts.slice(0, 8).join(', ')}`);
-if (conflicts.length && ALLOW_REPLACE) {
-  for (const rel of conflicts) writeFileSync(join(ROOT, TARGET, rel), clean.get(rel));
-}
+if (conflicts.length && ALLOW_REPLACE) for (const rel of conflicts) writeFileSync(join(ROOT, TARGET, rel), clean.get(rel));
 
-/* counts: the row and the entry take their number from the index we just wrote */
-const workId = TARGET.split('/').pop();
-const sections = ['korean_manhwa', 'chinese_manhua', 'web_novels', 'light_novels', 'novels', 'books', 'comics', 'anime'];
-let rowTouched = null;
-for (const section of sections) {
-  const p = join(ROOT, `library/${section}.json`);
-  if (!existsSync(p)) continue;
-  const rows = JSON.parse(readFileSync(p, 'utf8'));
-  const list = Array.isArray(rows) ? rows : rows?.works || rows?.items;
-  if (!Array.isArray(list)) continue;
-  const row = list.find((r) => r && String(r.id) === workId);
-  if (!row) continue;
-  row.chapters = numbers.length;
-  row.latest_chapter = numbers.length ? Math.max(...numbers.map((n) => Number(typeof n === 'object' ? n.number ?? n.id : n)).filter(Number.isFinite)) : 0;
-  row.source_declared = Math.max(Number(row.source_declared) || 0, numbers.length);
-  writeFileSync(p, JSON.stringify(rows));
-  rowTouched = section;
-  break;
+const SECTIONS = ['korean_manhwa', 'chinese_manhua', 'web_novels', 'light_novels', 'novels', 'books', 'comics', 'anime'];
+const sections = {};
+for (const section of SECTIONS) {
+  const list = (() => { try { return JSON.parse(readFileSync(join(ROOT, `library/${section}.json`), 'utf8')); } catch { return null; } })();
+  if (Array.isArray(list)) sections[section] = list;
 }
-const cp = join(ROOT, 'chapters.json');
-if (existsSync(cp)) {
-  const chapters = JSON.parse(readFileSync(cp, 'utf8'));
-  const entry = chapters[workId] || {};
-  const list = numbers.map((n) => Number(typeof n === 'object' ? n.number ?? n.id : n)).filter(Number.isFinite).sort((a, b) => a - b);
-  chapters[workId] = {
-    ...entry,
-    work_id: workId,
-    kind: entry.kind || 'novel',
-    title: entry.title || index?.title || workId,
-    chapters: [...new Set(list)],
-    source_declared: Math.max(Number(entry.source_declared) || 0, list.length),
-  };
-  writeFileSync(cp, JSON.stringify(chapters));
+const chapters = (() => { try { return JSON.parse(readFileSync(join(ROOT, 'chapters.json'), 'utf8')); } catch { return null; } })();
+const counts = [];
+const dirty = new Set();
+for (const { workId, numbers, title } of works) {
+  const nums = numbers.map((n) => Number(numOf(n))).filter(Number.isFinite).sort((a, b) => a - b);
+  for (const [section, list] of Object.entries(sections)) {
+    const row = list.find((r) => r && String(r.id) === workId);
+    if (!row) continue;
+    row.chapters = numbers.length;
+    row.latest_chapter = nums.length ? Math.max(...nums) : 0;
+    row.source_declared = Math.max(Number(row.source_declared) || 0, numbers.length);
+    dirty.add(section);
+    break;
+  }
+  if (chapters) {
+    const entry = chapters[workId] || {};
+    chapters[workId] = {
+      ...entry,
+      work_id: workId,
+      kind: entry.kind || 'novel',
+      title: entry.title || title,
+      chapters: [...new Set(nums)],
+      source_declared: Math.max(Number(entry.source_declared) || 0, nums.length),
+    };
+  }
+  counts.push({ work: workId, chapters: numbers.length, first: nums.length ? Math.min(...nums) : null, last: nums.length ? Math.max(...nums) : null });
 }
+for (const section of dirty) writeFileSync(join(ROOT, `library/${section}.json`), JSON.stringify(sections[section]));
+if (chapters) writeFileSync(join(ROOT, 'chapters.json'), JSON.stringify(chapters));
 
 console.log(JSON.stringify({
   archive_sha256: sha256,
@@ -154,8 +161,5 @@ console.log(JSON.stringify({
   files_added: added.length,
   files_skipped_identical: skipped.length,
   files_replaced: ALLOW_REPLACE ? conflicts.length : 0,
-  chapters: numbers.length,
-  first_chapter: Math.min(...numbers.map((n) => Number(typeof n === 'object' ? n.number ?? n.id : n))),
-  last_chapter: Math.max(...numbers.map((n) => Number(typeof n === 'object' ? n.number ?? n.id : n))),
-  library_section: rowTouched,
+  works: counts,
 }, null, 2));
