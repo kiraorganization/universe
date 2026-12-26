@@ -13,7 +13,7 @@ concurrency:
 jobs:
   apply:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,11 +24,11 @@ jobs:
           PATCH_URL: ${{ inputs.patch_url }}
         run: node scripts/admin/fetch-command.mjs
       - name: Apply it
-        run: node scripts/admin/apply-command.mjs --command "$(cat /tmp/admin-command.json)" --write
+        run: node scripts/admin/apply-batch.mjs --file /tmp/admin-command.json --write
       - name: Guard — refuse a commit that loses data
         run: node scripts/admin/guard-library.mjs
       - name: Commit
-        if: always()
+        if: success()
         run: |
           mkdir -p admin
           git config user.name "kira-universe-bot"
