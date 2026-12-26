@@ -21,7 +21,7 @@ jobs:
         run: node scripts/build-latest.mjs
       - name: Audit the catalogue and repair what the sources answer
         run: node scripts/audit-catalog.mjs
-      - name: Watchtower — cheap checks every run (artwork, Arabic name, mapped source)
+      - name: Watchtower — cheap checks every run (artwork repaired; names and sources proposed as a patch)
         env:
           WATCHTOWER_DIR: .
           WATCHTOWER_HOST_GAP_MS: '1200'
@@ -41,7 +41,7 @@ jobs:
         run: |
           git config user.name "kira-bot"
           git config user.email "kira-bot@users.noreply.github.com"
-          git add latest.json status.json watchtower-log.json watchtower-state.json shard-*.json
+          git add latest.json status.json watchtower-log.json watchtower-state.json shard-*.json admin/batches
           if git diff --staged --quiet; then
             echo "latest.json unchanged - nothing to commit"
           else
