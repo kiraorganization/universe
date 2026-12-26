@@ -279,6 +279,178 @@ const az = {
   },
 };
 
+
+/* ------------------------------------------------------- work identity (source.add) */
+// The admin panel's "paste a link" box needs three things an adapter never had to give:
+// which source a URL belongs to, the work's slug inside it, and the work's own name and
+// cover. Chapter lists still come from the adapters above, so a URL only ever becomes a
+// work when the adapter can actually list its chapters.
+
+const HOSTS = {
+  'mangatime.org': { key: 'mt', paths: [/^\/series\/([^/?#]+)/, /^\/manga\/([^/?#]+)/] },
+  'riwaqmanhwa.com': { key: 'rq', paths: [/^\/work\/([^/?#]+)/, /^\/series\/([^/?#]+)/, /^\/manga\/([^/?#]+)/] },
+  'man9a.net': { key: 'm9', paths: [/^\/(?:manhwa|manhua|novel)\/([^/?#]+)/, /^\/series\/([^/?#]+)/] },
+  'fareeqx.com': { key: 'fx', paths: [/^\/series\/([^/?#]+)/, /^\/manga\/([^/?#]+)/] },
+  'azorafly.com': { key: 'az', paths: [/^\/series\/([^/?#]+)/, /^\/manga\/([^/?#]+)/] },
+  'mangarabi.com': { key: 'mr', paths: [/^\/manga\/([^/?#]+)/, /^\/series\/([^/?#]+)/] },
+};
+
+const HOST_LABEL = {
+  mt: 'مانجا تايم', rq: 'رواق المانهوا', m9: 'مانجا 9', fx: 'فريق إكس', az: 'أزورا فلاي', mr: 'مانجا عربي',
+};
+
+/** Which source a pasted URL belongs to, and the slug it names. Null when unknown. */
+export function sourceFromUrl(raw) {
+  let url;
+  try {
+    url = new URL(String(raw || '').trim());
+  } catch {
+    return null;
+  }
+  const host = url.host.replace(/^www\./, '').toLowerCase();
+  const entry = HOSTS[host];
+  if (!entry) return { known: false, host, key: null, slug: '' };
+  for (const re of entry.paths) {
+    const m = url.pathname.match(re);
+    if (m) return { known: true, host, key: entry.key, slug: decodeURIComponent(m[1]), label: HOST_LABEL[entry.key] || host };
+  }
+  return { known: true, host, key: entry.key, slug: '', label: HOST_LABEL[entry.key] || host, pathError: `مسار غير معروف على ${host}` };
+}
+
+const decodeEntities = (text) =>
+  String(text || '')
+    .replace(/&quot;/g, '"')
+    .replace(/&#0?39;|&apos;/g, "'")
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&nbsp;/g, ' ')
+    .trim();
+
+/** The Arabic run inside a source title, e.g. "Berserk مانهوا … – بيرسيرك" -> "بيرسيرك". */
+export function arabicFromTitle(title) {
+  const STOP = new Set(['مانجا', 'مانهوا', 'مانها', 'مانهو', 'مانهوا', 'فصل', 'الفصل', 'مترجم', 'مترجمة', 'رواية', 'مانجا', 'كوميكس']);
+  const text = decodeEntities(title);
+  const runs = text.match(/[\u0600-\u06FF][\u0600-\u06FF\s\d]*/g) || [];
+  let best = '';
+  for (const raw of runs) {
+    const parts = raw.replace(/[\s\d]+/g, ' ').trim().split(' ').filter(Boolean);
+    while (parts.length && STOP.has(parts[0])) parts.shift();
+    while (parts.length && STOP.has(parts[parts.length - 1])) parts.pop();
+    const candidate = parts.join(' ').trim();
+    if (candidate.length > best.length) best = candidate;
+  }
+  return best;
+}
+
+async function htmlSeries(base, url, headers) {
+  const html = await fetchText(url, { headers: { accept: 'text/html', ...(headers || {}) } });
+  const image = (html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i) || [])[1] || '';
+  const rawTitle = (html.match(/<title[^>]*>([^<]*)<\/title>/i) || [])[1] || '';
+  // Source pages decorate the name: "X - مانجا مترجمة | Team-X". Keep the name.
+  const title = decodeEntities(rawTitle)
+    .split('|')[0]
+    .replace(/\s*[-–—]\s*(?:مانجا|مانهوا|مانها|مترجم|مترجمة|فصل|الفصل)\b.*$/u, '')
+    .trim();
+  return { title, cover: image ? abs(base, decodeEntities(image)) : '' };
+}
+
+const SERIES = {
+  async mt(slug) {
+    const series = await mtCall('content.getSeriesBySlug', { slug });
+    const chapters = await mt.listChapters(slug);
+    return {
+      title: series.nameAr || series.title || '',
+      titleLatin: series.nameEn || series.title || '',
+      cover: series.coverUrl ? abs(MT, series.coverUrl) : '',
+      chapters,
+      section: series.type === 'manhua' ? 'chinese_manhua' : 'korean_manhwa',
+      meta: { type: series.type || '', status: series.status || '', year: series.year || null },
+    };
+  },
+  async rq(slug) {
+    const body = await fetchJson(`${RQ}/api/works/${encodeURIComponent(slug)}`);
+    const chapters = await rq.listChapters(slug);
+    // riwaq answers an English title and an Arabic description: the Arabic name comes
+    // from the page title, which carries it for most works and not at all for others.
+    let arabic = '';
+    try {
+      const page = await htmlSeries(RQ, `${RQ}/work/${encodeURIComponent(slug)}`);
+      arabic = arabicFromTitle(page.title);
+    } catch {
+      /* the page is decoration: the API already gave us the work */
+    }
+    return {
+      title: arabic || body.title || '',
+      titleLatin: body.title || '',
+      cover: body.cover ? abs(RQ, body.cover) : '',
+      chapters,
+      section: 'korean_manhwa',
+      meta: { status: body.status || '', genres: body.genres || [] },
+    };
+  },
+  async m9(slug) {
+    const errors = [];
+    for (const section of ['manhwa', 'manhua', 'novel']) {
+      try {
+        const page = await htmlSeries(M9, `${M9}/${section}/${encodeURIComponent(slug)}`);
+        const chapters = await m9.listChapters(slug);
+        return {
+          title: arabicFromTitle(page.title) || page.title,
+          titleLatin: '',
+          cover: page.cover,
+          chapters,
+          section: section === 'manhua' ? 'chinese_manhua' : 'korean_manhwa',
+          meta: { section },
+        };
+      } catch (error) {
+        errors.push(`${section}:${error.message}`);
+      }
+    }
+    throw new Error(`no-work (${errors.join(',') || 'no-section'})`);
+  },
+  async fx(slug) {
+    const page = await htmlSeries(FX, `${FX}/series/${encodeURIComponent(slug)}`, FX_HEADERS);
+    const chapters = await fx.listChapters(slug);
+    return {
+      title: arabicFromTitle(page.title) || page.title,
+      titleLatin: '',
+      cover: page.cover,
+      chapters,
+      section: 'korean_manhwa',
+      meta: {},
+    };
+  },
+  async az(slug) {
+    const page = await htmlSeries(AZ, `${AZ}/series/${encodeURIComponent(slug)}`);
+    const chapters = await az.listChapters(slug);
+    return {
+      title: arabicFromTitle(page.title) || page.title,
+      titleLatin: '',
+      cover: page.cover,
+      chapters,
+      section: 'korean_manhwa',
+      meta: {},
+    };
+  },
+  async mr(slug) {
+    const page = await htmlSeries(MR, proxied(`${MR}/manga/${encodeURIComponent(slug)}`));
+    const chapters = await mr.listChapters(slug);
+    return {
+      title: arabicFromTitle(page.title) || page.title,
+      titleLatin: '',
+      cover: page.cover,
+      chapters,
+      section: 'korean_manhwa',
+      meta: {},
+    };
+  },
+};
+
+export function seriesFor(key) {
+  return SERIES[key] || null;
+}
+
 export const ADAPTERS = { mr, m9, mt, rq, fx, az };
 
 export function adapterFor(source) {
