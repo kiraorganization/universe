@@ -18,7 +18,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: admin-archive
+  group: main-commit   # one writer at a time: two commits close together cancel each other's Pages build
   cancel-in-progress: false
 jobs:
   import:
