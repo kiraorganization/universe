@@ -23,12 +23,16 @@ jobs:
       - name: Build latest.json
         run: node scripts/build-latest.mjs
       - name: Audit the catalogue and repair what the sources answer
+        env:
+          # Rights hold 2026-12-26: metadata and audits keep running, covers are frozen.
+          COVERS_FROZEN: '1'
         run: node scripts/audit-catalog.mjs
       - name: Watchtower — cheap checks every run (artwork repaired; names and sources proposed as a patch)
         env:
           WATCHTOWER_DIR: .
           WATCHTOWER_HOST_GAP_MS: '1200'
           WATCHTOWER_HOST_BUDGET: '20'
+          COVERS_FROZEN: '1'
         run: node scripts/watchtower.mjs 20
       # Opening a chapter is the expensive part, and the sources answer a burst of
       # chapter requests with a block. It runs once an hour, on a small batch.
@@ -39,6 +43,7 @@ jobs:
           WATCHTOWER_HOST_GAP_MS: '2000'
           WATCHTOWER_HOST_BUDGET: '12'
           WATCHTOWER_PROBES: '10'
+          COVERS_FROZEN: '1'
         run: node scripts/watchtower.mjs 12 --deep
       - name: Commit only when something changed
         run: |
