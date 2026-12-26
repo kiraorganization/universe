@@ -27,57 +27,6 @@ const esc = (value) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
-/**
- * The words a source page adds to a work's own heading: its section, its chapter
- * count, and the word "translated". They belong to the page, not to the name.
- */
-const JUNK_PART = [/^مانها?$/i, /^مانهوا$/i, /^مانجا$/i, /^مترجم(ة|ه)?$/, /^الفصل\s*\d+$/, /^\d+$/, /^manga$/i, /^manhwa$/i, /^manhua$/i];
-
-function stripJunk(text) {
-  return String(text ?? '')
-    .replace(/الفصل\s*\d+/g, ' ')
-    .replace(/مترجم(ة|ه)?/g, ' ')
-    .replace(/(^|\s)(مانها|مانهوا|مانجا|manga|manhwa|manhua)(\s|$)/gi, ' ')
-    .replace(/…+/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-/** How much of a text is Arabic letters: the name on an Arabic page is the Arabic one. */
-function arabicShare(text) {
-  const letters = [...text].filter((char) => /\p{L}/u.test(char));
-  if (!letters.length) return 0;
-  return letters.filter((char) => /[\u0600-\u06FF]/.test(char)).length / letters.length;
-}
-
-/**
- * A work's name, read from the fields the catalogue itself uses.
- *
- * A source page's heading is not a name: it reads "Magic empire مانها الفصل 952 –
- * امبراطور السحر … مترجم". Taking that text into a title tag puts the source's
- * own furniture in front of Google and every link preview. So each candidate is
- * split on the separators a heading uses, the parts that are only section words
- * or a chapter count are dropped, and the most Arabic piece wins - the same name
- * the catalogue shows, never the source's sentence.
- */
-function nameFrom(row) {
-  const parts = [row.title_arabic, row.title_english, row.title_original, row.title]
-    .map((value) => String(value ?? '').trim())
-    .filter(Boolean)
-    // Only the separators a source heading uses. A hyphen inside a name stays:
-    // "بلاك كلوفر - الموسم الثاني" is one title, not two.
-    .flatMap((value) => value.split(/\s*[–—|]\s*|…+/))
-    .map(stripJunk)
-    .filter(Boolean)
-    .filter((part) => !JUNK_PART.some((re) => re.test(part)));
-  if (!parts.length) return '';
-  const arabic = parts
-    .filter((part) => arabicShare(part) >= 0.5)
-    .sort((a, b) => arabicShare(b) - arabicShare(a) || b.length - a.length);
-  if (arabic.length) return arabic[0];
-  return parts.sort((a, b) => b.length - a.length)[0];
-}
-
 /** The curated sections: the works a reader actually sees on the site. */
 async function loadSections() {
   const dir = path.join(PUBLIC, 'library');
@@ -91,8 +40,14 @@ async function loadSections() {
       if (!row?.id) continue;
       rows.push({
         id: row.id,
-        title: stripJunk(row.title_english || row.title_original || row.title_arabic) || row.id,
-        titleAr: nameFrom(row) || null,
+        // The name this site prints is the Arabic one. An English heading on an
+        // Arabic page reads as unfinished, and the row already carries the Arabic
+        // name for almost every work: it was simply not the first choice here.
+        title: row.title_arabic || row.title_english || row.title_original || row.id,
+        titleAr: row.title_arabic || null,
+        // The address is built from the Latin name so existing links keep working
+        // and a shared URL stays typeable.
+        slugTitle: row.title_original || row.title_english || row.id,
         origin: row.section,
         year: row.year ?? null,
         status: row.status ?? null,
@@ -133,7 +88,7 @@ function pathFor(work) {
   // A section id is already a readable slug, so it is the address on its own;
   // a catalogue id is a UUID and needs the name in front of it.
   if (/^[a-z0-9-]+$/.test(id) && id.length <= 70) return id;
-  const slug = slugify(work.title) || slugify(work.titleAr) || 'work';
+  const slug = slugify(work.slugTitle) || slugify(work.title) || 'work';
   return `${slug}-${id}`;
 }
 
@@ -212,6 +167,12 @@ function pageFor(work) {
 // gets a page. The raw catalogue behind them is a listing, not a shelf: giving
 // each of its eight thousand rows a page would bury the real ones.
 const works = await loadSections();
+
+// The id -> cover map the recommendation cards use when the service returns a
+// work without its artwork: the cover comes from our own library, never a letter.
+const coverMap = Object.fromEntries(works.filter((work) => work.cover).map((work) => [work.id, work.cover]));
+await writeFile(path.join(DIST, 'covers.json'), JSON.stringify(coverMap), 'utf8');
+
 const today = new Date().toISOString().slice(0, 10);
 const urls = works.map((work) => ({ loc: `${BASE}/manga/${pathFor(work)}/`, lastmod: today }));
 let written = 0;
