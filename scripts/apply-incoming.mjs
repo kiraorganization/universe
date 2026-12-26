@@ -34,8 +34,22 @@ if (!refs.length) {
   console.error('refusing: incoming/index.html names no assets/ file');
   process.exit(1);
 }
+// A staged build may keep the folder shape (incoming/assets/x.js) or be flat
+// (incoming/x.js), because the upload page stages one directory at a time. Both
+// are resolved to the same file.
+const stagedPath = async (ref) => {
+  const direct = path.join(IN, ref);
+  if (await exists(direct)) return direct;
+  const flat = path.join(IN, path.basename(ref));
+  return (await exists(flat)) ? flat : null;
+};
+const resolved = [];
 const missing = [];
-for (const ref of refs) if (!(await exists(path.join(IN, ref)))) missing.push(ref);
+for (const ref of refs) {
+  const from = await stagedPath(ref);
+  if (from) resolved.push([ref, from]);
+  else missing.push(ref);
+}
 if (missing.length) {
   console.error(`refusing: incoming/index.html names assets that were not staged: ${missing.join(', ')}`);
   process.exit(1);
@@ -43,8 +57,8 @@ if (missing.length) {
 
 await mkdir('assets', { recursive: true });
 let moved = 0;
-for (const ref of refs) {
-  await cp(path.join(IN, ref), path.join('assets', path.basename(ref)));
+for (const [ref, from] of resolved) {
+  await cp(from, path.join('assets', path.basename(ref)));
   moved += 1;
 }
 // Any other staged asset (a stylesheet the html does not name, a font) travels too.
