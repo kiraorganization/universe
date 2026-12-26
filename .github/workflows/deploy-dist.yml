@@ -13,8 +13,15 @@ name: Deploy — publish a staged build in one commit
 # moment before the switch still holds the old names, and deleting them in the
 # same commit would break that page mid-read.
 
+# A staged build publishes itself. The manual button is still here, but it is no
+# longer the path work depends on: three dispatches were lost in one afternoon,
+# and a staged build that nobody remembers to publish is a site that stays on an
+# old bundle. Committing anything under incoming/ is the dispatch.
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'incoming/**'
 
 permissions:
   contents: write
