@@ -56,6 +56,9 @@ async function loadSections() {
         // The name the reader resolves this row's chapters through. It is the
         // join key for chapters.json, so it travels with the row.
         readSlug: row.read_source?.slug ?? null,
+        // Dead slugs the merge recorded on the surviving row: each one gets a
+        // static forwarder so an old link from outside the app still lands.
+        aliases: Array.isArray(row.aliases) ? row.aliases.filter((a) => typeof a === 'string') : [],
         description: row.description_arabic ?? null,
       });
     }
@@ -341,6 +344,30 @@ for (const work of works) {
     'utf8',
   );
   redirected += 1;
+}
+
+// A merged-away slug is recorded in the surviving row's aliases. The app resolves
+// it, so a reader inside the app lands on the survivor; without a file here an old
+// link from a search engine gets a 404 instead. Each alias gets the same forwarder.
+const pageSlugs = new Set(works.map((work) => pathFor(work)));
+for (const work of works) {
+  const target = pathFor(work);
+  for (const alias of work.aliases ?? []) {
+    const slug = slugify(alias);
+    if (!slug || pageSlugs.has(slug) || slug === String(work.id)) continue;
+    const dir = path.join(DIST, 'manga', slug);
+    await mkdir(dir, { recursive: true });
+    await writeFile(
+      path.join(dir, 'index.html'),
+      `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8" />
+<title>${esc(work.titleAr || work.title)} — ${esc(SITE)}</title>
+<link rel="canonical" href="${BASE}/manga/${target}/" />
+<meta http-equiv="refresh" content="0;url=${BASE}/manga/${target}/" />
+</head><body><a href="${BASE}/manga/${target}/">${esc(work.titleAr || work.title)}</a></body></html>`,
+      'utf8',
+    );
+    redirected += 1;
+  }
 }
 
 // A sitemap holds at most 50,000 addresses; this one stays well inside that.
