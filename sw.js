@@ -7,7 +7,7 @@ const IMAGES = 'kira-universe-images';
 // file's own bytes change on every deploy: a browser only installs a new worker
 // when this file differs, and a worker that never re-installs never rotates its
 // cache or prunes the previous build's.
-const BUILD = '20261226145833';
+const BUILD = '20261226151319';
 let CACHE = `${CACHE_PREFIX}-${BUILD}`;
 async function nameCache() {
   try {
