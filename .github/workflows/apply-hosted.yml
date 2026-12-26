@@ -37,4 +37,12 @@ jobs:
           git add -A
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "admin: apply hosted patch"
-          git push origin HEAD:main
+          # Another job can commit while this one runs - the harvest does it all
+          # day. A bare push loses that race and throws the patch away, which is
+          # what happened to run #47, so the push rebases and retries instead.
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            sleep $((i * 5))
+          done
+          echo "push failed after 3 attempts" >&2
+          exit 1
