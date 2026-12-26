@@ -98,7 +98,25 @@ await cp(path.join(IN, htmlName), 'index.html');
 
 
 const staged = buildName ? (await readFile(path.join(IN, buildName), 'utf8')).trim() : '';
-const build = /^\d{14}$/.test(staged) ? staged : new Date().toISOString().replace(/[-:TZ.]/g, '').slice(0, 14);
+
+// The build id is read from the bundle that is actually being shipped, never
+// from a stamp someone typed. A bundle carries its own id and compares it with
+// version.json to decide whether to nag the reader about an update; publishing a
+// version.json that says anything else tells every reader there is a new version
+// they cannot get, and no amount of reloading clears it. That happened today.
+const entryRef = refs.find((ref) => /assets\/index-[^/]+\.js$/.test(ref)) || refs.find((ref) => ref.endsWith('.js'));
+let bundleBuild = '';
+if (entryRef) {
+  const from = await stagedPath(entryRef);
+  const code = from ? await readFile(from, 'utf8') : '';
+  const found = code.match(/`(20\d{12})`/) || code.match(/(20\d{12})/);
+  if (found) bundleBuild = found[1];
+}
+if (!bundleBuild) {
+  console.error(`refusing: ${entryRef || 'the entry bundle'} carries no build id, so version.json could not be told the truth`);
+  process.exit(1);
+}
+const build = bundleBuild;
 await writeFile('version.json', JSON.stringify({ build }), 'utf8');
 // The service worker carries the build it was published with, and its bytes have
 // to change on every deploy: a browser installs a new worker only when this file
