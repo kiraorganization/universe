@@ -46,3 +46,24 @@ jobs:
           done
           echo "push failed after 3 attempts" >&2
           exit 1
+      - name: Say what the batch actually did
+        # The Apply step keeps continue-on-error so one bad command cannot throw
+        # away the good ones. That makes this step the only thing that can tell
+        # the truth: green here means every command applied, red means some did
+        # not, and in both cases whatever applied is already committed.
+        if: always()
+        run: |
+          node -e '
+          const fs = require("fs");
+          const path = "/tmp/apply-batch-result.json";
+          if (!fs.existsSync(path)) {
+            console.error("no apply result was written: the apply step never ran");
+            process.exit(1);
+          }
+          const report = JSON.parse(fs.readFileSync(path, "utf8"));
+          console.log("applied " + report.applied + " of " + report.total + ", failed " + report.failed);
+          for (const item of report.commands || []) {
+            console.log((item.ok ? "ok    " : "FAIL  ") + item.bytes + " bytes  " + item.label + (item.error ? "  -> " + item.error : ""));
+          }
+          if (report.failed) process.exit(1);
+          '
