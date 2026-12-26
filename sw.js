@@ -3,16 +3,36 @@
 // previous build's cache is deleted on activate instead of lingering forever.
 const CACHE_PREFIX = 'kira-universe';
 const IMAGES = 'kira-universe-images';
-let CACHE = CACHE_PREFIX;
+// The build this worker was published with. The publish step rewrites it, so the
+// file's own bytes change on every deploy: a browser only installs a new worker
+// when this file differs, and a worker that never re-installs never rotates its
+// cache or prunes the previous build's.
+const BUILD = '20261226145833';
+let CACHE = `${CACHE_PREFIX}-${BUILD}`;
 async function nameCache() {
   try {
     const res = await fetch('./version.json', { cache: 'no-store' });
     const data = await res.json();
     if (data && data.build) CACHE = `${CACHE_PREFIX}-${data.build}`;
   } catch {
-    // offline install: keep the generic name, activate still prunes older ones
+    // offline install: keep the name this worker was built with
   }
   return CACHE;
+}
+
+/**
+ * Drop every cache that is not the one the live build answers with.
+ *
+ * The previous build's cache is what made a reader see yesterday's site: the
+ * shell was cached under a name that no longer matched, and nothing removed it.
+ */
+async function prune() {
+  const current = await nameCache();
+  const keys = await caches.keys();
+  await Promise.all(
+    keys.filter((key) => key !== current && key !== IMAGES && key.startsWith(CACHE_PREFIX)).map((key) => caches.delete(key)),
+  );
+  return current;
 }
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
@@ -27,11 +47,20 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches
-      .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+    prune()
       .then(() => self.clients.claim())
       .then(() => self.clients.claim()),
+  );
+});
+
+// A page that asks the worker to check for a new build gets an answer it can act
+// on: the live build id, and every stale cache already gone.
+self.addEventListener('message', (event) => {
+  if (!event.data || event.data.type !== 'prune-caches') return;
+  event.waitUntil(
+    prune().then((current) => {
+      if (event.source) event.source.postMessage({ type: 'pruned', build: current });
+    }),
   );
 });
 
@@ -87,6 +116,8 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (request.mode === 'navigate') {
+    // Every navigation is a chance to notice a new build and clear the old one.
+    event.waitUntil(prune().catch(() => undefined));
     // no-store: the browser's own HTTP cache must not hand back an older build
     // after a deploy. The cache below is only the offline fallback.
     event.respondWith(
