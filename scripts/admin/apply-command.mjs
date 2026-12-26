@@ -635,6 +635,9 @@ const COMMANDS = {
     const updates = Array.isArray(batch) ? batch : batch.updates;
     if (!Array.isArray(updates) || !updates.length) throw new Error(`${file} holds no updates`);
     const overwrite = payload && payload.overwrite === true;
+    // Off by default: a complete Arabic description is never replaced by a patch unless the
+    // caller says so explicitly, because most incoming text is a cut-off source blurb.
+    const forceDescription = payload && payload.force_description === true;
     const applied = [];
     const skipped = [];
     const failed = [];
@@ -668,7 +671,7 @@ const COMMANDS = {
         const current = found.work[key];
         const empty = current === undefined || current === null || String(current).trim() === '';
         if (!overwrite && !empty) continue;
-        if (key === 'description_arabic') {
+        if (key === 'description_arabic' && !forceDescription) {
           // A batch never swaps a full Arabic description for a cut-off source blurb.
           const kept = keepArabicDescription(current, value);
           if (kept === (String(current ?? '').trim() || null)) continue;
