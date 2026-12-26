@@ -1,0 +1,55 @@
+name: Admin — cleanup dead files (one-off)
+
+# Deletes only the two dead groups the storage audit listed:
+#   source/tests/.artifacts/**   (test images, 175 files, 45.8 MB)
+#   admin/batches/*.zip          (consumed upload zips, 14 files, 25.1 MB)
+# Nothing else is touched: no library, no chapters.json, no novels, no covers,
+# no admin/batches/*.json (apply-command reads those), and no history rewrite.
+# The workflow removes itself in the same commit so it cannot be run twice.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Delete the dead files, verify, commit
+        run: |
+          set -euo pipefail
+          git config user.name "kira-bot"
+          git config user.email "kira-bot@users.noreply.github.com"
+          before=$(du -sk --exclude=.git . | cut -f1)
+
+          if [ -d source/tests/.artifacts ]; then git rm -r --quiet source/tests/.artifacts; fi
+          if compgen -G "admin/batches/*.zip" > /dev/null; then git rm --quiet admin/batches/*.zip; fi
+          # the workflow deletes itself in the same commit
+          git rm --quiet .github/workflows/cleanup-dead-files.yml
+
+          # Safety net: refuse the commit if a deletion outside the two allowed
+          # patterns (or this workflow file) is staged for any reason.
+          bad=$(git diff --cached --name-only --diff-filter=D \
+            | grep -vE '^(source/tests/\.artifacts/|admin/batches/[^/]+\.zip$|\.github/workflows/cleanup-dead-files\.yml$)' || true)
+          if [ -n "$bad" ]; then
+            echo "::error::refusing this commit - unexpected deletions:"
+            echo "$bad"
+            exit 1
+          fi
+
+          count=$(git diff --cached --name-only --diff-filter=D | wc -l)
+          after=$(du -sk --exclude=.git . | cut -f1)
+          echo "deleted $count files; working tree ${before}KB -> ${after}KB"
+
+          git commit -m "chore: remove dead test artifacts and consumed zips ($count files)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main && git push && exit 0
+            echo "push attempt $i lost the race - retrying"
+            sleep 5
+          done
+          exit 1
