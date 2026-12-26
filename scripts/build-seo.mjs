@@ -12,7 +12,11 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 
 const DIST = 'dist';
-const PUBLIC = 'public';
+// Where the data lives. Locally it is public/; in the repository the same files
+// sit at the root (library/, catalog/), so the workflow points this at '.' and
+// the shard directory at catalog/.
+const PUBLIC = process.env.SEO_PUBLIC || 'public';
+const SHARDS = process.env.SEO_SHARDS || PUBLIC;
 const BASE = 'https://kiraorganization.github.io/universe';
 const SITE = 'مانجا فلاش';
 
@@ -102,10 +106,10 @@ async function loadSections() {
 }
 
 async function loadWorks() {
-  const files = (await readdir(PUBLIC)).filter((name) => /^shard-\d+\.json$/.test(name)).sort();
+  const files = (await readdir(SHARDS)).filter((name) => /^shard-\d+\.json$/.test(name)).sort();
   const works = [];
   for (const file of files) {
-    const rows = JSON.parse(await readFile(path.join(PUBLIC, file), 'utf8'));
+    const rows = JSON.parse(await readFile(path.join(SHARDS, file), 'utf8'));
     for (const row of rows) {
       if (!row?.id || !row?.title) continue;
       works.push(row);
