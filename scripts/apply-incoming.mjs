@@ -96,9 +96,19 @@ if (await exists(path.join(IN, 'assets'))) {
 
 await cp(path.join(IN, htmlName), 'index.html');
 
+
 const staged = buildName ? (await readFile(path.join(IN, buildName), 'utf8')).trim() : '';
 const build = /^\d{14}$/.test(staged) ? staged : new Date().toISOString().replace(/[-:TZ.]/g, '').slice(0, 14);
 await writeFile('version.json', JSON.stringify({ build }), 'utf8');
+// The service worker carries the build it was published with, and its bytes have
+// to change on every deploy: a browser installs a new worker only when this file
+// differs, and a worker that never re-installs never rotates its cache.
+const swPath = 'sw.js';
+if (await exists(swPath)) {
+  const sw = await readFile(swPath, 'utf8');
+  const stamped = sw.replace(/const BUILD = '[^']*';/, `const BUILD = '${build}';`);
+  if (stamped !== sw) await writeFile(swPath, stamped, 'utf8');
+}
 
 // hosted.json is derived from chapters.json by the admin pipeline; a staged copy
 // replaces it only when the build actually produced one.
