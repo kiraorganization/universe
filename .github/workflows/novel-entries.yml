@@ -1,0 +1,56 @@
+name: Admin - novel entries
+on:
+  push:
+    paths:
+      - 'admin/entries-trigger.txt'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: admin-novel-entries
+  cancel-in-progress: false
+jobs:
+  entries:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Give every novels/ folder a chapters.json entry
+        run: node scripts/admin/novel-entries.mjs | tee /tmp/entries.json
+      - name: File every imported novel under the novels section
+        run: node scripts/admin/novel-section.mjs
+      - name: Guard - refuse a commit that loses data
+        run: node scripts/admin/guard-library.mjs
+      - name: Commit
+        id: commit
+        run: |
+          git config user.name "kira-universe-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; echo "pushed=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "novel.entries: a chapters.json entry for every novel folder"
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "push ok on attempt $i"
+              echo "pushed=yes" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep $((i * 5))
+          done
+          echo "push failed after 3 attempts" >&2
+          exit 1
+      - name: Say what actually landed
+        if: always()
+        run: |
+          echo "entries summary from the script:"
+          cat /tmp/entries.json || echo "the script wrote no summary"
+          node -e '
+          const fs = require("fs");
+          const ch = JSON.parse(fs.readFileSync("chapters.json", "utf8"));
+          const keys = Object.keys(ch);
+          const novels = keys.filter((k) => ch[k] && ch[k].kind === "novel");
+          console.log("chapters.json entries after this run: " + keys.length + ", of them novels: " + novels.length);
+          '
