@@ -28,7 +28,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: seo-pages-v2
+  group: main-commit   # one writer at a time: two commits close together cancel each other's Pages build
   cancel-in-progress: false
 
 jobs:
