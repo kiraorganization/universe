@@ -26,6 +26,10 @@ const BATCH = Number(process.argv[2] || process.env.WATCHTOWER_BATCH || 100);
 // source). Opening chapters is what costs a source real requests, so that audit
 // runs on its own slower schedule: `node scripts/watchtower.mjs 40 --deep`.
 const DEEP = process.argv.includes('--deep') || process.env.WATCHTOWER_DEEP === '1';
+// Rights hold (2026-12-26): when COVERS_FROZEN=1 the tower still checks artwork and still
+// reports a broken cover, but it never writes a replacement into the catalogue. Existing
+// cover values are left exactly as they are; unset the flag to resume repairs.
+const COVERS_FROZEN = process.env.COVERS_FROZEN === '1';
 const LOG_LIMIT = 500;
 const TIMEOUT = 12_000;
 
@@ -250,7 +254,9 @@ async function main() {
     }
     if (!coverFine) {
       const replacement = match?.cover_url ?? '';
-      if (replacement && (await imageOk(replacement))) {
+      if (COVERS_FROZEN) {
+        repairs.push({ id: work.id, title: work.titleAr || work.title, problem: 'الغلاف مكسور', action: 'اتسجّل للمراجعة (الأغلفة متجمدة)', at: now() });
+      } else if (replacement && (await imageOk(replacement))) {
         work.cover = replacement;
         touched.add(work.id);
         coversFixed += 1;

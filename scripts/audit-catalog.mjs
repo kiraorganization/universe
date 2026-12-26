@@ -12,6 +12,10 @@ const proxied = (url) => `${PROXY}${encodeURIComponent(url)}`;
 const UA = { 'user-agent': 'KiraWatchtower/1.0' };
 
 const BASE = (process.env.CATALOG_BASE || '.') + '/';
+// Rights hold (2026-12-26): with COVERS_FROZEN=1 the audit still compares our cover with
+// the one the source reports and still records the difference, but it never writes the
+// source's file over ours. Unset the flag to resume automatic cover replacement.
+const COVERS_FROZEN = process.env.COVERS_FROZEN === '1';
 const manifest = JSON.parse(readFileSync(`${BASE}manifest.json`, 'utf8'));
 const shardFiles = manifest.shards.map((s) => s.file);
 const shards = shardFiles.map((file) => JSON.parse(readFileSync(`${BASE}${file}`, 'utf8')));
@@ -74,9 +78,13 @@ for (const [id, file] of live) {
   const work = idToWork.get(id);
   if (!work) continue;
   if (work.cover !== file) {
-    repairs.push({ id, title: work.title, problem: work.cover ? 'cover changed at source' : 'no cover', action: 'cover set from source' });
-    work.cover = file;
-    fixedCovers += 1;
+    if (COVERS_FROZEN) {
+      repairs.push({ id, title: work.title, problem: work.cover ? 'cover changed at source' : 'no cover', action: 'اتسجّل للمراجعة (الأغلفة متجمدة)' });
+    } else {
+      repairs.push({ id, title: work.title, problem: work.cover ? 'cover changed at source' : 'no cover', action: 'cover set from source' });
+      work.cover = file;
+      fixedCovers += 1;
+    }
   }
 }
 for (const w of works) {
