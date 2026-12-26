@@ -23,6 +23,55 @@ const esc = (value) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
+/**
+ * The words a source page adds to a work's own heading: its section, its chapter
+ * count, and the word "translated". They belong to the page, not to the name.
+ */
+const JUNK_PART = [/^مانها?$/i, /^مانهوا$/i, /^مانجا$/i, /^مترجم(ة|ه)?$/, /^الفصل\s*\d+$/, /^\d+$/, /^manga$/i, /^manhwa$/i, /^manhua$/i];
+
+function stripJunk(text) {
+  return String(text ?? '')
+    .replace(/الفصل\s*\d+/g, ' ')
+    .replace(/مترجم(ة|ه)?/g, ' ')
+    .replace(/(^|\s)(مانها|مانهوا|مانجا|manga|manhwa|manhua)(\s|$)/gi, ' ')
+    .replace(/…+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** How much of a text is Arabic letters: the name on an Arabic page is the Arabic one. */
+function arabicShare(text) {
+  const letters = [...text].filter((char) => /\p{L}/u.test(char));
+  if (!letters.length) return 0;
+  return letters.filter((char) => /[\u0600-\u06FF]/.test(char)).length / letters.length;
+}
+
+/**
+ * A work's name, read from the fields the catalogue itself uses.
+ *
+ * A source page's heading is not a name: it reads "Magic empire مانها الفصل 952 –
+ * امبراطور السحر … مترجم". Taking that text into a title tag puts the source's
+ * own furniture in front of Google and every link preview. So each candidate is
+ * split on the separators a heading uses, the parts that are only section words
+ * or a chapter count are dropped, and the most Arabic piece wins - the same name
+ * the catalogue shows, never the source's sentence.
+ */
+function nameFrom(row) {
+  const parts = [row.title_arabic, row.title_english, row.title_original, row.title]
+    .map((value) => String(value ?? '').trim())
+    .filter(Boolean)
+    .flatMap((value) => value.split(/\s*[–—|]\s*|\s+-\s+|…+/))
+    .map(stripJunk)
+    .filter(Boolean)
+    .filter((part) => !JUNK_PART.some((re) => re.test(part)));
+  if (!parts.length) return '';
+  const arabic = parts
+    .filter((part) => arabicShare(part) >= 0.5)
+    .sort((a, b) => arabicShare(b) - arabicShare(a) || b.length - a.length);
+  if (arabic.length) return arabic[0];
+  return parts.sort((a, b) => b.length - a.length)[0];
+}
+
 /** The curated sections: the works a reader actually sees on the site. */
 async function loadSections() {
   const dir = path.join(PUBLIC, 'library');
@@ -36,8 +85,8 @@ async function loadSections() {
       if (!row?.id) continue;
       rows.push({
         id: row.id,
-        title: row.title_english || row.title_original || row.title_arabic || row.id,
-        titleAr: row.title_arabic || null,
+        title: stripJunk(row.title_english || row.title_original || row.title_arabic) || row.id,
+        titleAr: nameFrom(row) || null,
         origin: row.section,
         year: row.year ?? null,
         status: row.status ?? null,
