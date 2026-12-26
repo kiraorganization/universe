@@ -1,4 +1,4 @@
-name: Admin â novel entries
+name: Admin - novel entries
 on:
   workflow_dispatch:
 permissions:
@@ -17,7 +17,7 @@ jobs:
           node-version: 20
       - name: Give every novels/ folder a chapters.json entry
         run: node scripts/admin/novel-entries.mjs
-      - name: Guard â refuse a commit that loses data
+      - name: Guard - refuse a commit that loses data
         run: node scripts/admin/guard-library.mjs
       - name: Commit
         run: |
