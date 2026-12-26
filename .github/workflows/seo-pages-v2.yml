@@ -37,7 +37,7 @@ jobs:
           SEO_SHARDS: catalog
         run: |
           mkdir -p dist
-          node scripts/build-seo2.mjs
+          node scripts/build-seo-v3.mjs
 
       - name: Publish only the work pages
         run: |
