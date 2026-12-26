@@ -275,10 +275,15 @@ export default {
     }
   },
 
-  /** Cron trigger: run the importer through the workflow, with no command. */
-  async scheduled(event, env, ctx) {
-    const result = await dispatchCommand(env, null);
-    ctx.waitUntil(Promise.resolve(result));
-    return result;
+  /**
+   * Cron trigger: nothing to dispatch.
+   *
+   * This used to call dispatchCommand(env, null), which sent the workflow an empty
+   * command and so ran a normal 20-work importer pass on every cron pulse. Those
+   * passes queued behind the same concurrency group as the real admin commands and
+   * made a real run look like a silent no-op, so the pulse now does nothing.
+   */
+  async scheduled() {
+    return { ok: true, skipped: true, reason: 'cron-noop' };
   },
 };
