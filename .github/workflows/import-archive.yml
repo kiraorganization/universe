@@ -17,6 +17,9 @@ on:
         default: "false"
 permissions:
   contents: write
+concurrency:
+  group: admin-archive
+  cancel-in-progress: false
 jobs:
   import:
     runs-on: ubuntu-latest
