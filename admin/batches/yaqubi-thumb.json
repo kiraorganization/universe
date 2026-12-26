@@ -1,0 +1,11 @@
+{
+ "commands": [
+  {
+   "command": "work.cover",
+   "payload": {
+    "id": "tarikh-al-yaqubi",
+    "cover_url": "https://manflah-covers.pages.dev/covers/thumb/tarikh-al-yaqubi.webp"
+   }
+  }
+ ]
+}
