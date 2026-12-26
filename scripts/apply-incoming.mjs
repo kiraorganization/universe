@@ -21,12 +21,19 @@ const exists = async (p) => {
   }
 };
 
-if (!(await exists(path.join(IN, 'index.html')))) {
-  console.error('nothing to publish: incoming/index.html is missing');
+// The upload page renames a file that already exists ("index (2).html"), so the
+// control files are found by shape rather than by exact name.
+const stagedNames = await readdir(IN);
+const pick = (re) => stagedNames.find((name) => re.test(name)) ?? null;
+const htmlName = pick(/^index.*\.html$/i);
+const versionName = pick(/^version.*\.json$/i);
+const buildName = pick(/^build.*\.txt$/i);
+if (!htmlName) {
+  console.error('nothing to publish: no index.html was staged in incoming/');
   process.exit(1);
 }
 
-const html = await readFile(path.join(IN, 'index.html'), 'utf8');
+const html = await readFile(path.join(IN, htmlName), 'utf8');
 // Every asset the html names has to be in the staged build. If one is not, the
 // commit would publish a page that opens blank, so refuse instead.
 const refs = [...new Set([...html.matchAll(/assets\/[A-Za-z0-9._-]+/g)].map((m) => m[0]))];
@@ -43,26 +50,32 @@ const stagedPath = async (ref) => {
   const flat = path.join(IN, path.basename(ref));
   return (await exists(flat)) ? flat : null;
 };
+// A named asset is satisfied by the staged build or by the copy already in the
+// repository: what matters is that the commit carrying this html also carries
+// the file it names, and an asset already in assets/ is carried by it.
 const resolved = [];
 const missing = [];
 for (const ref of refs) {
   const from = await stagedPath(ref);
   if (from) resolved.push([ref, from]);
-  else missing.push(ref);
+  else if (!(await exists(path.join('assets', path.basename(ref))))) missing.push(ref);
 }
 if (missing.length) {
-  console.error(`refusing: incoming/index.html names assets that were not staged: ${missing.join(', ')}`);
+  console.error(`refusing: index.html names assets that are neither staged nor already in assets/: ${missing.join(', ')}`);
   process.exit(1);
 }
 
 await mkdir('assets', { recursive: true });
 let moved = 0;
-const CONTROL = new Set(['index.html', 'version.json', 'build.txt', 'hosted.json']);
+const CONTROL = new Set([htmlName, versionName, buildName, 'hosted.json'].filter(Boolean));
 // Everything the build staged is a file of the site: the bundle and stylesheet
 // the html names, and the chunks it loads later (the reader is a dynamic
 // import, so it is not named in the html at all and must still travel).
 for (const name of await readdir(IN)) {
   if (CONTROL.has(name)) continue;
+  // The upload page appends " (2)" to a name it already has; that file is a
+  // duplicate of one already published, not a new asset.
+  if (/ \(\d+\)\./.test(name)) continue;
   const from = path.join(IN, name);
   const to = path.join('assets', name);
   if (await exists(to)) continue;
@@ -79,9 +92,9 @@ if (await exists(path.join(IN, 'assets'))) {
   }
 }
 
-await cp(path.join(IN, 'index.html'), 'index.html');
+await cp(path.join(IN, htmlName), 'index.html');
 
-const staged = (await exists(path.join(IN, 'build.txt'))) ? (await readFile(path.join(IN, 'build.txt'), 'utf8')).trim() : '';
+const staged = buildName ? (await readFile(path.join(IN, buildName), 'utf8')).trim() : '';
 const build = /^\d{14}$/.test(staged) ? staged : new Date().toISOString().replace(/[-:TZ.]/g, '').slice(0, 14);
 await writeFile('version.json', JSON.stringify({ build }), 'utf8');
 
