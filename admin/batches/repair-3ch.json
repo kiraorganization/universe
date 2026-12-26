@@ -1,0 +1,100 @@
+{
+ "commands": [
+  {
+   "command": "chapter.pages",
+   "payload": {
+    "id": "bastard",
+    "number": 1,
+    "pages": [
+     "https://manflah-chapters.pages.dev/chapters/bastard/1/001-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/1/002-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/1/003-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/1/004-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/1/005-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/1/006-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/1/007-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/1/008-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/1/009-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/1/010-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/1/011-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/1/012-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/1/013-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/bastard/1/014-1.webp"
+    ]
+   }
+  },
+  {
+   "command": "chapter.pages",
+   "payload": {
+    "id": "the-god-of-high-school",
+    "number": 566,
+    "pages": [
+     "https://manflah-chapters.pages.dev/chapters/the-god-of-high-school/566/001-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/the-god-of-high-school/566/002-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/the-god-of-high-school/566/003-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/the-god-of-high-school/566/004-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/the-god-of-high-school/566/005-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/the-god-of-high-school/566/006-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/the-god-of-high-school/566/007-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/the-god-of-high-school/566/008-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/the-god-of-high-school/566/009-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/the-god-of-high-school/566/010-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/the-god-of-high-school/566/011-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/the-god-of-high-school/566/012-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/the-god-of-high-school/566/013-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/the-god-of-high-school/566/014-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/the-god-of-high-school/566/015-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/the-god-of-high-school/566/016-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/the-god-of-high-school/566/017-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/the-god-of-high-school/566/018-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/the-god-of-high-school/566/019-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/the-god-of-high-school/566/020-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/the-god-of-high-school/566/021-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/the-god-of-high-school/566/022-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/the-god-of-high-school/566/023-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/the-god-of-high-school/566/024-1.webp"
+    ]
+   }
+  },
+  {
+   "command": "chapter.pages",
+   "payload": {
+    "id": "the-greatest-estate-developer",
+    "number": 1,
+    "pages": [
+     "https://manflah-chapters.pages.dev/chapters/wbe/1/001-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/wbe/1/002-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/wbe/1/003-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/wbe/1/004-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/wbe/1/005-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/wbe/1/006-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/wbe/1/007-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/wbe/1/008-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/wbe/1/009-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/wbe/1/010-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/wbe/1/011-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/wbe/1/012-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/wbe/1/013-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/wbe/1/014-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/wbe/1/015-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/wbe/1/016-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/wbe/1/017-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/wbe/1/018-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/wbe/1/019-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/wbe/1/020-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/wbe/1/021-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/wbe/1/022-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/wbe/1/023-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/wbe/1/024-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/wbe/1/025-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/wbe/1/026-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/wbe/1/027-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/wbe/1/028-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/wbe/1/029-1.webp",
+     "https://manflah-chapters.pages.dev/chapters/wbe/1/030-1.webp"
+    ],
+    "key": "wbe"
+   }
+  }
+ ]
+}
