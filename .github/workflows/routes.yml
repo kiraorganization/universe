@@ -1,0 +1,55 @@
+name: Router index
+
+# routes.json is derived from the library, and a derived file that is built by
+# hand falls behind its source: works added after the last manual run had a dead
+# public address that fell through to the home page. This workflow rebuilds the
+# router index whenever the library changes, and commits it with the 404 page
+# that reads it, so a work cannot exist without its route.
+
+on:
+  push:
+    paths:
+      - 'library/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: routes
+  cancel-in-progress: false
+
+jobs:
+  routes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Rebuild the router index from the library
+        env:
+          LIB: library
+          OUT: .
+        run: node scripts/make-404.mjs
+
+      - name: Commit it when it changed
+        run: |
+          set -e
+          git config user.name "kira-routes-bot"
+          git config user.email "routes@kiraorganization.invalid"
+          git add routes.json 404.html
+          if git diff --cached --quiet; then
+            echo "routes unchanged"
+            exit 0
+          fi
+          git commit -m "Router index: rebuilt from the library"
+          for attempt in 1 2 3; do
+            if git push; then exit 0; fi
+            sleep $((attempt * 10))
+            git pull --rebase --autostash || true
+          done
+          echo "push failed after 3 attempts" >&2
+          exit 1
