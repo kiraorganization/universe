@@ -42,4 +42,13 @@ jobs:
           git add -A
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "import-archive: ${{ inputs.target_dir }}"
-          git push origin HEAD:main
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "pushed on attempt $i"
+              exit 0
+            fi
+            echo "push attempt $i lost the race; retrying"
+            sleep $((i * 5))
+          done
+          echo "push failed three times; the work is on disk but not on main"
+          exit 1
