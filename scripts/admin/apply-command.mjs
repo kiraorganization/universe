@@ -41,7 +41,15 @@ const flag = (name) => argv.includes(`--${name}`);
 
 const ROOT = String(arg('repo-root', '.'));
 const WRITE = flag('write');
-const raw = arg('command', process.env.ADMIN_COMMAND || '');
+// A command can be far larger than one argument may be: the kernel refuses any
+// single argv entry over 131,072 bytes (MAX_ARG_STRLEN) and the child process
+// then never starts at all, with no error of its own. So a big command travels
+// as a file path, and this is the only path a batch uses.
+const commandFile = arg('command-file', '');
+const raw =
+  commandFile && commandFile !== true
+    ? readFileSync(String(commandFile), 'utf8')
+    : arg('command', process.env.ADMIN_COMMAND || '');
 if (!raw || raw === true) {
   console.error('no command: pass --command JSON or set ADMIN_COMMAND');
   process.exit(2);
