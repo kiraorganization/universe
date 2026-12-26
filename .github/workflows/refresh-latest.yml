@@ -46,5 +46,17 @@ jobs:
             echo "latest.json unchanged - nothing to commit"
           else
             git commit -m "chore: refresh latest chapters"
-            git push
+            # admin-import commits on this same branch, so a plain push loses the
+            # race and the whole refresh is thrown away (non-fast-forward). Rebase
+            # onto whatever landed first and retry, the way admin-import does.
+            pushed=0
+            for i in 1 2 3 4 5; do
+              git pull --rebase --autostash origin main && git push && { pushed=1; break; }
+              echo "push attempt $i lost the race - retrying"
+              sleep 5
+            done
+            if [ "$pushed" -ne 1 ]; then
+              echo "::error::could not push the refresh after 5 attempts"
+              exit 1
+            fi
           fi
