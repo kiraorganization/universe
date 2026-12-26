@@ -57,11 +57,18 @@ if (missing.length) {
 
 await mkdir('assets', { recursive: true });
 let moved = 0;
-for (const [ref, from] of resolved) {
-  await cp(from, path.join('assets', path.basename(ref)));
+const CONTROL = new Set(['index.html', 'version.json', 'build.txt', 'hosted.json']);
+// Everything the build staged is a file of the site: the bundle and stylesheet
+// the html names, and the chunks it loads later (the reader is a dynamic
+// import, so it is not named in the html at all and must still travel).
+for (const name of await readdir(IN)) {
+  if (CONTROL.has(name)) continue;
+  const from = path.join(IN, name);
+  const to = path.join('assets', name);
+  if (await exists(to)) continue;
+  await cp(from, to);
   moved += 1;
 }
-// Any other staged asset (a stylesheet the html does not name, a font) travels too.
 if (await exists(path.join(IN, 'assets'))) {
   for (const name of await readdir(path.join(IN, 'assets'))) {
     const from = path.join(IN, 'assets', name);
