@@ -16,8 +16,16 @@ on:
       - 'admin/batches/**.json'
 permissions:
   contents: write
+# Two ways in, two groups, so neither can cancel the other.
+#
+# A committed batch (push) gets a group keyed by the commit: two different
+# batches never cancel each other, and the same batch re-applied serialises.
+# A manual dispatch carries the backend's hosted patch URLs, which have no commit
+# to trigger on, so all dispatches share one group and queue among themselves.
+# Sharing a single group is what cancelled a committed batch at run #67 while a
+# dispatch was in progress.
 concurrency:
-  group: admin-apply
+  group: admin-apply-${{ github.event_name == 'push' && github.sha || 'dispatch' }}
   cancel-in-progress: false
 jobs:
   apply:
