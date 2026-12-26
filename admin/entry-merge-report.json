@@ -1,200 +1,372 @@
 {
-  "merged": [
+  "works_merged": 9,
+  "work_ids_filled": 3,
+  "rows_repointed": 8,
+  "undecided": [
     {
-      "work": "fx-celestial-phase",
-      "survivor": "fx-celestial-phase",
-      "dropped": [
-        "m_ab3b3d5e1cbb7fdf9a68942ab75a07b8"
-      ],
-      "chapters": 0,
-      "pages_moved": 0
-    },
-    {
-      "work": "fx-gods-contempt",
-      "survivor": "fx-gods-contempt",
-      "dropped": [
-        "m_c364ecae7e322443f390b54145765365"
-      ],
-      "chapters": 4,
-      "pages_moved": 0
-    },
-    {
-      "work": "supreme-zerg-lord-the-catastrophe",
-      "survivor": "supreme-zerg-lord-the-catastrophe",
-      "dropped": [
-        "supreme-zerg-lord"
-      ],
-      "chapters": 0,
-      "pages_moved": 0
-    },
-    {
-      "work": "the-greatest-estate-developer",
-      "survivor": "the-greatest-estate-developer",
-      "dropped": [
-        "wbe"
-      ],
-      "chapters": 15,
-      "pages_moved": 15
-    },
-    {
-      "work": "honey-why-cant-we-get-a-divorce",
-      "survivor": "honey-why-cant-we-get-a-divorce",
-      "dropped": [
-        "honey-why-can-t-we-get-a-divorce"
-      ],
-      "chapters": 0,
-      "pages_moved": 0
-    },
-    {
-      "work": "please-give-me-the-pacifier",
-      "survivor": "please-give-me-the-pacifier",
-      "dropped": [
-        "m_39aa8b1bdd83ec1c8622b71b0e5badce"
-      ],
-      "chapters": 3,
-      "pages_moved": 3
-    },
-    {
-      "work": "i-will-become-the-villains-poison-detector",
-      "survivor": "i-will-become-the-villains-poison-detector",
-      "dropped": [
-        "m_94d99513e9ac139902983e017ca19e77"
-      ],
-      "chapters": 6,
-      "pages_moved": 6
-    },
-    {
-      "work": "reincarnation-of-the-suicidal-battle-god",
-      "survivor": "reincarnation-of-the-suicidal-battle-god",
-      "dropped": [
-        "m_267f1617960455460d145049d29e3d08"
-      ],
-      "chapters": 3,
-      "pages_moved": 3
-    },
-    {
-      "work": "raising-villains-the-right-way",
-      "survivor": "raising-villains-the-right-way",
-      "dropped": [
-        "m_76c656765de3cf5c2bb5a424359c26b1"
-      ],
-      "chapters": 14,
-      "pages_moved": 14
-    },
-    {
-      "work": "the-heroine-wants-me-as-her-sister-in-law",
-      "survivor": "the-heroine-wants-me-as-her-sister-in-law",
-      "dropped": [
-        "m_3b836e7a006ea50a68d4af9a13e80eff"
-      ],
-      "chapters": 6,
-      "pages_moved": 6
-    },
-    {
-      "work": "miss-pendleton",
-      "survivor": "miss-pendleton",
-      "dropped": [
-        "m_cb9822c6f63fac890b8bda3c8314db80"
-      ],
-      "chapters": 6,
-      "pages_moved": 6
-    },
-    {
-      "work": "do-all-mothers-in-childcare-novels-have-to-die",
-      "survivor": "do-all-mothers-in-childcare-novels-have-to-die",
-      "dropped": [
-        "m_6f8bae8bf94d116859168706aa4ce3f1"
-      ],
-      "chapters": 3,
-      "pages_moved": 3
-    },
-    {
-      "work": "the-baby-fairy-is-a-villain",
-      "survivor": "the-baby-fairy-is-a-villain",
-      "dropped": [
-        "m_43c5ecf5e7118cb7c7c4895edf3c8e9f"
-      ],
-      "chapters": 9,
-      "pages_moved": 9
-    },
-    {
-      "work": "darling-why-do-you-regret-it",
-      "survivor": "darling-why-do-you-regret-it",
-      "dropped": [
-        "m_e23bea4aa21675a6292f79e68cd1f1c1"
-      ],
-      "chapters": 3,
-      "pages_moved": 3
-    },
-    {
-      "work": "i-thought-you-were-a-time-limited-husband",
-      "survivor": "i-thought-you-were-a-time-limited-husband",
-      "dropped": [
-        "m_fb8db8bef9bf6647fa6e9b5c6c0bfcfc"
-      ],
-      "chapters": 6,
-      "pages_moved": 6
-    }
-  ],
-  "skipped": [
-    {
-      "work": "fx-alhgyn",
-      "conflict": [
-        "m_74bc561108c5d000b3b2d41631fdbf57#1"
+      "work": "fx-doomed-character-of-a-dark-fantasy-world",
+      "chapter": "2",
+      "survivorKey": "fx-doomed-character-of-a-dark-fantasy-world",
+      "otherKey": "m_142328a71605c213df445b81c48d6775",
+      "pages": [
+        13,
+        13
       ]
     },
     {
       "work": "fx-doomed-character-of-a-dark-fantasy-world",
-      "conflict": [
-        "m_142328a71605c213df445b81c48d6775#2",
-        "m_142328a71605c213df445b81c48d6775#3",
-        "m_142328a71605c213df445b81c48d6775#4",
-        "m_142328a71605c213df445b81c48d6775#5"
+      "chapter": "3",
+      "survivorKey": "fx-doomed-character-of-a-dark-fantasy-world",
+      "otherKey": "m_142328a71605c213df445b81c48d6775",
+      "pages": [
+        14,
+        14
+      ]
+    },
+    {
+      "work": "fx-doomed-character-of-a-dark-fantasy-world",
+      "chapter": "5",
+      "survivorKey": "fx-doomed-character-of-a-dark-fantasy-world",
+      "otherKey": "m_142328a71605c213df445b81c48d6775",
+      "pages": [
+        15,
+        15
       ]
     },
     {
       "work": "fx-she-dao",
-      "conflict": [
-        "m_720a2e143c70a4dd48a7e59f4cffd81f#1",
-        "m_720a2e143c70a4dd48a7e59f4cffd81f#2",
-        "m_720a2e143c70a4dd48a7e59f4cffd81f#3"
+      "chapter": "1",
+      "survivorKey": "fx-she-dao",
+      "otherKey": "m_720a2e143c70a4dd48a7e59f4cffd81f",
+      "pages": [
+        3,
+        3
+      ]
+    },
+    {
+      "work": "fx-she-dao",
+      "chapter": "2",
+      "survivorKey": "fx-she-dao",
+      "otherKey": "m_720a2e143c70a4dd48a7e59f4cffd81f",
+      "pages": [
+        2,
+        2
+      ]
+    },
+    {
+      "work": "fx-she-dao",
+      "chapter": "3",
+      "survivorKey": "fx-she-dao",
+      "otherKey": "m_720a2e143c70a4dd48a7e59f4cffd81f",
+      "pages": [
+        2,
+        2
       ]
     },
     {
       "work": "fx-wpntiswb",
-      "conflict": [
-        "m_057542c618e7e98248c305abcecd03f4#1",
-        "m_057542c618e7e98248c305abcecd03f4#2",
-        "m_057542c618e7e98248c305abcecd03f4#3",
-        "m_057542c618e7e98248c305abcecd03f4#4",
-        "m_057542c618e7e98248c305abcecd03f4#5",
-        "m_057542c618e7e98248c305abcecd03f4#6"
+      "chapter": "1",
+      "survivorKey": "fx-wpntiswb",
+      "otherKey": "m_057542c618e7e98248c305abcecd03f4",
+      "pages": [
+        8,
+        8
       ]
     },
     {
-      "work": "fx-xfdtou",
-      "conflict": [
-        "m_c7a976141134710110e5ba2387d1845f#1",
-        "m_c7a976141134710110e5ba2387d1845f#2",
-        "m_c7a976141134710110e5ba2387d1845f#3",
-        "m_c7a976141134710110e5ba2387d1845f#4",
-        "m_c7a976141134710110e5ba2387d1845f#5",
-        "m_c7a976141134710110e5ba2387d1845f#6"
+      "work": "fx-wpntiswb",
+      "chapter": "2",
+      "survivorKey": "fx-wpntiswb",
+      "otherKey": "m_057542c618e7e98248c305abcecd03f4",
+      "pages": [
+        8,
+        8
       ]
     },
     {
-      "work": "east-of-west",
-      "conflict": [
-        "m_70ccbf591f6e761ec10dde28fe3b6f1c#1",
-        "m_70ccbf591f6e761ec10dde28fe3b6f1c#2"
+      "work": "fx-wpntiswb",
+      "chapter": "3",
+      "survivorKey": "fx-wpntiswb",
+      "otherKey": "m_057542c618e7e98248c305abcecd03f4",
+      "pages": [
+        11,
+        11
+      ]
+    },
+    {
+      "work": "fx-wpntiswb",
+      "chapter": "4",
+      "survivorKey": "fx-wpntiswb",
+      "otherKey": "m_057542c618e7e98248c305abcecd03f4",
+      "pages": [
+        10,
+        10
+      ]
+    },
+    {
+      "work": "fx-wpntiswb",
+      "chapter": "5",
+      "survivorKey": "fx-wpntiswb",
+      "otherKey": "m_057542c618e7e98248c305abcecd03f4",
+      "pages": [
+        11,
+        11
+      ]
+    },
+    {
+      "work": "fx-wpntiswb",
+      "chapter": "6",
+      "survivorKey": "fx-wpntiswb",
+      "otherKey": "m_057542c618e7e98248c305abcecd03f4",
+      "pages": [
+        12,
+        12
       ]
     },
     {
       "work": "the-sandman",
-      "conflict": [
-        "m_691a77426dc18e3c83c74f5fba59369d#1",
-        "m_691a77426dc18e3c83c74f5fba59369d#2"
+      "chapter": "1",
+      "survivorKey": "the-sandman",
+      "otherKey": "m_691a77426dc18e3c83c74f5fba59369d",
+      "pages": [
+        40,
+        40
+      ]
+    },
+    {
+      "work": "the-sandman",
+      "chapter": "2",
+      "survivorKey": "the-sandman",
+      "otherKey": "m_691a77426dc18e3c83c74f5fba59369d",
+      "pages": [
+        23,
+        23
       ]
     }
+  ],
+  "unresolved_work_ids": 12,
+  "filled": [
+    {
+      "key": "m_38227f05d1db0f8004a623e0908b22db",
+      "work_id": "helmut"
+    },
+    {
+      "key": "m_6d88c128581da8c4d42e09410641633e",
+      "work_id": "lucky-me-i-secretly-cultivated-for-1-000-years"
+    },
+    {
+      "key": "m_a8501ae246798912d6d477e9099b469a",
+      "work_id": "dragon-in-my-body"
+    }
+  ],
+  "merged": [
+    {
+      "work": "fx-alhgyn",
+      "survivor": "fx-alhgyn",
+      "dropped": [
+        "m_74bc561108c5d000b3b2d41631fdbf57"
+      ],
+      "chapters": 2,
+      "pages_moved": 0,
+      "decided": [
+        {
+          "work": "fx-alhgyn",
+          "chapter": "1",
+          "kept": "m_74bc561108c5d000b3b2d41631fdbf57",
+          "dropped": "fx-alhgyn",
+          "pages": [
+            7,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "work": "fx-doomed-character-of-a-dark-fantasy-world",
+      "survivor": "fx-doomed-character-of-a-dark-fantasy-world",
+      "dropped": [
+        "m_142328a71605c213df445b81c48d6775"
+      ],
+      "chapters": 27,
+      "pages_moved": 0,
+      "decided": [
+        {
+          "work": "fx-doomed-character-of-a-dark-fantasy-world",
+          "chapter": "4",
+          "kept": "m_142328a71605c213df445b81c48d6775",
+          "dropped": "fx-doomed-character-of-a-dark-fantasy-world",
+          "pages": [
+            14,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "work": "fx-she-dao",
+      "survivor": "fx-she-dao",
+      "dropped": [
+        "m_720a2e143c70a4dd48a7e59f4cffd81f"
+      ],
+      "chapters": 4,
+      "pages_moved": 0,
+      "decided": []
+    },
+    {
+      "work": "fx-wpntiswb",
+      "survivor": "fx-wpntiswb",
+      "dropped": [
+        "m_057542c618e7e98248c305abcecd03f4"
+      ],
+      "chapters": 37,
+      "pages_moved": 0,
+      "decided": []
+    },
+    {
+      "work": "fx-xfdtou",
+      "survivor": "fx-xfdtou",
+      "dropped": [
+        "m_c7a976141134710110e5ba2387d1845f"
+      ],
+      "chapters": 6,
+      "pages_moved": 0,
+      "decided": [
+        {
+          "work": "fx-xfdtou",
+          "chapter": "1",
+          "kept": "fx-xfdtou",
+          "dropped": "m_c7a976141134710110e5ba2387d1845f",
+          "pages": [
+            17,
+            9
+          ]
+        },
+        {
+          "work": "fx-xfdtou",
+          "chapter": "2",
+          "kept": "fx-xfdtou",
+          "dropped": "m_c7a976141134710110e5ba2387d1845f",
+          "pages": [
+            9,
+            8
+          ]
+        },
+        {
+          "work": "fx-xfdtou",
+          "chapter": "3",
+          "kept": "fx-xfdtou",
+          "dropped": "m_c7a976141134710110e5ba2387d1845f",
+          "pages": [
+            16,
+            9
+          ]
+        },
+        {
+          "work": "fx-xfdtou",
+          "chapter": "4",
+          "kept": "fx-xfdtou",
+          "dropped": "m_c7a976141134710110e5ba2387d1845f",
+          "pages": [
+            16,
+            12
+          ]
+        },
+        {
+          "work": "fx-xfdtou",
+          "chapter": "5",
+          "kept": "fx-xfdtou",
+          "dropped": "m_c7a976141134710110e5ba2387d1845f",
+          "pages": [
+            18,
+            16
+          ]
+        },
+        {
+          "work": "fx-xfdtou",
+          "chapter": "6",
+          "kept": "m_c7a976141134710110e5ba2387d1845f",
+          "dropped": "fx-xfdtou",
+          "pages": [
+            1,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "work": "helmut",
+      "survivor": "helmut",
+      "dropped": [
+        "m_38227f05d1db0f8004a623e0908b22db"
+      ],
+      "chapters": 6,
+      "pages_moved": 6,
+      "decided": []
+    },
+    {
+      "work": "lucky-me-i-secretly-cultivated-for-1-000-years",
+      "survivor": "lucky-me-i-secretly-cultivated-for-1-000-years",
+      "dropped": [
+        "m_6d88c128581da8c4d42e09410641633e"
+      ],
+      "chapters": 0,
+      "pages_moved": 0,
+      "decided": []
+    },
+    {
+      "work": "east-of-west",
+      "survivor": "east-of-west",
+      "dropped": [
+        "m_70ccbf591f6e761ec10dde28fe3b6f1c"
+      ],
+      "chapters": 21,
+      "pages_moved": 0,
+      "decided": [
+        {
+          "work": "east-of-west",
+          "chapter": "1",
+          "kept": "m_70ccbf591f6e761ec10dde28fe3b6f1c",
+          "dropped": "east-of-west",
+          "pages": [
+            39,
+            40
+          ]
+        },
+        {
+          "work": "east-of-west",
+          "chapter": "2",
+          "kept": "east-of-west",
+          "dropped": "m_70ccbf591f6e761ec10dde28fe3b6f1c",
+          "pages": [
+            21,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "work": "the-sandman",
+      "survivor": "the-sandman",
+      "dropped": [
+        "m_691a77426dc18e3c83c74f5fba59369d"
+      ],
+      "chapters": 2,
+      "pages_moved": 0,
+      "decided": []
+    }
+  ],
+  "unresolved": [
+    "reverend-insanity-continuation",
+    "eternal-supreme",
+    "academy-s-undercover-professor",
+    "m_0bf9f7b2058923765b8fc334f2c781a9",
+    "m_f633b3de49dff4099a06163b4814d4ec",
+    "m_9891328be01bbc09010fa4584af3b72b",
+    "the-great-mage-returns-after-4000-year-s",
+    "m_29ccc7e6bd282c8e8800af2cf633aaa0",
+    "about-us",
+    "m_d983645d218e5f284aed606caf41d1aa",
+    "from-hell",
+    "girls-of-the-wilds"
   ]
 }
