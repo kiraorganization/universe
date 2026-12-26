@@ -2,7 +2,10 @@ name: Refresh latest chapters
 
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    # every 30 minutes, not every 5: each run commits when something changed, and a
+    # commit cancels the Pages build in flight, so a 5-minute pulse kept the site on
+    # the previous build all day. The hourly deep chapter audit below is unchanged.
+    - cron: '*/30 * * * *'
     - cron: '7 * * * *'
   workflow_dispatch:
 
