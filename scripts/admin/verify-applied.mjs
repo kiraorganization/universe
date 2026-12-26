@@ -86,6 +86,26 @@ for (const file of files) {
       const have = new Set((entry.chapters || []).map(Number));
       const lost = numbers.filter((n) => !have.has(n));
       if (lost.length) missing.push(`${name} ${key}: chapters ${lost.slice(0, 8).join(', ')} missing from the committed list`);
+    } else if (name === 'novel.replace') {
+      /* A novel batch writes novels/<id>/index.json and the chapter pages beside it. The reader
+       * resolves its list from that file, so the count in the tree is what has to match the batch.
+       * The library row count is set by the entries run that follows, so a row that still says 0
+       * is a note here, not a failure. */
+      checked += 1;
+      const id = String(p.id || p.slug || p.key || '');
+      const carried = p.files && p.files['index.json'] && Array.isArray(p.files['index.json'].chapters)
+        ? p.files['index.json'].chapters.length
+        : 0;
+      let served = null;
+      try {
+        const disk = JSON.parse(readFileSync(`novels/${id}/index.json`, 'utf8'));
+        served = Array.isArray(disk.chapters) ? disk.chapters.length : 0;
+      } catch { served = null; }
+      if (served === null) missing.push(`novel.replace ${id}: novels/${id}/index.json is not in the tree`);
+      else if (carried && served < carried) missing.push(`novel.replace ${id}: the tree serves ${served} chapter(s), the batch carried ${carried}`);
+      else console.log(`verify: ok — novel.replace ${id}: ${served} chapter(s) in the tree`);
+      const row = rowFor(p);
+      if (row && !Number(row.chapters)) console.log(`verify: note — ${id}: the library row count is still empty; the entries run fills it`);
     } else if (name === 'entry.ensure') {
       checked += 1;
       const key = String(p.key || '');
