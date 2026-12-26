@@ -36,6 +36,13 @@ jobs:
       - name: Move the staged build into place
         run: node scripts/apply-incoming.mjs
 
+      # The staged build ships an empty <div id="root"></div>. Without this step
+      # the published home page has no text for a search engine to read, and the
+      # site drops out of search. It also fails the deploy when the result has
+      # less than 400 visible characters, so an empty home page cannot go live.
+      - name: Put the crawlable home-page text back
+        run: node scripts/inject-home-text.mjs
+
       - name: Commit assets, html and version together
         run: |
           set -e
