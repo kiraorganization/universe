@@ -1,0 +1,200 @@
+{
+  "merged": [
+    {
+      "work": "fx-celestial-phase",
+      "survivor": "fx-celestial-phase",
+      "dropped": [
+        "m_ab3b3d5e1cbb7fdf9a68942ab75a07b8"
+      ],
+      "chapters": 0,
+      "pages_moved": 0
+    },
+    {
+      "work": "fx-gods-contempt",
+      "survivor": "fx-gods-contempt",
+      "dropped": [
+        "m_c364ecae7e322443f390b54145765365"
+      ],
+      "chapters": 4,
+      "pages_moved": 0
+    },
+    {
+      "work": "supreme-zerg-lord-the-catastrophe",
+      "survivor": "supreme-zerg-lord-the-catastrophe",
+      "dropped": [
+        "supreme-zerg-lord"
+      ],
+      "chapters": 0,
+      "pages_moved": 0
+    },
+    {
+      "work": "the-greatest-estate-developer",
+      "survivor": "the-greatest-estate-developer",
+      "dropped": [
+        "wbe"
+      ],
+      "chapters": 15,
+      "pages_moved": 15
+    },
+    {
+      "work": "honey-why-cant-we-get-a-divorce",
+      "survivor": "honey-why-cant-we-get-a-divorce",
+      "dropped": [
+        "honey-why-can-t-we-get-a-divorce"
+      ],
+      "chapters": 0,
+      "pages_moved": 0
+    },
+    {
+      "work": "please-give-me-the-pacifier",
+      "survivor": "please-give-me-the-pacifier",
+      "dropped": [
+        "m_39aa8b1bdd83ec1c8622b71b0e5badce"
+      ],
+      "chapters": 3,
+      "pages_moved": 3
+    },
+    {
+      "work": "i-will-become-the-villains-poison-detector",
+      "survivor": "i-will-become-the-villains-poison-detector",
+      "dropped": [
+        "m_94d99513e9ac139902983e017ca19e77"
+      ],
+      "chapters": 6,
+      "pages_moved": 6
+    },
+    {
+      "work": "reincarnation-of-the-suicidal-battle-god",
+      "survivor": "reincarnation-of-the-suicidal-battle-god",
+      "dropped": [
+        "m_267f1617960455460d145049d29e3d08"
+      ],
+      "chapters": 3,
+      "pages_moved": 3
+    },
+    {
+      "work": "raising-villains-the-right-way",
+      "survivor": "raising-villains-the-right-way",
+      "dropped": [
+        "m_76c656765de3cf5c2bb5a424359c26b1"
+      ],
+      "chapters": 14,
+      "pages_moved": 14
+    },
+    {
+      "work": "the-heroine-wants-me-as-her-sister-in-law",
+      "survivor": "the-heroine-wants-me-as-her-sister-in-law",
+      "dropped": [
+        "m_3b836e7a006ea50a68d4af9a13e80eff"
+      ],
+      "chapters": 6,
+      "pages_moved": 6
+    },
+    {
+      "work": "miss-pendleton",
+      "survivor": "miss-pendleton",
+      "dropped": [
+        "m_cb9822c6f63fac890b8bda3c8314db80"
+      ],
+      "chapters": 6,
+      "pages_moved": 6
+    },
+    {
+      "work": "do-all-mothers-in-childcare-novels-have-to-die",
+      "survivor": "do-all-mothers-in-childcare-novels-have-to-die",
+      "dropped": [
+        "m_6f8bae8bf94d116859168706aa4ce3f1"
+      ],
+      "chapters": 3,
+      "pages_moved": 3
+    },
+    {
+      "work": "the-baby-fairy-is-a-villain",
+      "survivor": "the-baby-fairy-is-a-villain",
+      "dropped": [
+        "m_43c5ecf5e7118cb7c7c4895edf3c8e9f"
+      ],
+      "chapters": 9,
+      "pages_moved": 9
+    },
+    {
+      "work": "darling-why-do-you-regret-it",
+      "survivor": "darling-why-do-you-regret-it",
+      "dropped": [
+        "m_e23bea4aa21675a6292f79e68cd1f1c1"
+      ],
+      "chapters": 3,
+      "pages_moved": 3
+    },
+    {
+      "work": "i-thought-you-were-a-time-limited-husband",
+      "survivor": "i-thought-you-were-a-time-limited-husband",
+      "dropped": [
+        "m_fb8db8bef9bf6647fa6e9b5c6c0bfcfc"
+      ],
+      "chapters": 6,
+      "pages_moved": 6
+    }
+  ],
+  "skipped": [
+    {
+      "work": "fx-alhgyn",
+      "conflict": [
+        "m_74bc561108c5d000b3b2d41631fdbf57#1"
+      ]
+    },
+    {
+      "work": "fx-doomed-character-of-a-dark-fantasy-world",
+      "conflict": [
+        "m_142328a71605c213df445b81c48d6775#2",
+        "m_142328a71605c213df445b81c48d6775#3",
+        "m_142328a71605c213df445b81c48d6775#4",
+        "m_142328a71605c213df445b81c48d6775#5"
+      ]
+    },
+    {
+      "work": "fx-she-dao",
+      "conflict": [
+        "m_720a2e143c70a4dd48a7e59f4cffd81f#1",
+        "m_720a2e143c70a4dd48a7e59f4cffd81f#2",
+        "m_720a2e143c70a4dd48a7e59f4cffd81f#3"
+      ]
+    },
+    {
+      "work": "fx-wpntiswb",
+      "conflict": [
+        "m_057542c618e7e98248c305abcecd03f4#1",
+        "m_057542c618e7e98248c305abcecd03f4#2",
+        "m_057542c618e7e98248c305abcecd03f4#3",
+        "m_057542c618e7e98248c305abcecd03f4#4",
+        "m_057542c618e7e98248c305abcecd03f4#5",
+        "m_057542c618e7e98248c305abcecd03f4#6"
+      ]
+    },
+    {
+      "work": "fx-xfdtou",
+      "conflict": [
+        "m_c7a976141134710110e5ba2387d1845f#1",
+        "m_c7a976141134710110e5ba2387d1845f#2",
+        "m_c7a976141134710110e5ba2387d1845f#3",
+        "m_c7a976141134710110e5ba2387d1845f#4",
+        "m_c7a976141134710110e5ba2387d1845f#5",
+        "m_c7a976141134710110e5ba2387d1845f#6"
+      ]
+    },
+    {
+      "work": "east-of-west",
+      "conflict": [
+        "m_70ccbf591f6e761ec10dde28fe3b6f1c#1",
+        "m_70ccbf591f6e761ec10dde28fe3b6f1c#2"
+      ]
+    },
+    {
+      "work": "the-sandman",
+      "conflict": [
+        "m_691a77426dc18e3c83c74f5fba59369d#1",
+        "m_691a77426dc18e3c83c74f5fba59369d#2"
+      ]
+    }
+  ]
+}
