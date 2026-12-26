@@ -11,7 +11,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node scripts/admin/entry-merge.mjs
+      - run: node scripts/admin/entry-merge2.mjs
       - run: node scripts/admin/guard-library.mjs
       - run: |
           git config user.name "kira-universe-bot"
