@@ -1,7 +1,26 @@
 {
-  "at": "2026-12-27T04:49:00.754Z",
+  "at": "2026-12-27T05:44:14.677Z",
   "checked": 40,
-  "ok": 40,
-  "failed": [],
+  "ok": 38,
+  "failed": [
+    {
+      "id": "m_72a9973aa5697de5c304fde3be393d8b",
+      "n": "1",
+      "url": "https://riwaqmanhwa.com/api/images/m_72a9973aa5697de5c304fde3be393d8b/6b86b273ff34fce19d6b/0?v=c6f96dfd79880eb0",
+      "status": 0,
+      "type": "curl-error",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "m_72ad3c6cb24d62cc6397ae7b6e93db4e",
+      "n": "1",
+      "url": "https://riwaqmanhwa.com/api/images/m_72ad3c6cb24d62cc6397ae7b6e93db4e/6b86b273ff34fce19d6b/0?v=23e9e58a4df11c1c",
+      "status": 0,
+      "type": "curl-error",
+      "size": 0,
+      "again": false
+    }
+  ],
   "repeats": 0
 }
