@@ -1,17 +1,7 @@
 {
-  "at": "2026-12-27T20:33:47.037Z",
+  "at": "2026-12-27T21:34:09.594Z",
   "checked": 40,
-  "ok": 39,
-  "failed": [
-    {
-      "id": "the-world-after-the-fall",
-      "n": "3",
-      "url": "https://mangatime.org/uploads/chapters/6a39bdcacc417cd3a1590c4a/001-779acae5.webp",
-      "status": 301,
-      "type": "",
-      "size": 0,
-      "again": false
-    }
-  ],
+  "ok": 40,
+  "failed": [],
   "repeats": 0
 }
