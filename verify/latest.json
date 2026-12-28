@@ -1,7 +1,17 @@
 {
-  "at": "2026-12-28T16:51:43.428Z",
+  "at": "2026-12-28T17:48:01.451Z",
   "checked": 40,
-  "ok": 40,
-  "failed": [],
+  "ok": 39,
+  "failed": [
+    {
+      "id": "m_88320ed9aaec26013f4ee4189810076e",
+      "n": "1",
+      "url": "https://riwaqmanhwa.com/api/images/m_88320ed9aaec26013f4ee4189810076e/6b86b273ff34fce19d6b/0?v=29b5e5fc00751c08",
+      "status": 0,
+      "type": "curl-error",
+      "size": 0,
+      "again": false
+    }
+  ],
   "repeats": 0
 }
