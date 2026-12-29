@@ -1,7 +1,62 @@
 {
-  "at": "2026-12-29T18:51:14.074Z",
+  "at": "2026-12-29T19:50:13.179Z",
   "checked": 40,
-  "ok": 40,
-  "failed": [],
+  "ok": 34,
+  "failed": [
+    {
+      "id": "tomb-raider-king",
+      "n": "242",
+      "url": "https://mangatime.org/uploads/chapters/6a3ea26fadd9212b91fa3e07/001-0787bf04.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "tomb-raider-king",
+      "n": "243",
+      "url": "https://mangatime.org/uploads/chapters/6a3ea285add9212b91fa3eb9/001-e4c371ca.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "tomb-raider-king",
+      "n": "244",
+      "url": "https://mangatime.org/uploads/chapters/6a3ea29badd9212b91fa3f76/001-4fa6573f.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "tomb-raider-king",
+      "n": "245",
+      "url": "https://mangatime.org/uploads/chapters/6a3ea30fadd9212b91fa420f/001-5ece053e.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "tomb-raider-king",
+      "n": "246",
+      "url": "https://mangatime.org/uploads/chapters/6a3ea18fadd9212b91fa3928/001-fb4d4a46.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "tomb-raider-king",
+      "n": "247",
+      "url": "https://mangatime.org/uploads/chapters/6a3ea1a5add9212b91fa3948/001-93973826.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    }
+  ],
   "repeats": 0
 }
