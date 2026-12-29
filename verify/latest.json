@@ -1,7 +1,323 @@
 {
-  "at": "2026-12-29T21:40:22.819Z",
+  "at": "2026-12-29T22:36:00.850Z",
   "checked": 40,
-  "ok": 40,
-  "failed": [],
+  "ok": 5,
+  "failed": [
+    {
+      "id": "into-the-light-once-again",
+      "n": "2",
+      "url": "https://mangatime.org/uploads/chapters/6b1336380541e2b279b8ef36/001-136b0546.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "into-the-light-once-again",
+      "n": "3",
+      "url": "https://mangatime.org/uploads/chapters/6b13365d0541e2b279b8f62b/001-e990545e.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "into-the-light-once-again",
+      "n": "4",
+      "url": "https://mangatime.org/uploads/chapters/6b1336a50541e2b279b8fd23/001-88e3d9c1.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "into-the-light-once-again",
+      "n": "5",
+      "url": "https://mangatime.org/uploads/chapters/6b1336f90541e2b279b900c8/001-3b7713b9.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "into-the-light-once-again",
+      "n": "7",
+      "url": "https://mangatime.org/uploads/chapters/6b1337110541e2b279b903c2/001-e9157e0d.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "jack-be-invincible",
+      "n": "1",
+      "url": "https://mangatime.org/uploads/chapters/6b132ef20541e2b279b7db1a/001-ddde595e.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "jack-be-invincible",
+      "n": "2",
+      "url": "https://mangatime.org/uploads/chapters/6b132f220541e2b279b7e1e3/001-9e0456d5.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "jack-be-invincible",
+      "n": "3",
+      "url": "https://mangatime.org/uploads/chapters/6b132f500541e2b279b7e6be/001-7a309207.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "jack-be-invincible",
+      "n": "4",
+      "url": "https://mangatime.org/uploads/chapters/6b132f700541e2b279b7e917/001-02e81512.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "jack-be-invincible",
+      "n": "5",
+      "url": "https://mangatime.org/uploads/chapters/6b132f930541e2b279b7efb3/001-c0fadd85.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "jack-be-invincible",
+      "n": "6",
+      "url": "https://mangatime.org/uploads/chapters/6b132fcd0541e2b279b7f6c1/001-72454f4c.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "jungle-juice",
+      "n": "1",
+      "url": "https://mangatime.org/uploads/chapters/6ace355aec3b7ca6a8bdff0b/001-69555881.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "jungle-juice",
+      "n": "2",
+      "url": "https://mangatime.org/uploads/chapters/6ace34b5ec3b7ca6a8bdf0df/001-950fe327.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "jungle-juice",
+      "n": "3",
+      "url": "https://mangatime.org/uploads/chapters/6ace34b6ec3b7ca6a8bdf136/001-12820b1e.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "jungle-juice",
+      "n": "4",
+      "url": "https://mangatime.org/uploads/chapters/6ace3467ec3b7ca6a8bde900/001-2791cade.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "jungle-juice",
+      "n": "5",
+      "url": "https://mangatime.org/uploads/chapters/6ace341bec3b7ca6a8bde386/001-2791cade.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "jungle-juice",
+      "n": "6",
+      "url": "https://mangatime.org/uploads/chapters/6ace33c1ec3b7ca6a8bdd9b2/001-6c431975.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "kill-the-hero",
+      "n": "41",
+      "url": "https://mangatime.org/uploads/chapters/6aa857a9b3020d4a78cbcac9/001-120b6fca.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "kill-the-hero",
+      "n": "49",
+      "url": "https://mangatime.org/uploads/chapters/6aa59211de4b4873fce52fce/001-2834d359.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "kill-the-hero",
+      "n": "50",
+      "url": "https://mangatime.org/uploads/chapters/6aa59220de4b4873fce5300b/001-87448734.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "kill-the-hero",
+      "n": "51",
+      "url": "https://mangatime.org/uploads/chapters/6aa59249de4b4873fce53784/001-4e8c6c93.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "kill-the-hero",
+      "n": "52",
+      "url": "https://mangatime.org/uploads/chapters/6aa59270de4b4873fce53d5e/001-969397f8.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "kill-the-hero",
+      "n": "53",
+      "url": "https://mangatime.org/uploads/chapters/6aa592e2de4b4873fce54733/001-b44c9d1c.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "kill-the-villainess",
+      "n": "1",
+      "url": "https://mangatime.org/uploads/chapters/6b206e43c62f90342178e25d/001-010642aa.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "kill-the-villainess",
+      "n": "2",
+      "url": "https://mangatime.org/uploads/chapters/6b206e95c62f90342178f7b7/001-b2391011.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "kill-the-villainess",
+      "n": "3",
+      "url": "https://mangatime.org/uploads/chapters/6b206ec1c62f903421790678/001-b2391011.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "kill-the-villainess",
+      "n": "4",
+      "url": "https://mangatime.org/uploads/chapters/6b206edbc62f9034217924ce/001-b2391011.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "kill-the-villainess",
+      "n": "5",
+      "url": "https://mangatime.org/uploads/chapters/6b206f71c62f90342179d49f/001-b2391011.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "kill-the-villainess",
+      "n": "6",
+      "url": "https://mangatime.org/uploads/chapters/6b206fbfc62f90342179ed80/001-b2391011.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "king-of-martial-arts",
+      "n": "218.1",
+      "url": "https://mangatime.org/uploads/chapters/6a37be8ccc417cd3a14e4401/001-b50694f4.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "king-of-martial-arts",
+      "n": "218.2",
+      "url": "https://mangatime.org/uploads/chapters/6a37bea4cc417cd3a14e4466/001-7902f131.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "king-of-martial-arts",
+      "n": "218.3",
+      "url": "https://mangatime.org/uploads/chapters/6a37bf45cc417cd3a14e47cb/001-9853d0f1.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "king-of-martial-arts",
+      "n": "219.1",
+      "url": "https://mangatime.org/uploads/chapters/6a37bf5ccc417cd3a14e483f/001-3783f304.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "king-of-martial-arts",
+      "n": "219.2",
+      "url": "https://mangatime.org/uploads/chapters/6a37bf70cc417cd3a14e48af/001-cbff379e.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "king-of-martial-arts",
+      "n": "219.3",
+      "url": "https://mangatime.org/uploads/chapters/6a37bf81cc417cd3a14e4920/001-2f2c0867.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    }
+  ],
   "repeats": 0
 }
