@@ -1,7 +1,98 @@
 {
-  "at": "2026-12-29T15:49:23.367Z",
+  "at": "2026-12-29T16:48:33.180Z",
   "checked": 40,
-  "ok": 40,
-  "failed": [],
+  "ok": 30,
+  "failed": [
+    {
+      "id": "eleceed",
+      "n": "1",
+      "url": "https://mangatime.org/uploads/chapters/6a37eaeecc417cd3a14f40bd/001-b9bae9e8.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "eleceed",
+      "n": "2",
+      "url": "https://mangatime.org/uploads/chapters/6a37eb07cc417cd3a14f41e4/002-27ae6686.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "eleceed",
+      "n": "3",
+      "url": "https://mangatime.org/uploads/chapters/6a37eb21cc417cd3a14f4326/001-09f4780e.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "eleceed",
+      "n": "4",
+      "url": "https://mangatime.org/uploads/chapters/6a37eb3bcc417cd3a14f4451/001-75ba9e11.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "eleceed",
+      "n": "5",
+      "url": "https://mangatime.org/uploads/chapters/6a37eb64cc417cd3a14f45f6/001-532a59c2.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "eleceed",
+      "n": "6",
+      "url": "https://mangatime.org/uploads/chapters/6a37eb7ccc417cd3a14f4632/001-4f4286ce.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "eternal-club",
+      "n": "1",
+      "url": "https://mangatime.org/uploads/chapters/6ace1c8cec3b7ca6a8ba2369/001-ea7aa42f.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "eternal-club",
+      "n": "2",
+      "url": "https://mangatime.org/uploads/chapters/6ac5918524b56c8183dc3199/001-62977fa5.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "eternal-club",
+      "n": "3",
+      "url": "https://mangatime.org/uploads/chapters/6ace1c40ec3b7ca6a8ba1cb3/001-63001a56.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "eternal-club",
+      "n": "4",
+      "url": "https://mangatime.org/uploads/chapters/6ace1c40ec3b7ca6a8ba1cba/001-d43047eb.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    }
+  ],
   "repeats": 0
 }
