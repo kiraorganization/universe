@@ -1,7 +1,206 @@
 {
-  "at": "2026-12-30T20:44:09.016Z",
+  "at": "2026-12-30T21:40:08.102Z",
   "checked": 40,
-  "ok": 40,
-  "failed": [],
+  "ok": 18,
+  "failed": [
+    {
+      "id": "rankers-return",
+      "n": "1",
+      "url": "https://mangatime.org/uploads/chapters/6ad7cc6c29d7954afb0cb45a/001-4bff12cc.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "rankers-return",
+      "n": "2",
+      "url": "https://mangatime.org/uploads/chapters/6ad7cc6d29d7954afb0cb499/001-fd26e3a6.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "rankers-return",
+      "n": "3",
+      "url": "https://mangatime.org/uploads/chapters/6ad7cb8629d7954afb0c0af0/001-dfb02d81.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "rankers-return",
+      "n": "4",
+      "url": "https://mangatime.org/uploads/chapters/6ad7cb8729d7954afb0c0b2b/001-fde1ca02.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "rankers-return",
+      "n": "5",
+      "url": "https://mangatime.org/uploads/chapters/6ad7ca5c29d7954afb0b668b/001-686da1cf.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "rankers-return",
+      "n": "6",
+      "url": "https://mangatime.org/uploads/chapters/6ad7cac329d7954afb0b9f40/001-03962147.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "rankers-return",
+      "n": "7",
+      "url": "https://mangatime.org/uploads/chapters/6ad7c95929d7954afb0ada8a/001-611c3df3.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "rankers-return",
+      "n": "8",
+      "url": "https://mangatime.org/uploads/chapters/6ad7c95929d7954afb0adad1/001-9d9b30b6.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "reality-quest",
+      "n": "1",
+      "url": "https://mangatime.org/uploads/chapters/6adaabea25d376f0cb73d227/001-32ab226e.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "reality-quest",
+      "n": "2",
+      "url": "https://mangatime.org/uploads/chapters/6ad681cdc8a1ff3bc9238032/001-d0ce46a4.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "reality-quest",
+      "n": "3",
+      "url": "https://mangatime.org/uploads/chapters/6adaac0525d376f0cb73e06c/001-32ab226e.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "reality-quest",
+      "n": "4",
+      "url": "https://mangatime.org/uploads/chapters/6adaab7f25d376f0cb739d3b/001-32ab226e.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "reality-quest",
+      "n": "5",
+      "url": "https://mangatime.org/uploads/chapters/6adaaba725d376f0cb73b193/001-32ab226e.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "reality-quest",
+      "n": "6",
+      "url": "https://mangatime.org/uploads/chapters/6adaab5f25d376f0cb738f05/001-32ab226e.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "reality-quest",
+      "n": "7",
+      "url": "https://mangatime.org/uploads/chapters/6b0e126f4a47f338438f36ab/001-121412d6.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "rebirth-monarch-of-the-dead",
+      "n": "1",
+      "url": "https://mangatime.org/uploads/chapters/6ab5fe5cbfa22fca59fbefbb/001-76eb341a.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "rebirth-monarch-of-the-dead",
+      "n": "2",
+      "url": "https://mangatime.org/uploads/chapters/6ab5fe92bfa22fca59fbf1fb/001-d22b56d5.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "rebirth-monarch-of-the-dead",
+      "n": "3",
+      "url": "https://mangatime.org/uploads/chapters/6ab5fecdbfa22fca59fbf3c2/001-381dac8a.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "rebirth-monarch-of-the-dead",
+      "n": "4",
+      "url": "https://mangatime.org/uploads/chapters/6ab5fef6bfa22fca59fbf5c4/001-0690a625.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "rebirth-monarch-of-the-dead",
+      "n": "5",
+      "url": "https://mangatime.org/uploads/chapters/6ab60bc4bfa22fca59fca656/001-ef413ce2.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "rebirth-monarch-of-the-dead",
+      "n": "6",
+      "url": "https://mangatime.org/uploads/chapters/6ab5ff37bfa22fca59fbf7fe/001-323e5f7b.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "rebirth-monarch-of-the-dead",
+      "n": "7",
+      "url": "https://mangatime.org/uploads/chapters/6ab5ff1cbfa22fca59fbf639/001-1e553b83.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    }
+  ],
   "repeats": 0
 }
