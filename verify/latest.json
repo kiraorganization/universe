@@ -1,7 +1,179 @@
 {
-  "at": "2026-12-30T17:44:21.313Z",
+  "at": "2026-12-30T18:48:45.949Z",
   "checked": 40,
-  "ok": 40,
-  "failed": [],
+  "ok": 21,
+  "failed": [
+    {
+      "id": "genshin-impact",
+      "n": "3",
+      "url": "https://mangatime.org/uploads/chapters/6a5bd9e61998e2ef89eead10/001-f9c907a5.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "genshin-impact",
+      "n": "3.5",
+      "url": "https://mangatime.org/uploads/chapters/6a5bda981998e2ef89eeb061/001-d16780b7.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "genshin-impact",
+      "n": "4",
+      "url": "https://mangatime.org/uploads/chapters/6a5bda9d1998e2ef89eeb464/001-18ec2ce6.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "genshin-impact",
+      "n": "4.5",
+      "url": "https://mangatime.org/uploads/chapters/6a5bdaa31998e2ef89eeb74f/001-e259e238.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "genshin-impact",
+      "n": "5",
+      "url": "https://mangatime.org/uploads/chapters/6b202bf98288886b3f15cbe6/001-cd08220e.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "gosu",
+      "n": "1",
+      "url": "https://mangatime.org/uploads/chapters/6a9448222a4d537e51ea3e10/001-75383bf0.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "gosu",
+      "n": "2",
+      "url": "https://mangatime.org/uploads/chapters/6a9364582a4d537e51e09f9f/001-3c585ea0.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "gosu",
+      "n": "3",
+      "url": "https://mangatime.org/uploads/chapters/6a935c4b2a4d537e51e08411/001-d70bacfa.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "gosu",
+      "n": "4",
+      "url": "https://mangatime.org/uploads/chapters/6a935aca2a4d537e51e07b17/001-2403956f.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "gosu",
+      "n": "5",
+      "url": "https://mangatime.org/uploads/chapters/6a9359e22a4d537e51e077dc/001-f9a87deb.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "gosu",
+      "n": "6",
+      "url": "https://mangatime.org/uploads/chapters/6a935a0c2a4d537e51e0787f/001-49232659.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "gosu",
+      "n": "7",
+      "url": "https://mangatime.org/uploads/chapters/6a935a282a4d537e51e078f2/001-ef7f2768.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "gosu",
+      "n": "8",
+      "url": "https://mangatime.org/uploads/chapters/6a935a602a4d537e51e0798f/001-b47ecb37.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "gosu",
+      "n": "9",
+      "url": "https://mangatime.org/uploads/chapters/6a935a872a4d537e51e07a2f/001-2e12aa56.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "heavenly-grand-archives-young-master",
+      "n": "1",
+      "url": "https://mangatime.org/uploads/chapters/6ae4d25acea299f2d8500ee0/001-8bffcb94.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "heavenly-grand-archives-young-master",
+      "n": "2",
+      "url": "https://mangatime.org/uploads/chapters/6ae4d2f3cea299f2d8502409/001-7e5c5521.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "heavenly-grand-archives-young-master",
+      "n": "3",
+      "url": "https://mangatime.org/uploads/chapters/6ae4d313cea299f2d85029a8/001-1ebd4183.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "heavenly-grand-archives-young-master",
+      "n": "4",
+      "url": "https://mangatime.org/uploads/chapters/6ae4d276cea299f2d8500fd3/001-65fd6c29.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "heavenly-grand-archives-young-master",
+      "n": "5",
+      "url": "https://mangatime.org/uploads/chapters/6ae4d2c7cea299f2d85020a6/001-6c3cbd53.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    }
+  ],
   "repeats": 0
 }
