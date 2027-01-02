@@ -1,7 +1,215 @@
 {
-  "at": "2027-01-02T00:35:05.873Z",
+  "at": "2027-01-02T07:40:32.787Z",
   "checked": 40,
-  "ok": 40,
-  "failed": [],
+  "ok": 17,
+  "failed": [
+    {
+      "id": "player",
+      "n": "3",
+      "url": "https://mangatime.org/uploads/chapters/6ada105a4ed404a72ad9714b/001-b948c7ce.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "player",
+      "n": "3.5",
+      "url": "https://mangatime.org/uploads/chapters/6ada10714ed404a72ad98e7b/001-b948c7ce.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "player",
+      "n": "4",
+      "url": "https://mangatime.org/uploads/chapters/6ada947b25d376f0cb65a898/001-b948c7ce.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "player",
+      "n": "4.5",
+      "url": "https://mangatime.org/uploads/chapters/6ada947c25d376f0cb65a8bb/001-b948c7ce.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "player",
+      "n": "5",
+      "url": "https://mangatime.org/uploads/chapters/6ada14be4ed404a72ae34ce1/001-b948c7ce.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "player",
+      "n": "6",
+      "url": "https://mangatime.org/uploads/chapters/6ada945025d376f0cb65936b/001-b948c7ce.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "player",
+      "n": "7",
+      "url": "https://mangatime.org/uploads/chapters/6ada946625d376f0cb659f19/001-b948c7ce.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "player",
+      "n": "7.1",
+      "url": "https://mangatime.org/uploads/chapters/6ada14bf4ed404a72ae34e88/001-8601f759.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "player",
+      "n": "7.2",
+      "url": "https://mangatime.org/uploads/chapters/6ada942925d376f0cb6580b7/001-8601f759.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "player",
+      "n": "8",
+      "url": "https://mangatime.org/uploads/chapters/6ada14de4ed404a72ae3c4a0/001-b948c7ce.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "player",
+      "n": "9",
+      "url": "https://mangatime.org/uploads/chapters/6ada15044ed404a72ae46101/001-b948c7ce.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "pmu",
+      "n": "1",
+      "url": "https://mangatime.org/uploads/chapters/6aeaf4aed579459f46cfdc19/001-82f1dab0.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "pmu",
+      "n": "10",
+      "url": "https://mangatime.org/uploads/chapters/6aeaed3fd579459f46cf1451/001-08733378.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "pmu",
+      "n": "11",
+      "url": "https://mangatime.org/uploads/chapters/6aeaed27d579459f46cf1419/001-a3d2e0ca.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "pmu",
+      "n": "12",
+      "url": "https://mangatime.org/uploads/chapters/6aeaed06d579459f46cefc22/001-837750b1.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "pmu",
+      "n": "2",
+      "url": "https://mangatime.org/uploads/chapters/6aeaf463d579459f46cfb70f/001-9620dca8.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "pmu",
+      "n": "3",
+      "url": "https://mangatime.org/uploads/chapters/6aeaf489d579459f46cfca4a/001-1a68bf58.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "pmu",
+      "n": "4",
+      "url": "https://mangatime.org/uploads/chapters/6ae902e2284e3ef197ce6ca2/001-9fa8b77c.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "pmu",
+      "n": "5",
+      "url": "https://mangatime.org/uploads/chapters/6aeaf42bd579459f46cf9fad/001-c4822fbd.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "pmu",
+      "n": "6",
+      "url": "https://mangatime.org/uploads/chapters/6aeaf40bd579459f46cf8bb0/001-614c65b5.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "pmu",
+      "n": "7",
+      "url": "https://mangatime.org/uploads/chapters/6aeaf3f2d579459f46cf8b59/001-11d19acc.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "pmu",
+      "n": "8",
+      "url": "https://mangatime.org/uploads/chapters/6aeaf3dcd579459f46cf8b21/001-266959fa.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    },
+    {
+      "id": "pmu",
+      "n": "9",
+      "url": "https://mangatime.org/uploads/chapters/6aeaed5fd579459f46cf18f3/001-d6393191.webp",
+      "status": 301,
+      "type": "",
+      "size": 0,
+      "again": false
+    }
+  ],
   "repeats": 0
 }
